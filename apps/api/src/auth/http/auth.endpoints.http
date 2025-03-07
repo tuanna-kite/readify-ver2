@@ -14,5 +14,4 @@ Content-Type: application/json
   "email": "tuanna@gmail.com",
   "password": "password",
   "passwordConfirmation": "password1"
-
 }

@@ -20,6 +20,11 @@ import environmentValidation from './configs/environment.validation';
 import { EConfigKeys } from './configs/config-keys';
 import { EmailModule } from './email/email.module';
 import { AppLoggerService } from './logger/app-logger.service';
+import { Group } from './groups/group.entity';
+import { Permission } from './permissions/permission.entity';
+import { GroupsModule } from './groups/groups.module';
+import { PermissionsModule } from './permissions/permissions.module';
+import User from './users/user.entity';
 
 const ENV = process.env.NODE_ENV;
 
@@ -59,6 +64,8 @@ const ENV = process.env.NODE_ENV;
     AdminsModule,
     VendorsModule,
     EmailModule,
+    GroupsModule,
+    PermissionsModule,
   ],
   providers: [AppService, AppLoggerService],
   exports: [AppLoggerService],

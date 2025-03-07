@@ -1,0 +1,24 @@
+POST http://localhost:3001/groups
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5ODc2NjgwMy1lZWQzLTQwOGUtODkyMC04NzM0M2I4M2QyNjAiLCJlbWFpbCI6InR1YW5uYUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzNzA1NDEsImV4cCI6MTc0MTM3NDE0MSwiYXVkIjoibG9jYWxob3N0OjMwMDEiLCJpc3MiOiJsb2NhbGhvc3Q6MzAwMSJ9.uQFPu0X9sVK1BBHjubcNFW_VjPvAHeyTOg8NLGCegos
+
+{
+  "name": "Sale Staff",
+  "slug": "sale-staff",
+  "permissions": [
+    {"slug":  "edit_order"},
+    {"slug":  "delete_order"}
+  ]
+}
+
+###
+POST http://localhost:3001/groups/sale-staff/users
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5ODc2NjgwMy1lZWQzLTQwOGUtODkyMC04NzM0M2I4M2QyNjAiLCJlbWFpbCI6InR1YW5uYUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzNzA1NDEsImV4cCI6MTc0MTM3NDE0MSwiYXVkIjoibG9jYWxob3N0OjMwMDEiLCJpc3MiOiJsb2NhbGhvc3Q6MzAwMSJ9.uQFPu0X9sVK1BBHjubcNFW_VjPvAHeyTOg8NLGCegos
+
+{
+  "users": [
+    "98766803-eed3-408e-8920-87343b83d260",
+    "c2cdc68c-2fce-459b-8a5d-33c169717bff"
+  ]
+}

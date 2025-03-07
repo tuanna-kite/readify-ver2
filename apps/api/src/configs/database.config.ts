@@ -13,8 +13,8 @@ const databaseConfig = registerAs<TypeOrmModuleOptions>(
     username: env.DATABASE_USERNAME,
     password: env.DATABASE_PASSWORD,
     database: env.DATABASE_NAME,
-    synchronize: env.DATABASE_SYNC === 'true',
-    autoLoadEntities: env.DATABASE_AUTOLOAD === 'true',
+    synchronize: env.DATABASE_SYNC == 'true',
+    autoLoadEntities: env.DATABASE_AUTOLOAD == 'true',
   }),
 );
 

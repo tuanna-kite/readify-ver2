@@ -8,7 +8,7 @@ import {
 } from '@nestjs/common';
 import User from '../user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { HashingProvider } from '../../auth/providers/hashing.provider';
 import { CreateUserDto } from '../dto/create-user.dto';
 import { EmailQueueService } from '../../email/queue/email-queue.service';
@@ -20,6 +20,7 @@ export class UsersService {
    *
    * @param {Repository<User>} usersRepository - The repository for user entity operations.
    * @param {HashingProvider} hashingProvider - The service responsible for password hashing.
+   * @param {EmailQueueService} emailQueueService - The email service to send email
    */
   constructor(
     @InjectRepository(User)
@@ -133,5 +134,13 @@ export class UsersService {
     );
 
     return newUser;
+  }
+
+  public async findManyByIds(ids: string[]): Promise<User[]> {
+    return await this.usersRepository.find({
+      where: {
+        id: In(ids),
+      },
+    });
   }
 }

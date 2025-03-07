@@ -1,10 +1,24 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinTable,
+  ManyToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 import { Exclude } from 'class-transformer';
+import { ERole } from '../auth/enums/role.enum';
+import { Group } from '../groups/group.entity';
 
 @Entity('users')
 class User {
   @PrimaryGeneratedColumn('uuid')
   id: string;
+
+  @Column({ type: 'varchar', nullable: false, name: 'first_name' })
+  firstName: string;
+
+  @Column({ type: 'varchar', nullable: false, name: 'last_name' })
+  lastName: string;
 
   @Column({ type: 'varchar', length: 255 })
   email: string;
@@ -20,6 +34,18 @@ class User {
     name: 'email_verified',
   })
   emailVerified: boolean;
+
+  @Column({
+    type: 'enum',
+    enum: ERole,
+    default: ERole.USER,
+    nullable: false,
+  })
+  role: ERole;
+
+  @ManyToMany(() => Group, (group) => group.users)
+  @JoinTable()
+  groups: Group[];
 }
 
 export default User;
