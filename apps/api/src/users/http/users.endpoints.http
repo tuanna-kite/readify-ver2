@@ -1,0 +1,9 @@
+POST http://localhost:3001/users
+Content-Type: application/json
+
+{
+  "email": "tuanna1321@gmail.com",
+  "password": "password"
+}
+
+###
