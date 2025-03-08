@@ -14,10 +14,10 @@ export class Group {
   id: number;
 
   @Column({ nullable: false })
-  name: string; // e.g., "marketing", "sales"
+  name: string;
 
   @Column({ unique: true, nullable: false })
-  slug: string;
+  slug: string; // e.g., "marketing", "sales"
 
   @ManyToMany(() => User, (user) => user.groups)
   users: User[];

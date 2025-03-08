@@ -25,6 +25,8 @@ import { Permission } from './permissions/permission.entity';
 import { GroupsModule } from './groups/groups.module';
 import { PermissionsModule } from './permissions/permissions.module';
 import User from './users/user.entity';
+import { APP_INTERCEPTOR } from '@nestjs/core';
+import { ApiDataResponseInterceptor } from './common/interceptors/api-data-response.interceptor';
 
 const ENV = process.env.NODE_ENV;
 
@@ -67,7 +69,14 @@ const ENV = process.env.NODE_ENV;
     GroupsModule,
     PermissionsModule,
   ],
-  providers: [AppService, AppLoggerService],
+  providers: [
+    AppService,
+    AppLoggerService,
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: ApiDataResponseInterceptor,
+    },
+  ],
   exports: [AppLoggerService],
   controllers: [AppController],
 })

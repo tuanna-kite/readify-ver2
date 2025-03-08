@@ -16,6 +16,7 @@ import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Group } from '../groups/group.entity';
 import { Permission } from '../permissions/permission.entity';
+import { EmailModule } from '../email/email.module';
 
 @Module({
   controllers: [AuthController],
@@ -39,6 +40,7 @@ import { Permission } from '../permissions/permission.entity';
     forwardRef(() => UsersModule),
     ConfigModule.forFeature(JwtConfig),
     JwtModule.registerAsync(JwtConfig.asProvider()),
+    EmailModule,
   ],
   exports: [AuthService, HashingProvider],
 })
