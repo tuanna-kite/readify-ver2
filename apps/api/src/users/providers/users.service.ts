@@ -143,4 +143,15 @@ export class UsersService {
       },
     });
   }
+
+  public async verifyEmail(id: string, email: string): Promise<User> {
+    const user = await this.usersRepository.findOne({ where: { id, email } });
+
+    if (!user) {
+      throw new NotFoundException('Not found');
+    }
+
+    user.emailVerified = true;
+    return await this.usersRepository.save(user);
+  }
 }

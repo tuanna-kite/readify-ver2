@@ -22,12 +22,13 @@ async function bootstrap() {
     }),
   );
 
-  await app.listen(process.env.PORT ?? 3001);
-  logger.log(
-    `🚀 Server running on http://localhost:${process.env.PORT ?? 3001}`,
-    'Bootstrap',
-  );
+  app.enableCors();
+
+  const port = process.env.PORT ?? 3001;
+  await app.listen(port);
+  logger.log(`🚀 Server running on http://localhost:${port}`, 'Bootstrap');
 }
+
 void bootstrap();
 
 /**

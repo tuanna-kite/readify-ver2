@@ -17,6 +17,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { Group } from '../groups/group.entity';
 import { Permission } from '../permissions/permission.entity';
 import { EmailModule } from '../email/email.module';
+import { EmailVerificationProvider } from './providers/email-verification.provider';
 
 @Module({
   controllers: [AuthController],
@@ -34,6 +35,7 @@ import { EmailModule } from '../email/email.module';
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
     },
+    EmailVerificationProvider,
   ],
   imports: [
     TypeOrmModule.forFeature([Group, Permission]),

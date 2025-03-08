@@ -5,13 +5,17 @@ import { RefreshTokenProvider } from './refresh-token.provider';
 import { RefreshTokenDto } from '../dto/refresh-token.dto';
 import { SignUpProvider } from './sign-up.provider';
 import { SignUpDto } from '../dto/sign-up.dto';
+import { EmailVerificationProvider } from './email-verification.provider';
+import { IAuthToken } from '../interfaces/auth-tokens.interface';
+import { Response } from 'express';
 
 @Injectable()
 export class AuthService {
   constructor(
     private readonly signInProvider: SignInProvider,
     private readonly refreshTokenProvider: RefreshTokenProvider,
-    private signUpProvider: SignUpProvider,
+    private readonly signUpProvider: SignUpProvider,
+    private readonly emailVerificationProvider: EmailVerificationProvider,
   ) {}
 
   public signIn(signInDto: SignInDto) {
@@ -24,5 +28,19 @@ export class AuthService {
 
   public async refreshTokens(refreshTokenDto: RefreshTokenDto) {
     return this.refreshTokenProvider.refreshToken(refreshTokenDto);
+  }
+
+  public async verifyEmail(token: string): Promise<IAuthToken> {
+    return this.emailVerificationProvider.verifyToken(token);
+  }
+
+  /**
+   * Logs out the user by clearing cookies.
+   * @param {Response} response Express response object
+   */
+  public async signOut(response: Response) {
+    response.clearCookie('access_token', { httpOnly: true, secure: true });
+    response.clearCookie('refresh_token', { httpOnly: true, secure: true });
+    return { message: 'User successfully logged out' };
   }
 }

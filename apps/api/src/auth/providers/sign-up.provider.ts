@@ -27,15 +27,15 @@ export class SignUpProvider {
    * @param {SignUpDto} signUpDto - User registration data.
    */
   async signUp(signUpDto: SignUpDto) {
-    const existingUser = await this.usersService.findOneByEmail(
-      signUpDto.email,
-    );
+    let existingUser: User | null = null;
 
-    if (existingUser) {
-      return this.handleExistingUser(existingUser);
+    try {
+      existingUser = await this.usersService.findOneByEmail(signUpDto.email);
+    } catch (err) {
+      return await this.registerNewUser(signUpDto);
     }
 
-    return this.registerNewUser(signUpDto);
+    return await this.handleExistingUser(existingUser);
   }
 
   /**
@@ -50,12 +50,7 @@ export class SignUpProvider {
       throw new ConflictException('User already exists');
     }
 
-    await this.emailQueueService.addEmailToQueue(
-      user.email,
-      'Verification Email',
-      'email-verification',
-      { email: user.email },
-    );
+    await this.emailQueueService.sendEmailVerification(user);
 
     return user;
   }
@@ -66,15 +61,10 @@ export class SignUpProvider {
    * @returns {Promise<User>}
    */
   private async registerNewUser(signUpDto: SignUpDto): Promise<User> {
-    const newUser = await this.usersService.createUser(signUpDto);
+    const user = await this.usersService.createUser(signUpDto);
 
-    await this.emailQueueService.addEmailToQueue(
-      newUser.email,
-      'Verification Email',
-      'email-verification',
-      { email: newUser.email },
-    );
+    await this.emailQueueService.sendEmailVerification(user);
 
-    return newUser;
+    return user;
   }
 }

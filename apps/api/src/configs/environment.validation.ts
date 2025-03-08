@@ -6,6 +6,7 @@ const environmentValidation = Joi.object({
     .valid('development', 'production', 'test', 'staging')
     .default('development'),
   APP_URL: Joi.string().required(),
+  FRONTEND_URL: Joi.string().required(),
 
   // Database Config
   DATABASE_HOST: Joi.string().required(),

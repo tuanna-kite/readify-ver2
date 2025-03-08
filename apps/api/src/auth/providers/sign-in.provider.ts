@@ -1,4 +1,5 @@
 import {
+  ForbiddenException,
   forwardRef,
   Inject,
   Injectable,
@@ -10,6 +11,8 @@ import { UsersService } from '../../users/providers/users.service';
 import { HashingProvider } from './hashing.provider';
 import { GenerateTokensProvider } from './generate-tokens.provider';
 import { IAuthToken } from '../interfaces/auth-tokens.interface';
+import { EmailQueueService } from '../../email/queue/email-queue.service';
+import User from '../../users/user.entity';
 
 @Injectable()
 export class SignInProvider {
@@ -18,6 +21,7 @@ export class SignInProvider {
     private readonly usersService: UsersService,
     private readonly hashingProvider: HashingProvider,
     private readonly generateTokensProvider: GenerateTokensProvider,
+    private readonly emailQueueService: EmailQueueService,
   ) {}
 
   /**
@@ -31,7 +35,27 @@ export class SignInProvider {
    */
   public async signIn(signInDto: SignInDto): Promise<IAuthToken> {
     //   Find the user using email ID
-    const user = await this.usersService.findOneByEmail(signInDto.email);
+    let user: User | null = null;
+
+    try {
+      user = await this.usersService.findOneByEmail(signInDto.email);
+    } catch (error) {
+      console.log(error);
+      throw new UnauthorizedException('Invalid email or password');
+    }
+
+    if (user.emailVerified) {
+      await this.emailQueueService.addEmailToQueue(
+        user.email,
+        'Email Verification',
+        'email-verification',
+        { email: user.email },
+      );
+
+      throw new ForbiddenException(
+        'Email not verified. A verification email has been resent.',
+      );
+    }
 
     //   Compare password to the hash
     let isEqual: boolean = false;

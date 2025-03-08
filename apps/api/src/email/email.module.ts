@@ -10,6 +10,9 @@ import * as path from 'path';
 import { BullModule } from '@nestjs/bull';
 import { EmailQueueService } from './queue/email-queue.service';
 import { EmailProcessor } from './queue/email.processor';
+import JwtConfig from '../configs/jwt.config';
+import { JwtModule } from '@nestjs/jwt';
+import AppConfig from '../configs/app.config';
 
 @Global()
 @Module({
@@ -50,6 +53,9 @@ import { EmailProcessor } from './queue/email.processor';
         },
       }),
     }),
+    ConfigModule.forFeature(JwtConfig),
+    JwtModule.registerAsync(JwtConfig.asProvider()),
+    ConfigModule.forFeature(AppConfig),
   ],
   providers: [EmailService, EmailQueueService, EmailProcessor],
   exports: [EmailService, EmailQueueService],
