@@ -25,8 +25,9 @@ import { Permission } from './permissions/permission.entity';
 import { GroupsModule } from './groups/groups.module';
 import { PermissionsModule } from './permissions/permissions.module';
 import User from './users/user.entity';
-import { APP_INTERCEPTOR } from '@nestjs/core';
+import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { ApiDataResponseInterceptor } from './common/interceptors/api-data-response.interceptor';
+import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 
 const ENV = process.env.NODE_ENV;
 
@@ -75,6 +76,10 @@ const ENV = process.env.NODE_ENV;
     {
       provide: APP_INTERCEPTOR,
       useClass: ApiDataResponseInterceptor,
+    },
+    {
+      provide: APP_FILTER,
+      useClass: HttpExceptionFilter,
     },
   ],
   exports: [AppLoggerService],
