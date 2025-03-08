@@ -13,6 +13,7 @@ import { SignUpDto } from './dto/sign-up.dto';
 import { Response } from 'express';
 import { IAuthToken } from './interfaces/auth-tokens.interface';
 import User from '../users/user.entity';
+import { SendEmailVerificationDto } from './dto/send-email-verification.dto';
 
 @Controller('auth')
 export class AuthController {
@@ -53,11 +54,11 @@ export class AuthController {
    * Logs out the user by clearing authentication cookies.
    * @route POST /auth/sign-out
    * @param {Response} response - Express response object to clear cookies.
-   * @returns {Promise<{ message: string }>} Logout confirmation message.
+   * @returns { message: string } Logout confirmation message.
    */
   @Post('sign-out')
   @HttpCode(HttpStatus.OK)
-  public signOut(@Res() response: Response): Promise<{ message: string }> {
+  public signOut(@Res() response: Response): { message: string } {
     return this.authService.signOut(response);
   }
 
@@ -101,7 +102,11 @@ export class AuthController {
    * @returns {Promise<{ message: string }>} Success message confirming email was sent.
    */
   @Post('send-email-verification')
-  public sendEmailVerification() {}
+  public sendEmailVerification(
+    @Body() sendEmailVerificationDto: SendEmailVerificationDto,
+  ): Promise<{ message: string }> {
+    return this.authService.sendEmailVerification(sendEmailVerificationDto);
+  }
 
   /**
    * Verifies the user's email using a verification token.
@@ -154,7 +159,7 @@ export class AuthController {
   /**
    * Logs the user out from all devices by revoking all refresh tokens.
    * @route POST /auth/sign-out-all
-s   * @returns {Promise<{ message: string }>} Logout confirmation message.
+   * @returns {Promise<{ message: string }>} Logout confirmation message.
    */
   @Post('sign-out-all')
   public signOutAllDevices() {}

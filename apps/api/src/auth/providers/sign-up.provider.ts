@@ -3,18 +3,19 @@ import {
   forwardRef,
   Inject,
   Injectable,
+  NotFoundException,
 } from '@nestjs/common';
 import { SignUpDto } from '../dto/sign-up.dto';
 import { UsersService } from '../../users/providers/users.service';
-import { EmailQueueService } from '../../email/queue/email-queue.service';
 import User from '../../users/user.entity';
+import { EmailVerificationProvider } from './email-verification.provider';
 
 @Injectable()
 export class SignUpProvider {
   constructor(
     @Inject(forwardRef(() => UsersService))
     private readonly usersService: UsersService,
-    private readonly emailQueueService: EmailQueueService,
+    private readonly emailVerificationProvider: EmailVerificationProvider,
   ) {}
 
   /**
@@ -32,7 +33,10 @@ export class SignUpProvider {
     try {
       existingUser = await this.usersService.findOneByEmail(signUpDto.email);
     } catch (err) {
-      return await this.registerNewUser(signUpDto);
+      if (err instanceof NotFoundException) {
+        return await this.registerNewUser(signUpDto);
+      }
+      throw err;
     }
 
     return await this.handleExistingUser(existingUser);
@@ -50,7 +54,7 @@ export class SignUpProvider {
       throw new ConflictException('User already exists');
     }
 
-    await this.emailQueueService.sendEmailVerification(user);
+    await this.emailVerificationProvider.sendEmailVerification(user);
 
     return user;
   }
@@ -63,7 +67,7 @@ export class SignUpProvider {
   private async registerNewUser(signUpDto: SignUpDto): Promise<User> {
     const user = await this.usersService.createUser(signUpDto);
 
-    await this.emailQueueService.sendEmailVerification(user);
+    await this.emailVerificationProvider.sendEmailVerification(user);
 
     return user;
   }

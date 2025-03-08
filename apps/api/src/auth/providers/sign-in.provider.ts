@@ -13,6 +13,7 @@ import { GenerateTokensProvider } from './generate-tokens.provider';
 import { IAuthToken } from '../interfaces/auth-tokens.interface';
 import { EmailQueueService } from '../../email/queue/email-queue.service';
 import User from '../../users/user.entity';
+import { EmailVerificationProvider } from './email-verification.provider';
 
 @Injectable()
 export class SignInProvider {
@@ -22,6 +23,7 @@ export class SignInProvider {
     private readonly hashingProvider: HashingProvider,
     private readonly generateTokensProvider: GenerateTokensProvider,
     private readonly emailQueueService: EmailQueueService,
+    private readonly emailVerificationProvider: EmailVerificationProvider,
   ) {}
 
   /**
@@ -44,13 +46,8 @@ export class SignInProvider {
       throw new UnauthorizedException('Invalid email or password');
     }
 
-    if (user.emailVerified) {
-      await this.emailQueueService.addEmailToQueue(
-        user.email,
-        'Email Verification',
-        'email-verification',
-        { email: user.email },
-      );
+    if (!user.emailVerified) {
+      await this.emailVerificationProvider.sendEmailVerification(user);
 
       throw new ForbiddenException(
         'Email not verified. A verification email has been resent.',
