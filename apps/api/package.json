@@ -27,6 +27,7 @@
     "@nestjs/config": "^4.0.1",
     "@nestjs/core": "^11.0.1",
     "@nestjs/jwt": "^11.0.0",
+    "@nestjs/mapped-types": "*",
     "@nestjs/typeorm": "^11.0.0",
     "bull": "^4.16.5",
     "bullmq": "^5.41.7",

@@ -2,16 +2,16 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { UsersModule } from './users/users.module';
-import { AuthModule } from './auth/auth.module';
-import { ProductsModule } from './products/products.module';
-import { CategoriesModule } from './categories/categories.module';
-import { TagsModule } from './tags/tags.module';
-import { AuthorsModule } from './authors/authors.module';
-import { OrdersModule } from './orders/orders.module';
-import { PaymentsModule } from './payments/payments.module';
+import { UsersModule } from './identity/users/users.module';
+import { AuthModule } from './identity/auth/auth.module';
+import { ProductsModule } from './catalogs/products/products.module';
+import { CategoriesModule } from './catalogs/categories/categories.module';
+import { TagsModule } from './catalogs/tags/tags.module';
+import { AuthorsModule } from './catalogs/authors/authors.module';
+import { OrdersModule } from './checkouts/orders/orders.module';
+import { PaymentsModule } from './checkouts/payments/payments.module';
 import { ContactsModule } from './contact/contacts.module';
-import { AdminsModule } from './admins/admins.module';
+import { AdminsModule } from './identity/admins/admins.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { VendorsModule } from './vendors/vendors.module';
 import AppConfig from './configs/app.config';
@@ -20,11 +20,15 @@ import environmentValidation from './configs/environment.validation';
 import { EConfigKeys } from './configs/config-keys';
 import { EmailModule } from './email/email.module';
 import { AppLoggerService } from './logger/app-logger.service';
-import { GroupsModule } from './groups/groups.module';
-import { PermissionsModule } from './permissions/permissions.module';
+import { GroupsModule } from './identity/groups/groups.module';
+import { PermissionsModule } from './identity/permissions/permissions.module';
 import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { ApiDataResponseInterceptor } from './common/interceptors/api-data-response.interceptor';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
+import { BundlesModule } from './catalogs/bundles/bundles.module';
+import { SeriesModule } from './catalogs/series/series.module';
+import { OrderItemsModule } from './checkouts/order-items/order-items.module';
+import { CartsModule } from './checkouts/carts/carts.module';
 
 const ENV = process.env.NODE_ENV;
 
@@ -66,6 +70,10 @@ const ENV = process.env.NODE_ENV;
     EmailModule,
     GroupsModule,
     PermissionsModule,
+    BundlesModule,
+    SeriesModule,
+    OrderItemsModule,
+    CartsModule,
   ],
   providers: [
     AppService,

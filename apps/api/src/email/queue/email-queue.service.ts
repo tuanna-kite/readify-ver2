@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { InjectQueue } from '@nestjs/bull';
 import { Queue } from 'bull';
-import User from '../../users/user.entity';
+import User from '../../identity/users/user.entity';
 import { JwtService } from '@nestjs/jwt';
 import JwtConfig from '../../configs/jwt.config';
 import { ConfigType } from '@nestjs/config';

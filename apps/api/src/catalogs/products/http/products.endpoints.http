@@ -1,0 +1,12 @@
+POST http://localhost:3001/products
+Content-Type: application/json
+
+{
+  "title": "30 Bộ Đề Trắc Nghiệm - Luyện Thi THPT Quốc Gia 2022: - Vật Lí - Hóa Học - Sinh Học",
+  "slug": "30-bo-de-trac-nghiem-luyen-thi-thpt-quoc-gia-2022",
+  "year": 2022,
+  "price": 35000,
+  "description": "Test book"
+}
+
+###
