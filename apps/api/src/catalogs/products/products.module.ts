@@ -7,6 +7,7 @@ import { CategoriesModule } from '../categories/categories.module';
 import { SeriesModule } from '../series/series.module';
 import { BundlesModule } from '../bundles/bundles.module';
 import { AuthorsModule } from '../authors/authors.module';
+import { TagsModule } from '../tags/tags.module';
 
 @Module({
   controllers: [ProductsController],
@@ -17,6 +18,7 @@ import { AuthorsModule } from '../authors/authors.module';
     forwardRef(() => SeriesModule),
     forwardRef(() => BundlesModule),
     AuthorsModule,
+    TagsModule,
   ],
   exports: [ProductsService],
 })

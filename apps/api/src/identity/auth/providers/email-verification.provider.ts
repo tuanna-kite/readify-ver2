@@ -7,7 +7,7 @@ import { UsersService } from '../../users/providers/users.service';
 import { IAuthToken } from '../interfaces/auth-tokens.interface';
 import { GenerateTokensProvider } from './generate-tokens.provider';
 import { SendEmailVerificationDto } from '../dto/send-email-verification.dto';
-import { EmailQueueService } from '../../../email/queue/email-queue.service';
+import { EmailQueueService } from '../../../common/modules/email/queue/email-queue.service';
 
 @Injectable()
 export class EmailVerificationProvider {

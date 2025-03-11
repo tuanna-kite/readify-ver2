@@ -40,4 +40,9 @@ export class CreateProductDto {
   @IsArray()
   @IsString({ each: true })
   bundles?: string[];
+
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  tags?: string[];
 }

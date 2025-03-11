@@ -10,16 +10,15 @@ import { TagsModule } from './catalogs/tags/tags.module';
 import { AuthorsModule } from './catalogs/authors/authors.module';
 import { OrdersModule } from './checkouts/orders/orders.module';
 import { PaymentsModule } from './checkouts/payments/payments.module';
-import { ContactsModule } from './contact/contacts.module';
 import { AdminsModule } from './identity/admins/admins.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { VendorsModule } from './vendors/vendors.module';
+import { VendorsModule } from './identity/vendors/vendors.module';
 import AppConfig from './configs/app.config';
 import DatabaseConfig from './configs/database.config';
 import environmentValidation from './configs/environment.validation';
 import { EConfigKeys } from './configs/config-keys';
-import { EmailModule } from './email/email.module';
-import { AppLoggerService } from './logger/app-logger.service';
+import { EmailModule } from './common/modules/email/email.module';
+import { AppLoggerService } from './common/modules/logger/app-logger.service';
 import { GroupsModule } from './identity/groups/groups.module';
 import { PermissionsModule } from './identity/permissions/permissions.module';
 import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
@@ -29,6 +28,9 @@ import { BundlesModule } from './catalogs/bundles/bundles.module';
 import { SeriesModule } from './catalogs/series/series.module';
 import { OrderItemsModule } from './checkouts/order-items/order-items.module';
 import { CartsModule } from './checkouts/carts/carts.module';
+import { PromotionsModule } from './checkouts/promotions/promotions.module';
+import { SalesEventsModule } from './checkouts/sales-events/sales-events.module';
+import { MediaModule } from './common/modules/media/media.module';
 
 const ENV = process.env.NODE_ENV;
 
@@ -64,7 +66,6 @@ const ENV = process.env.NODE_ENV;
     AuthorsModule,
     OrdersModule,
     PaymentsModule,
-    ContactsModule,
     AdminsModule,
     VendorsModule,
     EmailModule,
@@ -74,6 +75,9 @@ const ENV = process.env.NODE_ENV;
     SeriesModule,
     OrderItemsModule,
     CartsModule,
+    PromotionsModule,
+    SalesEventsModule,
+    MediaModule,
   ],
   providers: [
     AppService,
@@ -93,5 +97,5 @@ const ENV = process.env.NODE_ENV;
 export class AppModule {}
 
 /**
- * TODO: Setup JwtModule
+ * TODO: Setup Authorization Guard
  */

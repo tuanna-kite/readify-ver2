@@ -1,7 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
-import { AppLoggerService } from './logger/app-logger.service';
+import { AppLoggerService } from './common/modules/logger/app-logger.service';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);

@@ -11,7 +11,7 @@ import { UsersService } from '../../users/providers/users.service';
 import { HashingProvider } from './hashing.provider';
 import { GenerateTokensProvider } from './generate-tokens.provider';
 import { IAuthToken } from '../interfaces/auth-tokens.interface';
-import { EmailQueueService } from '../../../email/queue/email-queue.service';
+import { EmailQueueService } from '../../../common/modules/email/queue/email-queue.service';
 import User from '../../users/user.entity';
 import { EmailVerificationProvider } from './email-verification.provider';
 

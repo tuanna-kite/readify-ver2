@@ -11,7 +11,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
 import { HashingProvider } from '../../auth/providers/hashing.provider';
 import { CreateUserDto } from '../dto/create-user.dto';
-import { EmailQueueService } from '../../../email/queue/email-queue.service';
+import { EmailQueueService } from '../../../common/modules/email/queue/email-queue.service';
 
 @Injectable()
 export class UsersService {

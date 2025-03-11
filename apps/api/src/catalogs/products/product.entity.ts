@@ -11,6 +11,7 @@ import { Bundle } from '../bundles/bundle.entity';
 import { Author } from '../authors/author.entity';
 import { Category } from '../categories/category.entity';
 import { EntityWithTimestamp } from '../../common/entities/entity-with-timestamp.entity';
+import { Tag } from '../tags/tag.entity';
 
 @Entity('products')
 export class Product extends EntityWithTimestamp {
@@ -60,4 +61,8 @@ export class Product extends EntityWithTimestamp {
     nullable: true,
   })
   bundles?: Bundle[];
+
+  @ManyToMany(() => Tag, (tag) => tag.products)
+  @JoinTable()
+  tags?: Tag[];
 }

@@ -14,6 +14,7 @@ import { CategoriesService } from '../../categories/providers/categories.service
 import { AuthorsService } from '../../authors/providers/authors/authors.service';
 import { SeriesService } from '../../series/providers/series.service';
 import { BundlesService } from '../../bundles/providers/bundles.service';
+import { TagsService } from '../../tags/providers/tags.service';
 
 @Injectable()
 export class ProductsService {
@@ -26,6 +27,7 @@ export class ProductsService {
     private readonly seriesService: SeriesService,
     @Inject(forwardRef(() => BundlesService))
     private readonly bundlesService: BundlesService,
+    private readonly tagsService: TagsService,
   ) {}
 
   async create(createProductDto: CreateProductDto): Promise<Product> {
@@ -60,12 +62,18 @@ export class ProductsService {
       ? await this.bundlesService.findManyBySlugs(createProductDto.bundles)
       : undefined;
 
+    // Check valid Tags
+    const tags = createProductDto.tags
+      ? await this.tagsService.findManyBySlugs(createProductDto.tags)
+      : undefined;
+
     const newProduct = this.productsRepository.create({
       ...createProductDto,
       categories,
       author,
       series,
       bundles,
+      tags,
     });
     return await this.productsRepository.save(newProduct);
   }
