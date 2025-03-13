@@ -1,0 +1,17 @@
+import Navbar from "@/components/layout/navbar";
+import React from "react";
+import Footer from "@/components/layout/Footer";
+
+export default function MainLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <>
+      <Navbar />
+      {children}
+      <Footer />
+    </>
+  );
+}
