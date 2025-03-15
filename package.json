@@ -9,6 +9,7 @@
     "check-types": "turbo run check-types"
   },
   "devDependencies": {
+    "@compodoc/compodoc": "^1.1.26",
     "@types/bcrypt": "^5.0.2",
     "prettier": "^3.5.3",
     "turbo": "^2.4.4",
@@ -23,9 +24,8 @@
     "packages/*"
   ],
   "dependencies": {
-    "bcrypt": "^5.1.1",
-    "class-transformer": "^0.5.1",
-    "class-validator": "^0.14.1",
-    "joi": "^17.13.3"
+    "joi": "^17.13.3",
+    "swiper": "^11.2.5",
+    "tailwindcss-animate": "^1.0.7"
   }
 }

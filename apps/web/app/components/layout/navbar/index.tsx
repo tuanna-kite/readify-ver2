@@ -13,23 +13,25 @@ const NavbarRoutes: { name: string; path: string }[] = [
 
 function Navbar() {
   return (
-    <div className="flex justify-between items-center">
-      {/* Nav Routes */}
-      <div className="flex space-x-8">
-        <div>Logo</div>
+    <div className="bg-transparent fixed z-20 w-full py-4">
+      <div className="flex justify-between items-center mx-auto max-w-7xl">
+        {/* Nav Routes */}
+        <div className="flex space-x-8">
+          <div>Logo</div>
 
-        {NavbarRoutes.map(({ name, path }) => (
-          <Link key={path} href={path}>
-            {name}
-          </Link>
-        ))}
-      </div>
+          {NavbarRoutes.map(({ name, path }) => (
+            <Link key={path} href={path}>
+              {name}
+            </Link>
+          ))}
+        </div>
 
-      {/* Buttons */}
-      <div className="flex space-x-8">
-        <SearchPopup />
-        <SignUpPopup />
-        <SignInPopup />
+        {/* Buttons */}
+        <div className="flex space-x-6 items-center">
+          <SearchPopup />
+          <SignUpPopup />
+          <SignInPopup />
+        </div>
       </div>
     </div>
   );
