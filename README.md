@@ -1,84 +1,76 @@
-# Turborepo starter
+# **Project Overview: Readify**
 
-This Turborepo starter is maintained by the Turborepo core team.
+## **Introduction**
 
-## Using this example
+Readify is a modern web application designed to enhance the reading experience by providing an intuitive, seamless, and efficient platform for users. It features a **Next.js-based frontend** and a **NestJS-powered backend**, incorporating industry-standard technologies for optimized performance, scalability, and maintainability.
 
-Run the following command:
+This document provides an overview of the project's structure, technologies used, and setup instructions.
 
-```sh
-npx create-turbo@latest
-```
+---
 
-## What's inside?
+## **Project Structure**
 
-This Turborepo includes the following packages/apps:
+### **1. Client Application** (`/apps/web`)
 
-### Apps and Packages
+The frontend is built using Next.js and follows best practices in UI/UX development. It leverages the following technologies:
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+- **[Next.js](https://nextjs.org/docs)** – React framework for server-side rendering and static site generation.
+- **[ShadCN](https://ui.shadcn.com/)** – A collection of customizable UI components.
+- **[React Hook Form](https://react-hook-form.com/docs/get-started)** – A performant form management library.
+- **[Zustand](https://docs.pmnd.rs/zustand/getting-started/introduction)** – A lightweight state management library.
+- **[React Query](https://tanstack.com/query/latest/docs/react/overview)** – Data fetching and caching library for React.
+- **[Zod](https://zod.dev/)** – TypeScript-first schema validation for form handling and API validation.
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+---
 
-### Utilities
+### **2. Backend Application** (`/apps/backend`)
 
-This Turborepo has some additional tools already setup for you:
+The backend is powered by **NestJS**, ensuring a modular and scalable architecture. It integrates the following core technologies:
 
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+- **[NestJS](https://docs.nestjs.com/)** – A progressive Node.js framework for building efficient, reliable, and scalable applications.
+- **[TypeORM](https://typeorm.io/)** – An ORM for TypeScript and JavaScript with support for PostgresSQL and other databases.
+- **[Class Validator & Class Transformer](https://github.com/typestack/class-validator)** – Provides object validation and transformation.
+- **[PostgreSQL](https://www.postgresql.org/docs/)** – A powerful, open-source relational database system.
+- **[Redis](https://redis.io/docs/)** – In-memory data structure store for caching and real-time processing.
+- **[JWT (JSON Web Tokens)](https://jwt.io/)** – Secure authentication and authorization mechanism.
 
-### Build
+---
 
-To build all apps and packages, run the following command:
+## **Installation & Setup**
 
-```
-cd my-turborepo
-pnpm build
-```
+### **Prerequisites**
 
-### Develop
+Ensure the following services are running before starting the project:
 
-To develop all apps and packages, run the following command:
+- PostgreSQL
+- Redis Server
 
-```
-cd my-turborepo
-pnpm dev
-```
+### **Setup Steps**
 
-### Remote Caching
+1. Copy the environment example file and create a development environment file:
+   ```bash
+   cp .env.example .env.development
+   ```
+2. Install dependencies and start the development server:
+   ```bash
+   npm run dev
+   ```
+3. _(Optional)_ Generate API documentation using **Compodoc**:
+   ```bash
+   npm run docs
+   ```
 
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
+### **API Documentation**
 
-Turborepo can use a technique known as [Remote Caching](https://turbo.build/repo/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
+Once the backend is running, you can access the API documentation at:  
+📌 **[http://localhost:3001/docs](http://localhost:3001/docs)**
 
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
+---
 
-```
-cd my-turborepo
-npx turbo login
-```
+## **Contributing**
 
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
+Feel free to contribute by reporting issues, submitting feature requests, or improving documentation.
 
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
+---
 
-```
-npx turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turbo.build/repo/docs/core-concepts/monorepos/running-tasks)
-- [Caching](https://turbo.build/repo/docs/core-concepts/caching)
-- [Remote Caching](https://turbo.build/repo/docs/core-concepts/remote-caching)
-- [Filtering](https://turbo.build/repo/docs/core-concepts/monorepos/filtering)
-- [Configuration Options](https://turbo.build/repo/docs/reference/configuration)
-- [CLI Usage](https://turbo.build/repo/docs/reference/command-line-reference)
+This structured README provides clear guidance on the project and its setup while ensuring maintainability and ease of use. 🚀
