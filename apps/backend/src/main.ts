@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import { AppLoggerService } from './common/modules/logger/app-logger.service';
+import { setupSwagger } from './infrastructure/swagger.config';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -24,13 +25,14 @@ async function bootstrap() {
 
   app.enableCors();
 
-  const port = process.env.PORT ?? 3001;
+  // ✅ Setup Swagger
+  const port = parseInt(process.env.PORT ?? '3001', 10);
+  if (process.env.NODE_ENV !== 'production') {
+    setupSwagger(app, port);
+  }
+
   await app.listen(port);
   logger.log(`🚀 Server running on http://localhost:${port}`, 'Bootstrap');
 }
 
 void bootstrap();
-
-/**
- * TODO: Setup Swagger and CompoDoc
- */
