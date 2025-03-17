@@ -10,12 +10,7 @@ export async function GET() {
     const API = await getServerAxios();
     const res = await API.get("/users/me");
 
-    return handleSuccessResponse(
-      {
-        user: res.data,
-      },
-      "User retrieved successfully",
-    );
+    return handleSuccessResponse(res.data, "User retrieved successfully");
   } catch (error: unknown) {
     return handleApiError(error);
   }

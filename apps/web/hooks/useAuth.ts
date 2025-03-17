@@ -7,7 +7,7 @@ import { ApiRoutes } from "@/lib/routes/ApiRoutes";
 import { queryClient } from "@/context/QueryBuilder";
 
 export function useAuth() {
-  const { setUser, logout } = useAuthStore();
+  const { setUser, signOut } = useAuthStore();
   const router = useRouter();
 
   // ✅ Mutation for sign in
@@ -29,8 +29,9 @@ export function useAuth() {
       const getUserRes = await API_CLIENT.get(ApiRoutes.auth.me);
       return getUserRes.data;
     },
-    onSuccess: (data) => {
-      setUser(data.user); // ✅ Store user in Zustand
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["user"] });
+      // ✅ Store user in Zustand
       router.push(Routes.home); // ✅ Redirect after login
     },
     onError: () => {
@@ -60,10 +61,11 @@ export function useAuth() {
     mutationFn: async () => {
       await API_CLIENT.post("/auth/sign-out"); // ✅ Call logout API
     },
-    onSuccess: () => {
-      logout(); // ✅ Clear Zustand store
-      queryClient.clear(); // ✅ Clear React Query cache
-      router.push("/sign-in"); // ✅ Redirect to login page
+    onSuccess: async () => {
+      console.log("signOut");
+      await queryClient.invalidateQueries({ queryKey: ["user"] }); // ✅ Clear React Query cache
+      signOut(); // ✅ Clear Zustand store
+      router.push(Routes.home); // ✅ Redirect to login page
     },
   });
 

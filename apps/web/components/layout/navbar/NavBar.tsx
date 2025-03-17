@@ -2,11 +2,14 @@
 
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Routes } from "../../../lib/routes/routes";
+import { Routes } from "@/lib/routes/routes";
 import SignInPopup from "@/components/layout/navbar/SignInPopup";
 import SignUpPopup from "@/components/layout/navbar/SignUpPopup";
 import SearchPopup from "@/components/layout/navbar/SearchPopup";
 import NavLink from "@/components/layout/navbar/NavLink";
+import { useAuthStore } from "@/store/useAuthStore";
+import { useAuthContext } from "@/context/AuthProvider";
+import { Button } from "@/components/ui/button";
 
 const NavbarRoutes: { name: string; path: string }[] = [
   { name: "Sách điện tử", path: Routes.store },
@@ -15,6 +18,7 @@ const NavbarRoutes: { name: string; path: string }[] = [
 
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const { user, isAuthenticated, signOut } = useAuthContext();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -53,9 +57,18 @@ function Navbar() {
 
           {/* Buttons */}
           <div className="flex space-x-6 items-center">
-            <SearchPopup />
-            <SignUpPopup />
-            <SignInPopup />
+            {isAuthenticated ? (
+              <div className="flex items-center space-x-4">
+                <p>{user.email}</p>
+                <Button onClick={signOut}>Logout</Button>
+              </div>
+            ) : (
+              <>
+                <SearchPopup />
+                <SignUpPopup />
+                <SignInPopup />
+              </>
+            )}
           </div>
         </div>
       </div>

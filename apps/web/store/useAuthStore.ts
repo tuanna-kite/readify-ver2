@@ -4,12 +4,12 @@ interface AuthState {
   user: null | { id: string; email: string };
   isAuthenticated: boolean;
   setUser: (user: AuthState["user"]) => void;
-  logout: () => void;
+  signOut: () => void;
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
   user: null,
   isAuthenticated: false,
   setUser: (user) => set({ user, isAuthenticated: !!user }),
-  logout: () => set({ user: null, isAuthenticated: false }),
+  signOut: () => set({ user: null, isAuthenticated: false }),
 }));

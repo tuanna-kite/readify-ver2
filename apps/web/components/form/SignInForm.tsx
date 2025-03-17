@@ -27,10 +27,10 @@ function SignInForm() {
     resolver: zodResolver(SignInSchema),
   });
 
-  const { loginMutation } = useAuth();
+  const { signInMutation } = useAuth();
 
   const onSubmit: SubmitHandler<FormFields> = (data) => {
-    loginMutation.mutate(data);
+    signInMutation.mutate(data);
   };
 
   return (
