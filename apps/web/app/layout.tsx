@@ -7,6 +7,7 @@ import { AuthProvider } from '@/context/AuthProvider';
 export const metadata: Metadata = {
   title: "Readify",
   description: "Ebook for Everyone!",
+  viewport: "width=device-width, initial-scale=1",
 };
 
 export default function RootLayout({

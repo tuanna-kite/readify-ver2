@@ -66,7 +66,7 @@ function Navbar() {
               <>
                 <SearchPopup />
                 <SignUpPopup />
-                <SignInPopup />
+                <SignInPopup asChild/>
               </>
             )}
           </div>

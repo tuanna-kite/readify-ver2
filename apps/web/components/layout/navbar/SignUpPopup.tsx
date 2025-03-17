@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -10,36 +10,61 @@ import {
 import { Button } from "@/components/ui/button";
 import SignUpForm from "@/components/form/SignUpForm";
 import GoogleIcon from "@/components/icons/GoogleIcon";
+import OtpPopup from "@/components/layout/navbar/OtpPopup";
+import SignInPopup from '@/components/layout/navbar/SignInPopup';
 
 function SignUpPopup() {
+  const [openOtp, setOpenOtp] = React.useState(false);
+  const [open, setOpen] = useState(false);
+  const [openSignIn, setOpenSignIn] = useState(false);
+  const handleOpenOtp = () => {
+    setOpenOtp(true);
+    setOpen(false);
+  };
+
+  const handleOpenSignIn = () => {
+    setOpenSignIn(true);
+    setOpen(false);
+  }
+
   return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="ghost">Đăng ký</Button>
-      </DialogTrigger>
-      <DialogContent className="w-[440px]">
-        <DialogHeader>
-          <DialogTitle>Đăng ký tài khoản</DialogTitle>
-          <DialogDescription>
-            Đăng ký để mua và theo dõi quá trình đọc sách.
-          </DialogDescription>
-        </DialogHeader>
+    <>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogTrigger asChild>
+          <Button variant="ghost">Đăng ký</Button>
+        </DialogTrigger>
+        <DialogContent className="w-[440px]">
+          <DialogHeader>
+            <DialogTitle>Đăng ký tài khoản</DialogTitle>
+            <DialogDescription>
+              Đăng ký để mua và theo dõi quá trình đọc sách.
+            </DialogDescription>
+          </DialogHeader>
 
-        <SignUpForm />
+          <SignUpForm submit={handleOpenOtp} />
 
-        <div className="text-disabled text-sm text-center">Hoặc</div>
+          <div className="text-disabled text-sm text-center">Hoặc</div>
 
-        <Button className="w-full font-light relative" variant="outline">
-          <GoogleIcon className="absolute left-6" /> Đăng ký với Google
-        </Button>
+          <Button className="w-full font-light relative" variant="outline">
+            <GoogleIcon className="absolute left-6" /> Đăng ký với Google
+          </Button>
 
-        <p className="text-sm text-text-secondary text-center font-light">
-          Bằng việc nhấn “Đăng ký”, bạn đã đọc và đồng ý với{" "}
-          <strong className="font-bold">điều kiện</strong> và{" "}
-          <strong className="font-bold">điều khoản</strong> của Readify
-        </p>
-      </DialogContent>
-    </Dialog>
+          <p className="text-sm text-text-secondary text-center font-light">
+            Bằng việc nhấn “Đăng ký”, bạn đã đọc và đồng ý với{" "}
+            <strong className="font-bold">điều kiện</strong> và{" "}
+            <strong className="font-bold">điều khoản</strong> của Readify
+          </p>
+
+          <div className="flex justify-center">
+            <div>Bạn đã có tài khoản?</div>
+            <a className="text-primary cursor-pointer" onClick={handleOpenSignIn}>Đăng nhập</a>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <OtpPopup open={openOtp} onOpenChange={setOpenOtp} />
+      {/*<SignInPopup open={openSignIn} onOpenChange={setOpenSignIn} asChild={false}/>*/}
+    </>
   );
 }
 
