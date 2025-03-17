@@ -5,8 +5,9 @@ import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow, Pagination } from "swiper/modules";
+import { BookCover } from "@/components/ui/book-cover/BookCover";
 
-function BookCover({ images }: { images: string[] }) {
+function BookCarousel({ images }: { images: string[] }) {
   return (
     <div className="w-full lg:w-3/5">
       <div>
@@ -36,20 +37,12 @@ function BookCover({ images }: { images: string[] }) {
           {images.map((imgUrl, idx) => (
             <SwiperSlide
               key={imgUrl + idx}
+              className="max-w-[284px]"
               style={{
-                width: "50%",
-                maxWidth: "284px",
-                aspectRatio: "2/3",
-                borderRadius: "10px",
+                width: "40%",
               }}
             >
-              <div
-                className="block w-full h-full rounded-lg"
-                style={{
-                  background: `linear-gradient(90deg, rgba(2, 0, 36, 0.16) 0%, rgba(0, 0, 0, 0.20) 1.8%, rgba(255, 255, 255, 0.14) 3.2%, rgba(0, 0, 0, 0.13) 5%, rgba(247, 254, 255, 0.11) 10%, rgba(255, 255, 255, 0.00) 50%), 
-              url("${imgUrl}") lightgray 50% / cover no-repeat`,
-                }}
-              />
+              <BookCover imageUrl={imgUrl} />
             </SwiperSlide>
           ))}
         </Swiper>
@@ -58,4 +51,4 @@ function BookCover({ images }: { images: string[] }) {
   );
 }
 
-export default BookCover;
+export default BookCarousel;

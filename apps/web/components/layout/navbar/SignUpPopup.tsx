@@ -17,7 +17,7 @@ function SignUpPopup() {
       <DialogTrigger asChild>
         <Button variant="ghost">Đăng ký</Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent className="w-[440px]">
         <DialogHeader>
           <DialogTitle>Đăng ký tài khoản</DialogTitle>
           <DialogDescription>

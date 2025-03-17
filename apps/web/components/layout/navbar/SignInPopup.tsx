@@ -15,7 +15,7 @@ function SignInPopup() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button>Đăng nhập</Button>
+        <Button className="h-10">Đăng nhập</Button>
       </DialogTrigger>
       <DialogContent className="w-[440px]">
         <DialogHeader>

@@ -1,5 +1,5 @@
 import React from "react";
-import BookCarousel from "@/components/ui/book-cover/BookCover";
+import BookCarousel from "@/components/home/hero/BookCarousel";
 
 function Hero() {
   return (
