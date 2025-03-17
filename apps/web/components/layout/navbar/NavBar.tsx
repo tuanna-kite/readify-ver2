@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Routes } from "../../../../lib/routes";
+import { Routes } from "../../../lib/routes/routes";
 import SignInPopup from "@/components/layout/navbar/SignInPopup";
 import SignUpPopup from "@/components/layout/navbar/SignUpPopup";
 import SearchPopup from "@/components/layout/navbar/SearchPopup";

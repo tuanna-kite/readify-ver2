@@ -1,4 +1,4 @@
-import Hero from "@/components/home/Hero";
+import Hero from "@/components/home/hero/Hero";
 import BestSellers from "@/components/home/BestSellers";
 import Trending from "@/components/home/Trending";
 import ExclusiveContent from "@/components/home/ExclusiveContent";

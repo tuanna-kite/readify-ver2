@@ -53,8 +53,7 @@ export class JwtAuthGuard implements CanActivate {
     }
 
     try {
-      const user = await this.usersService.findOneById(decoded.sub);
-      request.user = decoded;
+      request.user = await this.usersService.findOneById(decoded.sub);
     } catch (err) {
       console.log(err);
       throw new UnauthorizedException('Unable to verify user');

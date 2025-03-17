@@ -1,4 +1,4 @@
-import Navbar from "@/components/layout/navbar";
+import Navbar from "@/components/layout/navbar/NavBar";
 import React from "react";
 import Footer from "@/components/layout/Footer";
 
