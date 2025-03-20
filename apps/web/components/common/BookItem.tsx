@@ -28,11 +28,11 @@ const BookCard = (data: PropsBook) => {
       </div>
 
       {/* Book info */}
-      <div className="text-lg font-medium truncate">{data.title}</div>
+      <div className="text-lg font-medium truncate mt-5">{data.title}</div>
       <div className="text-gray-500 text-sm">{data.author}</div>
 
       {/* Price info */}
-      <div className="flex items-center mt-1">
+      <div className="flex items-cente">
         <span className="text-amber-500 font-bold text-xl">{data.salePrice}</span>
         <span className="text-gray-400 line-through text-sm ml-2">{data.originalPrice}</span>
       </div>

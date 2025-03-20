@@ -9,8 +9,6 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import { Card, CardContent } from "@/components/ui/card";
-import { ChevronRight, MoveRight } from 'lucide-react';
 
 interface Book {
   id: number;
