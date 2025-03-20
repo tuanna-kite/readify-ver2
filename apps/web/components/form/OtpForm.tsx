@@ -53,7 +53,7 @@ export function OtpForm() {
               <FormControl>
                 <InputOTP containerClassName="flex justify-center"  maxLength={6} {...field}>
                   <InputOTPGroup className="space-x-2">
-                    <InputOTPSlot index={0} className="rounded-md border-l" />
+                    <InputOTPSlot index={0} className="rounded-md border-l item" />
                     <InputOTPSlot index={1} className="rounded-md border-l" />
                     <InputOTPSlot index={2} className="rounded-md border-l" />
                     <InputOTPSlot index={3} className="rounded-md border-l" />
