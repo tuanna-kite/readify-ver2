@@ -2,7 +2,6 @@ import { Module } from '@nestjs/common';
 import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UsersModule } from './identity/users/users.module';
 import { AuthModule } from './identity/auth/auth.module';
@@ -16,7 +15,7 @@ import { AdminsModule } from './identity/admins/admins.module';
 import { VendorsModule } from './identity/vendors/vendors.module';
 import { EConfigKeys } from './configs/config-keys';
 import { EmailModule } from './common/modules/email/email.module';
-import { AppLoggerService } from './common/modules/logger/app-logger.service';
+import { PinoLoggerService } from './common/modules/logger/pino-logger.service';
 import { GroupsModule } from './identity/groups/groups.module';
 import { PermissionsModule } from './identity/permissions/permissions.module';
 import { ApiDataResponseInterceptor } from './common/interceptors/api-data-response.interceptor';
@@ -28,6 +27,7 @@ import { CartsModule } from './checkouts/carts/carts.module';
 import { PromotionsModule } from './checkouts/promotions/promotions.module';
 import { SalesEventsModule } from './checkouts/sales-events/sales-events.module';
 import { MediaModule } from './common/modules/media/media.module';
+import { VerificationsModule } from './identity/verifications/verifications.module';
 import AppConfig from './configs/app.config';
 import DatabaseConfig from './configs/database.config';
 import environmentValidation from './configs/environment.validation';
@@ -59,6 +59,7 @@ const ENV = process.env.NODE_ENV;
       }),
     }),
     AuthModule,
+    VerificationsModule,
     UsersModule,
     ProductsModule,
     CategoriesModule,
@@ -79,19 +80,7 @@ const ENV = process.env.NODE_ENV;
     SalesEventsModule,
     MediaModule,
   ],
-  providers: [
-    AppService,
-    AppLoggerService,
-    {
-      provide: APP_INTERCEPTOR,
-      useClass: ApiDataResponseInterceptor,
-    },
-    {
-      provide: APP_FILTER,
-      useClass: HttpExceptionFilter,
-    },
-  ],
-  exports: [AppLoggerService],
-  controllers: [],
+  providers: [AppService, PinoLoggerService],
+  exports: [PinoLoggerService],
 })
 export class AppModule {}

@@ -17,7 +17,7 @@ export class ApiDataResponseInterceptor<T> implements NestInterceptor<T, any> {
       map((data) => ({
         status: ResponseStatus.Success,
         message: response.statusMessage || 'Request successful',
-        data: data ?? null, // Ensures `null` is returned if no data
+        data: data ?? null, // ✅ Ensures `null` is returned if no data
       })),
     );
   }

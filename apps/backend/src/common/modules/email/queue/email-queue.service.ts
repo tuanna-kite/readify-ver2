@@ -55,4 +55,16 @@ export class EmailQueueService {
       },
     );
   }
+
+  sendOtp(user: User, code: string) {
+    return this.addEmailToQueue<{ email: string; code: string }>(
+      user.email,
+      'Verification Email',
+      'email-otp',
+      {
+        code,
+        email: user.email,
+      },
+    );
+  }
 }

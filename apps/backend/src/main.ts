@@ -1,16 +1,24 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
-import { AppLoggerService } from './common/modules/logger/app-logger.service';
 import { setupSwagger } from './infrastructure/swagger.config';
+import { PinoLoggerService } from './common/modules/logger/pino-logger.service';
+import { PinoLoggerInterceptor } from './common/interceptors/pino-logger.interceptor';
+import { ApiDataResponseInterceptor } from './common/interceptors/api-data-response.interceptor';
+import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  const logger = app.get(AppLoggerService);
-
-  // ✅ Use CustomLogger globally
+  const logger = app.get(PinoLoggerService);
   app.useLogger(logger);
+
+  // ✅ Apply Pino Logger Interceptor globally
+  app.useGlobalInterceptors(new PinoLoggerInterceptor(logger));
+
+  app.useGlobalInterceptors(new ApiDataResponseInterceptor());
+
+  app.useGlobalFilters(new HttpExceptionFilter(logger));
 
   app.useGlobalPipes(
     new ValidationPipe({
@@ -32,7 +40,7 @@ async function bootstrap() {
   }
 
   await app.listen(port);
-  logger.log(`🚀 Server running on http://localhost:${port}`, 'Bootstrap');
+  console.log(`🚀 Server running on http://localhost:${port}`, 'Bootstrap');
 }
 
 void bootstrap();
