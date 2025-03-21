@@ -1,17 +1,70 @@
 import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiResponse,
+  ApiBody,
+  ApiParam,
+} from '@nestjs/swagger';
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { CategoriesService } from './providers/categories.service';
+import { Category } from './category.entity';
 
+@ApiTags('Categories')
 @Controller('categories')
 export class CategoriesController {
   constructor(private readonly categoriesService: CategoriesService) {}
 
+  /**
+   * Creates a new category
+   */
   @Post()
+  @ApiOperation({ summary: 'Create a new category' })
+  @ApiBody({ type: CreateCategoryDto })
+  @ApiResponse({
+    status: 201,
+    description: 'Category created successfully',
+    schema: {
+      example: {
+        status: 'success',
+        message: 'Category created successfully',
+        data: {
+          id: 'uuid',
+          name: 'Science',
+          slug: 'science',
+          parentId: null,
+        },
+      },
+    },
+  })
+  @ApiResponse({ status: 409, description: 'Category already exists' })
   create(@Body() createCategoryDto: CreateCategoryDto) {
     return this.categoriesService.create(createCategoryDto);
   }
 
+  /**
+   * Retrieves a category by slug
+   */
   @Get(':slug')
+  @ApiOperation({ summary: 'Get category by slug' })
+  @ApiParam({ name: 'slug', description: 'The slug of the category' })
+  @ApiResponse({
+    status: 200,
+    description: 'Category retrieved successfully',
+    schema: {
+      example: {
+        status: 'success',
+        message: 'Request successful',
+        data: {
+          id: 'uuid',
+          name: 'Science',
+          slug: 'science',
+          parentId: null,
+        },
+      },
+    },
+  })
+  @ApiResponse({ status: 404, description: 'Category not found' })
   findOne(@Param('slug') slug: string) {
     return this.categoriesService.findOneBySlug(slug);
   }
