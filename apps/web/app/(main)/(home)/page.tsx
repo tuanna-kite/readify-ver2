@@ -7,8 +7,6 @@ import Authors from "@/components/home/Authors";
 import Testimonials from "@/components/home/Testimonials";
 import NewReleases from "@/components/home/NewReleases";
 import React from 'react';
-import "./index.css"
-
 export default function Home() {
   return (
     <>
