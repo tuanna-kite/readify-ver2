@@ -1,6 +1,14 @@
-import { Column, Entity, JoinTable, ManyToMany, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinTable,
+  ManyToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 import { Product } from '../../catalogs/products/product.entity';
 import User from '../../identity/users/user.entity';
+import { Bundle } from '../../catalogs/bundles/bundle.entity';
+import { Series } from '../../catalogs/series/series.entity';
 
 @Entity('coupons')
 export class Coupon {
@@ -34,6 +42,14 @@ export class Coupon {
   @ManyToMany(() => Product, { nullable: true })
   @JoinTable()
   applicableProducts?: Product[];
+
+  @ManyToMany(() => Bundle, { nullable: true })
+  @JoinTable()
+  applicableBundles?: Bundle[];
+
+  @ManyToMany(() => Series, { nullable: true })
+  @JoinTable()
+  applicableSeries?: Series[];
 
   @ManyToMany(() => User, { nullable: true })
   @JoinTable()

@@ -9,6 +9,8 @@ import {
 } from 'typeorm';
 import { Product } from '../../catalogs/products/product.entity';
 import { Discount } from '../discounts/discount.entity';
+import { Bundle } from '../../catalogs/bundles/bundle.entity';
+import { Series } from '../../catalogs/series/series.entity';
 
 @Entity('flash_sales')
 export class FlashSale {
@@ -30,6 +32,14 @@ export class FlashSale {
   @ManyToMany(() => Product)
   @JoinTable()
   products?: Product[];
+
+  @ManyToMany(() => Bundle)
+  @JoinTable()
+  bundles?: Bundle[];
+
+  @ManyToMany(() => Series)
+  @JoinTable()
+  series?: Series[];
 
   @OneToOne(() => Discount, (discount) => discount.flashSale)
   @JoinColumn()

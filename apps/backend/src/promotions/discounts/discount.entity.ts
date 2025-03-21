@@ -10,6 +10,8 @@ import { FlashSale } from '../flash-sales/flash-sale.entity';
 import { EDiscountType } from './enums/discount-type.enum';
 import User from '../../identity/users/user.entity';
 import { Product } from '../../catalogs/products/product.entity';
+import { Bundle } from '../../catalogs/bundles/bundle.entity';
+import { Series } from '../../catalogs/series/series.entity';
 
 @Entity('discounts')
 export class Discount {
@@ -53,4 +55,12 @@ export class Discount {
   @ManyToMany(() => Product)
   @JoinTable()
   products?: Product[];
+
+  @ManyToMany(() => Bundle)
+  @JoinTable()
+  bundles?: Bundle[];
+
+  @ManyToMany(() => Series)
+  @JoinTable()
+  series?: Series[];
 }
