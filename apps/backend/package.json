@@ -18,9 +18,11 @@
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json",
-    "docs": "npx @compodoc/compodoc -p tsconfig.json -s"
+    "docs": "npx @compodoc/compodoc -p tsconfig.json -s",
+    "seed:catalogs": "NODE_ENV=development ts-node src/seeding/catalogs.seed.ts"
   },
   "dependencies": {
+    "@faker-js/faker": "^9.6.0",
     "@nestjs-modules/mailer": "^2.0.2",
     "@nestjs/bull": "^11.0.2",
     "@nestjs/bullmq": "^11.0.2",

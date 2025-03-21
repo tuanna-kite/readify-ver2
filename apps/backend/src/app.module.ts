@@ -1,5 +1,4 @@
 import { Module } from '@nestjs/common';
-import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppService } from './app.service';
@@ -9,7 +8,6 @@ import { ProductsModule } from './catalogs/products/products.module';
 import { CategoriesModule } from './catalogs/categories/categories.module';
 import { TagsModule } from './catalogs/tags/tags.module';
 import { AuthorsModule } from './catalogs/authors/authors.module';
-import { OrdersModule } from './checkouts/orders/orders.module';
 import { PaymentsModule } from './checkouts/payments/payments.module';
 import { AdminsModule } from './identity/admins/admins.module';
 import { VendorsModule } from './identity/vendors/vendors.module';
@@ -18,8 +16,6 @@ import { EmailModule } from './common/modules/email/email.module';
 import { PinoLoggerService } from './common/modules/logger/pino-logger.service';
 import { GroupsModule } from './identity/groups/groups.module';
 import { PermissionsModule } from './identity/permissions/permissions.module';
-import { ApiDataResponseInterceptor } from './common/interceptors/api-data-response.interceptor';
-import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { BundlesModule } from './catalogs/bundles/bundles.module';
 import { SeriesModule } from './catalogs/series/series.module';
 import { OrderItemsModule } from './checkouts/order-items/order-items.module';
@@ -32,6 +28,8 @@ import { FlashSalesModule } from './promotions/flash-sales/flash-sales.module';
 import { DiscountsModule } from './promotions/discounts/discounts.module';
 import { CouponsModule } from './promotions/coupons/coupons.module';
 import { VouchersModule } from './promotions/vouchers/vouchers.module';
+import { OrdersModule } from './checkouts/orders/orders.module';
+import { CartItemsModule } from './checkouts/cart-items/cart-items.module';
 import AppConfig from './configs/app.config';
 import DatabaseConfig from './configs/database.config';
 import environmentValidation from './configs/environment.validation';
@@ -87,6 +85,7 @@ const ENV = process.env.NODE_ENV;
     DiscountsModule,
     CouponsModule,
     VouchersModule,
+    CartItemsModule,
   ],
   providers: [AppService, PinoLoggerService],
   exports: [PinoLoggerService],
