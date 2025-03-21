@@ -16,4 +16,13 @@ export class ProductsController {
   findAll(): Promise<Product[]> {
     return this.productsService.findAll();
   }
+
+  @Get('trending')
+  getTrending() {}
+
+  @Get('best-sellers')
+  getBestSellers() {}
+
+  @Get('new-releases')
+  getNewReleases() {}
 }

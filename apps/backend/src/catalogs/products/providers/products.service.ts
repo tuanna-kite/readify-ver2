@@ -95,4 +95,18 @@ export class ProductsService {
 
     return products;
   }
+
+  async findManyByIds(ids: string[]): Promise<Product[]> {
+    const products = await this.productsRepository.find({
+      where: {
+        id: In(ids),
+      },
+    });
+
+    if (products.length !== ids.length) {
+      throw new NotFoundException('Products invalid');
+    }
+
+    return products;
+  }
 }
