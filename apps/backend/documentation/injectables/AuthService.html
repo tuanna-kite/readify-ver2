@@ -115,7 +115,7 @@
             <h3>File</h3>
         </p>
         <p class="comment">
-            <code>src/auth/providers/auth.service.ts</code>
+            <code>src/identity/auth/providers/auth.service.ts</code>
         </p>
 
 
@@ -142,11 +142,24 @@
                             </li>
                             <li>
                                     <span class="modifier">Public</span>
+                                <a href="#sendEmailVerification" >sendEmailVerification</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
                                 <a href="#signIn" >signIn</a>
                             </li>
                             <li>
                                     <span class="modifier">Public</span>
+                                <a href="#signOut" >signOut</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
                                 <a href="#signUp" >signUp</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#verifyEmail" >verifyEmail</a>
                             </li>
                         </ul>
                     </td>
@@ -166,12 +179,12 @@
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(signInProvider: <a href="../injectables/SignInProvider.html" target="_self">SignInProvider</a>, refreshTokenProvider: <a href="../injectables/RefreshTokenProvider.html" target="_self">RefreshTokenProvider</a>, signUpProvider: <a href="../injectables/SignUpProvider.html" target="_self">SignUpProvider</a>)</code>
+<code>constructor(signInProvider: <a href="../injectables/SignInProvider.html" target="_self">SignInProvider</a>, refreshTokenProvider: <a href="../injectables/RefreshTokenProvider.html" target="_self">RefreshTokenProvider</a>, signUpProvider: <a href="../injectables/SignUpProvider.html" target="_self">SignUpProvider</a>, emailVerificationProvider: <a href="../injectables/EmailVerificationProvider.html" target="_self">EmailVerificationProvider</a>)</code>
                     </td>
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/auth/providers/auth.service.ts:10</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/identity/auth/providers/auth.service.ts:14</a></div>
                             </td>
                         </tr>
 
@@ -224,6 +237,18 @@
                                                     </td>
                                                     
                                                 </tr>
+                                                <tr>
+                                                        <td>emailVerificationProvider</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/EmailVerificationProvider.html" target="_self" >EmailVerificationProvider</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
                                         </tbody>
                                     </table>
                             </div>
@@ -261,8 +286,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="25"
-                                    class="link-to-prism">src/auth/providers/auth.service.ts:25</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="30"
+                                    class="link-to-prism">src/identity/auth/providers/auth.service.ts:30</a></div>
                         </td>
                     </tr>
 
@@ -312,6 +337,75 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
+                    <a name="sendEmailVerification"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>sendEmailVerification</b></span>
+                        <a href="#sendEmailVerification"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>sendEmailVerification(sendEmailVerificationDto: <a href="../classes/SendEmailVerificationDto.html" target="_self">SendEmailVerificationDto</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="48"
+                                    class="link-to-prism">src/identity/auth/providers/auth.service.ts:48</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>sendEmailVerificationDto</td>
+                                            <td>
+                                                            <code><a href="../classes/SendEmailVerificationDto.html" target="_self" >SendEmailVerificationDto</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
                     <a name="signIn"></a>
                     <span class="name">
                             <span class="modifier">Public</span>
@@ -330,8 +424,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="17"
-                                    class="link-to-prism">src/auth/providers/auth.service.ts:17</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="22"
+                                    class="link-to-prism">src/identity/auth/providers/auth.service.ts:22</a></div>
                         </td>
                     </tr>
 
@@ -381,6 +475,82 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
+                    <a name="signOut"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>signOut</b></span>
+                        <a href="#signOut"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>signOut(response: Response)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="42"
+                                    class="link-to-prism">src/identity/auth/providers/auth.service.ts:42</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Logs out the user by clearing cookies.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>response</td>
+                                            <td>
+                                                        <code>Response</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Express response object</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>{ message: string; }</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
                     <a name="signUp"></a>
                     <span class="name">
                             <span class="modifier">Public</span>
@@ -399,8 +569,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="21"
-                                    class="link-to-prism">src/auth/providers/auth.service.ts:21</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="26"
+                                    class="link-to-prism">src/identity/auth/providers/auth.service.ts:26</a></div>
                         </td>
                     </tr>
 
@@ -446,6 +616,76 @@
             </tr>
         </tbody>
     </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="verifyEmail"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>verifyEmail</b></span>
+                        <a href="#verifyEmail"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>verifyEmail(token: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="34"
+                                    class="link-to-prism">src/identity/auth/providers/auth.service.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>token</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/IAuthToken.html" target="_self" >Promise&lt;IAuthToken&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
 </section>
 
     </div>
@@ -459,13 +699,18 @@ import { RefreshTokenProvider } from &#x27;./refresh-token.provider&#x27;;
 import { RefreshTokenDto } from &#x27;../dto/refresh-token.dto&#x27;;
 import { SignUpProvider } from &#x27;./sign-up.provider&#x27;;
 import { SignUpDto } from &#x27;../dto/sign-up.dto&#x27;;
+import { EmailVerificationProvider } from &#x27;./email-verification.provider&#x27;;
+import { IAuthToken } from &#x27;../interfaces/auth-tokens.interface&#x27;;
+import { Response } from &#x27;express&#x27;;
+import { SendEmailVerificationDto } from &#x27;../dto/send-email-verification.dto&#x27;;
 
 @Injectable()
 export class AuthService {
   constructor(
     private readonly signInProvider: SignInProvider,
     private readonly refreshTokenProvider: RefreshTokenProvider,
-    private signUpProvider: SignUpProvider,
+    private readonly signUpProvider: SignUpProvider,
+    private readonly emailVerificationProvider: EmailVerificationProvider,
   ) {}
 
   public signIn(signInDto: SignInDto) {
@@ -478,6 +723,28 @@ export class AuthService {
 
   public async refreshTokens(refreshTokenDto: RefreshTokenDto) {
     return this.refreshTokenProvider.refreshToken(refreshTokenDto);
+  }
+
+  public async verifyEmail(token: string): Promise&lt;IAuthToken&gt; {
+    return this.emailVerificationProvider.verifyToken(token);
+  }
+
+  /**
+   * Logs out the user by clearing cookies.
+   * @param {Response} response Express response object
+   */
+  public signOut(response: Response) {
+    response.clearCookie(&#x27;access_token&#x27;, { httpOnly: true, secure: true });
+    response.clearCookie(&#x27;refresh_token&#x27;, { httpOnly: true, secure: true });
+    return { message: &#x27;User successfully logged out&#x27; };
+  }
+
+  public sendEmailVerification(
+    sendEmailVerificationDto: SendEmailVerificationDto,
+  ) {
+    return this.emailVerificationProvider.sendEmailVerification(
+      sendEmailVerificationDto,
+    );
   }
 }
 </code></pre>

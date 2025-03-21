@@ -115,7 +115,7 @@
             <h3>File</h3>
         </p>
         <p class="comment">
-            <code>src/groups/providers/groups.service.ts</code>
+            <code>src/identity/groups/providers/groups.service.ts</code>
         </p>
 
 
@@ -174,7 +174,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/groups/providers/groups.service.ts:16</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/identity/groups/providers/groups.service.ts:16</a></div>
                             </td>
                         </tr>
 
@@ -263,14 +263,17 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="75"
-                                    class="link-to-prism">src/groups/providers/groups.service.ts:75</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="98"
+                                    class="link-to-prism">src/identity/groups/providers/groups.service.ts:98</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Adds a list of users to the specified group by slug.
+Validates all user IDs and ensures users are not already in the group.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -281,6 +284,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -295,6 +299,12 @@
                                             </td>
 
 
+                                            <td>
+                                                    <ul>
+<li>The group slug.</li>
+</ul>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>addUserToGroupDto</td>
@@ -307,16 +317,23 @@
                                             </td>
 
 
+                                            <td>
+                                                    <ul>
+<li>DTO containing user IDs to add.</li>
+</ul>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
                             </div>
                         <div class="io-description">
-                            <b>Returns : </b>    <code>unknown</code>
+                            <b>Returns : </b>        <code><a href="../entitys/Group.html" target="_self" >Promise&lt;Group&gt;</a></code>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>The updated group with new users added.</p>
+
                             </div>
                 </td>
             </tr>
@@ -344,14 +361,17 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="24"
-                                    class="link-to-prism">src/groups/providers/groups.service.ts:24</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="33"
+                                    class="link-to-prism">src/identity/groups/providers/groups.service.ts:33</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Creates a new group with optional permissions.
+Validates the uniqueness of the group slug and ensures all permissions exist.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -362,6 +382,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -376,6 +397,12 @@
                                             </td>
 
 
+                                            <td>
+                                                    <ul>
+<li>DTO containing group name, slug, and permissions.</li>
+</ul>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -385,7 +412,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>The newly created group.</p>
+
                             </div>
                 </td>
             </tr>
@@ -413,19 +441,25 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="59"
-                                    class="link-to-prism">src/groups/providers/groups.service.ts:59</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="67"
+                                    class="link-to-prism">src/identity/groups/providers/groups.service.ts:67</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Retrieves all groups in the system.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="../entitys/Group.html" target="_self" >Promise&lt;Group[]&gt;</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>An array of group entities.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -452,14 +486,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="63"
-                                    class="link-to-prism">src/groups/providers/groups.service.ts:63</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="78"
+                                    class="link-to-prism">src/identity/groups/providers/groups.service.ts:78</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Retrieves a group by its unique slug.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -470,6 +506,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -484,6 +521,12 @@
                                             </td>
 
 
+                                            <td>
+                                                    <ul>
+<li>The slug of the group.</li>
+</ul>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -493,7 +536,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>The group entity.</p>
+
                             </div>
                 </td>
             </tr>
@@ -511,12 +555,12 @@
   NotFoundException,
 } from &#x27;@nestjs/common&#x27;;
 import { InjectRepository } from &#x27;@nestjs/typeorm&#x27;;
-import { Group } from &#x27;../group.entity&#x27;;
 import { Repository } from &#x27;typeorm&#x27;;
+import { Group } from &#x27;../group.entity&#x27;;
 import { CreateGroupDto } from &#x27;../dto/create-group.dto&#x27;;
+import { AddUsersToGroupDto } from &#x27;../dto/add-users-to-group.dto&#x27;;
 import { PermissionsService } from &#x27;../../permissions/providers/permissions.service&#x27;;
 import { Permission } from &#x27;../../permissions/permission.entity&#x27;;
-import { AddUsersToGroupDto } from &#x27;../dto/add-users-to-group.dto&#x27;;
 import { UsersService } from &#x27;../../users/providers/users.service&#x27;;
 
 @Injectable()
@@ -528,49 +572,62 @@ export class GroupsService {
     private readonly usersService: UsersService,
   ) {}
 
+  /**
+   * Creates a new group with optional permissions.
+   * Validates the uniqueness of the group slug and ensures all permissions exist.
+   *
+   * @param createGroupDto - DTO containing group name, slug, and permissions.
+   * @returns {Promise&lt;Group&gt;} The newly created group.
+   * @throws ConflictException if the slug already exists.
+   * @throws NotFoundException if any provided permission does not exist.
+   */
   async createOne(createGroupDto: CreateGroupDto): Promise&lt;Group&gt; {
-    // Check group existed
-    const group &#x3D; await this.groupsRepository.findOneBy({
+    const existing &#x3D; await this.groupsRepository.findOneBy({
       slug: createGroupDto.slug,
     });
 
-    if (group) {
+    if (existing) {
       throw new ConflictException(&#x27;Group slug already exists&#x27;);
     }
 
-    // Check correct permissions in group
+    let permissions: Permission[] &#x3D; [];
     const groupPermissions &#x3D; createGroupDto.permissions;
 
-    let permissions: Permission[] &#x3D; [];
-
-    if (groupPermissions &amp;&amp; groupPermissions.length) {
+    if (groupPermissions?.length) {
       permissions &#x3D;
         await this.permissionsService.findManyBySlugs(groupPermissions);
-
       if (permissions.length !&#x3D;&#x3D; groupPermissions.length) {
         throw new NotFoundException(&#x27;Wrong permissions for this group&#x27;);
       }
     }
 
-    const newGroup &#x3D; new Group();
-    newGroup.name &#x3D; createGroupDto.name;
-    newGroup.slug &#x3D; createGroupDto.slug;
-
-    if (permissions.length) {
-      newGroup.permissions &#x3D; permissions;
-    }
+    const newGroup &#x3D; this.groupsRepository.create({
+      name: createGroupDto.name,
+      slug: createGroupDto.slug,
+      permissions,
+    });
 
     return this.groupsRepository.save(newGroup);
   }
 
+  /**
+   * Retrieves all groups in the system.
+   *
+   * @returns {Promise&lt;Group[]&gt;} An array of group entities.
+   */
   async findAll(): Promise&lt;Group[]&gt; {
     return this.groupsRepository.find();
   }
 
+  /**
+   * Retrieves a group by its unique slug.
+   *
+   * @param slug - The slug of the group.
+   * @returns {Promise&lt;Group&gt;} The group entity.
+   * @throws NotFoundException if the group is not found.
+   */
   async findOne(slug: string): Promise&lt;Group&gt; {
-    const group &#x3D; await this.groupsRepository.findOneBy({
-      slug,
-    });
+    const group &#x3D; await this.groupsRepository.findOneBy({ slug });
 
     if (!group) {
       throw new NotFoundException(&#x27;Group not found&#x27;);
@@ -579,8 +636,20 @@ export class GroupsService {
     return group;
   }
 
-  async addUsersToGroup(slug: string, addUserToGroupDto: AddUsersToGroupDto) {
-    // Check existed
+  /**
+   * Adds a list of users to the specified group by slug.
+   * Validates all user IDs and ensures users are not already in the group.
+   *
+   * @param slug - The group slug.
+   * @param addUserToGroupDto - DTO containing user IDs to add.
+   * @returns {Promise&lt;Group&gt;} The updated group with new users added.
+   * @throws NotFoundException if the group or any user is not found.
+   * @throws ConflictException if any user already exists in the group.
+   */
+  async addUsersToGroup(
+    slug: string,
+    addUserToGroupDto: AddUsersToGroupDto,
+  ): Promise&lt;Group&gt; {
     const group &#x3D; await this.groupsRepository.findOne({
       where: { slug },
       relations: [&#x27;users&#x27;],
@@ -590,30 +659,25 @@ export class GroupsService {
       throw new NotFoundException(&#x27;Group not found&#x27;);
     }
 
-    // Check valid users
     const users &#x3D; await this.usersService.findManyByIds(
       addUserToGroupDto.users,
     );
-
     if (users.length !&#x3D;&#x3D; addUserToGroupDto.users.length) {
       throw new NotFoundException(&#x27;Wrong users for this group&#x27;);
     }
 
-    // Handle duplicated users added to group
-    if (group.users) {
-      const existingUsers &#x3D; new Set(group.users.map((u) &#x3D;&gt; u.id));
-      const duplicatedUsers &#x3D; users.filter((u) &#x3D;&gt; existingUsers.has(u.id));
+    group.users &#x3D; group.users ?? [];
 
-      if (duplicatedUsers.length) {
-        throw new ConflictException(
-          &#x60;Users [${duplicatedUsers.map((u) &#x3D;&gt; u.email).join(&#x27;, &#x27;)}] already exist in the group&#x60;,
-        );
-      }
+    const existingUserIds &#x3D; new Set(group.users.map((u) &#x3D;&gt; u.id));
+    const duplicates &#x3D; users.filter((u) &#x3D;&gt; existingUserIds.has(u.id));
+
+    if (duplicates.length) {
+      throw new ConflictException(
+        &#x60;Users [${duplicates.map((u) &#x3D;&gt; u.email).join(&#x27;, &#x27;)}] already exist in the group&#x60;,
+      );
     }
 
-    group.users &#x3D; group.users ?? [];
     group.users.push(...users);
-
     return this.groupsRepository.save(group);
   }
 }

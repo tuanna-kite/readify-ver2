@@ -119,10 +119,17 @@
             <h3>File</h3>
         </p>
         <p class="comment">
-            <code>src/groups/dto/add-users-to-group.dto.ts</code>
+            <code>src/identity/groups/dto/add-users-to-group.dto.ts</code>
         </p>
 
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>DTO for adding users to a group.</p>
+
+            </p>
 
 
 
@@ -140,6 +147,7 @@
                     <td class="col-md-4">
                         <ul class="index-list">
                             <li>
+                                    <span class="modifier"></span>
                                     <span class="modifier"></span>
                                     <span class="modifier"></span>
                                     <span class="modifier"></span>
@@ -173,6 +181,7 @@
                             <span class="modifier"></span>
                             <span class="modifier"></span>
                             <span class="modifier"></span>
+                            <span class="modifier"></span>
                         <span ><b>users</b></span>
                         <a href="#users"><span class="icon ion-ios-link"></span></a>
                     </span>
@@ -189,16 +198,23 @@
                         <b>Decorators : </b>
                         <br />
                         <code>
-                            @IsNotEmpty()<br />@IsArray()<br />@IsUUID(&#x27;4&#x27;, {each: true})<br />
+                            @ApiProperty({description: &#x27;Array of user UUIDs to be added to the group&#x27;, example: undefined, type: undefined, format: &#x27;uuid&#x27;})<br />@IsNotEmpty()<br />@IsArray()<br />@IsUUID(&#x27;all&#x27;, {each: true})<br />
                         </code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="7" class="link-to-prism">src/groups/dto/add-users-to-group.dto.ts:7</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/identity/groups/dto/add-users-to-group.dto.ts:24</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>List of user IDs (UUID format) to be added to the group.
+Must be a non-empty array of valid UUIDs.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -215,11 +231,28 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { IsArray, IsNotEmpty, IsUUID } from &#x27;class-validator&#x27;;
+import { ApiProperty } from &#x27;@nestjs/swagger&#x27;;
 
+/**
+ * DTO for adding users to a group.
+ */
 export class AddUsersToGroupDto {
+  /**
+   * List of user IDs (UUID format) to be added to the group.
+   * Must be a non-empty array of valid UUIDs.
+   */
+  @ApiProperty({
+    description: &#x27;Array of user UUIDs to be added to the group&#x27;,
+    example: [
+      &#x27;de89a6a1-2d9a-4c26-8916-472bdf8ea9ce&#x27;,
+      &#x27;ab3fce91-558d-4c21-bf44-9f75ec3c2109&#x27;,
+    ],
+    type: [String],
+    format: &#x27;uuid&#x27;,
+  })
   @IsNotEmpty()
   @IsArray()
-  @IsUUID(&#x27;4&#x27;, { each: true })
+  @IsUUID(&#x27;all&#x27;, { each: true })
   users: string[];
 }
 </code></pre>

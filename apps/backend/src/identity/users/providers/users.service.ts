@@ -18,9 +18,9 @@ export class UsersService {
   /**
    * Constructor: Injects required dependencies.
    *
-   * @param {Repository<User>} usersRepository - The repository for user entity operations.
-   * @param {HashingProvider} hashingProvider - The service responsible for password hashing.
-   * @param {EmailQueueService} emailQueueService - The email service to send email
+   * @param usersRepository - The repository for user entity operations.
+   * @param hashingProvider - The service responsible for password hashing.
+   * @param emailQueueService - The service responsible for sending email via queue.
    */
   constructor(
     @InjectRepository(User)
@@ -31,119 +31,101 @@ export class UsersService {
   ) {}
 
   /**
-   * Retrieves a user by their unique ID.
+   * Finds a user by ID.
    *
-   * @param {string} id - The unique identifier of the user.
-   * @returns {Promise<User>} - The user object if found.
-   *
-   * @throws {NotFoundException} - If the user does not exist.
-   * @throws {RequestTimeoutException} - If the database query fails.
+   * @param id - The UUID of the user to retrieve.
+   * @returns The user object.
+   * @throws NotFoundException if the user is not found.
+   * @throws RequestTimeoutException if there is a database query error.
    */
-  public findOneById = async (id: string): Promise<User> => {
-    let user: User | null;
-
-    try {
-      user = await this.usersRepository.findOne({ where: { id } });
-    } catch (error) {
-      console.log('Users findOneById: ', error);
-      throw new RequestTimeoutException(
-        'Unable to process your request at this time',
-      );
-    }
-
+  public async findOneById(id: string): Promise<User> {
+    const user = await this.usersRepository.findOne({ where: { id } });
     if (!user) {
       throw new NotFoundException(`User with id ${id} not found`);
     }
-
-    return user;
-  };
-
-  /**
-   * Finds a user by their email address.
-   *
-   * @param {string} email - The email address of the user.
-   * @returns {Promise<User>} - The user object if found.
-   *
-   * @throws {NotFoundException} - If no user is found with the provided email.
-   * @throws {RequestTimeoutException} - If the database query fails.
-   */
-  public async findOneByEmail(email: string): Promise<User> {
-    let user: User | null;
-    try {
-      user = await this.usersRepository.findOneBy({
-        email,
-      });
-    } catch (err) {
-      throw new RequestTimeoutException(err);
-    }
-
-    if (!user) {
-      throw new NotFoundException('User does not exist');
-    }
-
     return user;
   }
 
   /**
-   * Creates a new user with a hashed password.
+   * Finds a user by email.
    *
-   * @param {CreateUserDto} createUserDto - The data transfer object containing user details.
-   * @returns {Promise<User>} - The newly created user.
+   * @param email - The email address of the user.
+   * @returns The user object.
+   * @throws NotFoundException if the user is not found.
+   * @throws RequestTimeoutException if the query fails.
+   */
+  public async findOneByEmail(email: string): Promise<User> {
+    const user = await this.usersRepository.findOneBy({ email });
+    if (!user) {
+      throw new NotFoundException('User does not exist');
+    }
+    return user;
+  }
+
+  /**
+   * Creates a new user with hashed password.
+   * Sends verification email via queue.
    *
-   * @throws {BadRequestException} - If a user with the given email already exists.
-   * @throws {RequestTimeoutException} - If the database operation fails.
+   * @param createUserDto - DTO containing user's registration data.
+   * @returns The newly created user.
+   * @throws BadRequestException if the user already exists.
+   * @throws RequestTimeoutException if DB or hashing operation fails.
    */
   public async createUser(createUserDto: CreateUserDto): Promise<User> {
-    // Check is user exists with the same email
-    let existingUser: User | null;
+    const existingUser = await this.usersRepository.findOneBy({
+      email: createUserDto.email,
+    });
 
-    // Handle Exception
-    try {
-      existingUser = await this.usersRepository.findOneBy({
-        email: createUserDto.email,
-      });
-    } catch (err) {
-      console.log(err);
-      throw new RequestTimeoutException(
-        'Unable to process your request at this time',
-      );
-    }
-
-    // Throw Exception when user existed
     if (existingUser) {
       throw new BadRequestException('There is already a user with this email');
     }
 
-    // Create new user and return info
-    let newUser = this.usersRepository.create({
+    const hashedPassword = await this.hashingProvider.hashPassword(
+      createUserDto.password,
+    );
+
+    const newUser = this.usersRepository.create({
       ...createUserDto,
-      password: await this.hashingProvider.hashPassword(createUserDto.password),
+      password: hashedPassword,
     });
 
     try {
-      newUser = await this.usersRepository.save(newUser);
+      const savedUser = await this.usersRepository.save(newUser);
+
+      // Send welcome/verification email
+      await this.emailQueueService.addEmailToQueue(
+        savedUser.email,
+        'Verify Your Email',
+        'welcome',
+        { email: savedUser.email },
+      );
+
+      return savedUser;
     } catch (err) {
       throw new RequestTimeoutException(err);
     }
-
-    await this.emailQueueService.addEmailToQueue(
-      newUser.email,
-      'Verify Your Email',
-      'welcome',
-      { email: newUser.email },
-    );
-
-    return newUser;
   }
 
+  /**
+   * Finds multiple users by an array of user IDs.
+   *
+   * @param ids - An array of user UUIDs.
+   * @returns An array of users matching the IDs.
+   */
   public async findManyByIds(ids: string[]): Promise<User[]> {
-    return await this.usersRepository.find({
-      where: {
-        id: In(ids),
-      },
+    return this.usersRepository.find({
+      where: { id: In(ids) },
     });
   }
 
+  /**
+   * Verifies a user's email by setting `emailVerified` to true.
+   *
+   * @param id - The user's ID.
+   * @param email - The user's email.
+   * @returns The updated user with emailVerified set to true.
+   * @throws NotFoundException if the user is not found.
+   */
   public async verifyEmail(id: string, email: string): Promise<User> {
     const user = await this.usersRepository.findOne({ where: { id, email } });
 
@@ -152,6 +134,6 @@ export class UsersService {
     }
 
     user.emailVerified = true;
-    return await this.usersRepository.save(user);
+    return this.usersRepository.save(user);
   }
 }

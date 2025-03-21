@@ -3,8 +3,8 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { CreateAuthorDto } from '../../dto/create-author.dto';
-import { Author } from '../../author.entity';
+import { CreateAuthorDto } from '../dto/create-author.dto';
+import { Author } from '../author.entity';
 import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 
@@ -15,25 +15,38 @@ export class AuthorsService {
     private readonly repository: Repository<Author>,
   ) {}
 
+  /**
+   * Creates a new author entry in the database.
+   *
+   * @param createAuthorDto - Data required to create the author
+   * @returns The created Author entity
+   * @throws ConflictException - If the slug is already taken
+   */
   async create(createAuthorDto: CreateAuthorDto): Promise<Author> {
-    // Check existing
     const existingAuthor = await this.repository.findOneBy({
       slug: createAuthorDto.slug,
     });
 
     if (existingAuthor) {
-      throw new ConflictException();
+      throw new ConflictException('Author with this slug already exists.');
     }
 
     const author = this.repository.create(createAuthorDto);
     return await this.repository.save(author);
   }
 
+  /**
+   * Finds an author by slug.
+   *
+   * @param slug - Unique slug of the author
+   * @returns The Author entity if found
+   * @throws NotFoundException - If no author with the given slug exists
+   */
   async findOneBySlug(slug: string): Promise<Author> {
     const author = await this.repository.findOneBy({ slug });
 
     if (!author) {
-      throw new NotFoundException('No such author');
+      throw new NotFoundException('Author not found.');
     }
 
     return author;

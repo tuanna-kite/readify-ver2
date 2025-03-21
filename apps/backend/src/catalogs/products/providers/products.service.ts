@@ -10,7 +10,7 @@ import { Product } from '../product.entity';
 import { In, Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CategoriesService } from '../../categories/providers/categories.service';
-import { AuthorsService } from '../../authors/providers/authors/authors.service';
+import { AuthorsService } from '../../authors/providers/authors.service';
 import { SeriesService } from '../../series/providers/series.service';
 import { BundlesService } from '../../bundles/providers/bundles.service';
 import { TagsService } from '../../tags/providers/tags.service';

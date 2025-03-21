@@ -117,7 +117,7 @@
             <h3>File</h3>
             </p>
             <p class="comment">
-                <code>src/auth/guards/jwt-auth.guard.ts</code>
+                <code>src/identity/auth/guards/jwt-auth.guard.ts</code>
             </p>
 
 
@@ -165,7 +165,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/auth/guards/jwt-auth.guard.ts:15</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/identity/auth/guards/jwt-auth.guard.ts:15</a></div>
                             </td>
                         </tr>
 
@@ -255,7 +255,7 @@
                     <tr>
                         <td class="col-md-4">
                             <div class="io-line">Defined in <a href="" data-line="22"
-                                    class="link-to-prism">src/auth/guards/jwt-auth.guard.ts:22</a></div>
+                                    class="link-to-prism">src/identity/auth/guards/jwt-auth.guard.ts:22</a></div>
                         </td>
                     </tr>
 
@@ -361,9 +361,7 @@ export class JwtAuthGuard implements CanActivate {
     }
 
     try {
-      const user &#x3D; await this.usersService.findOneById(decoded.sub);
-      console.log(&#x27;&#x3D;&#x3D;&#x3D;&#x3D; user&#x27;, user);
-      request.user &#x3D; decoded;
+      request.user &#x3D; await this.usersService.findOneById(decoded.sub);
     } catch (err) {
       console.log(err);
       throw new UnauthorizedException(&#x27;Unable to verify user&#x27;);
