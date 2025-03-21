@@ -9,7 +9,7 @@ import {
 import { FlashSale } from '../flash-sales/flash-sale.entity';
 import { EDiscountType } from './enums/discount-type.enum';
 import User from '../../identity/users/user.entity';
-import { Product } from '../products/product.entity';
+import { Product } from '../../catalogs/products/product.entity';
 
 @Entity('discounts')
 export class Discount {

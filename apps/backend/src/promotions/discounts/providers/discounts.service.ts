@@ -4,7 +4,7 @@ import { CreateDiscountDto } from '../dto/create-discount.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
 import { UsersService } from '../../../identity/users/providers/users.service';
-import { ProductsService } from '../../products/providers/products.service';
+import { ProductsService } from '../../../catalogs/products/providers/products.service';
 
 @Injectable()
 export class DiscountsService {

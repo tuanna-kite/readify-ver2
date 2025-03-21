@@ -28,8 +28,10 @@ import { PromotionsModule } from './checkouts/promotions/promotions.module';
 import { SalesEventsModule } from './checkouts/sales-events/sales-events.module';
 import { MediaModule } from './common/modules/media/media.module';
 import { VerificationsModule } from './identity/verifications/verifications.module';
-import { FlashSalesModule } from './catalogs/flash-sales/flash-sales.module';
-import { DiscountsModule } from './catalogs/discounts/discounts.module';
+import { FlashSalesModule } from './promotions/flash-sales/flash-sales.module';
+import { DiscountsModule } from './promotions/discounts/discounts.module';
+import { CouponsModule } from './promotions/coupons/coupons.module';
+import { VouchersModule } from './promotions/vouchers/vouchers.module';
 import AppConfig from './configs/app.config';
 import DatabaseConfig from './configs/database.config';
 import environmentValidation from './configs/environment.validation';
@@ -83,6 +85,8 @@ const ENV = process.env.NODE_ENV;
     MediaModule,
     FlashSalesModule,
     DiscountsModule,
+    CouponsModule,
+    VouchersModule,
   ],
   providers: [AppService, PinoLoggerService],
   exports: [PinoLoggerService],

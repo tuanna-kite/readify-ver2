@@ -4,7 +4,7 @@ import { DiscountsController } from './discounts.controller';
 import { UsersModule } from '../../identity/users/users.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Discount } from './discount.entity';
-import { ProductsModule } from '../products/products.module';
+import { ProductsModule } from '../../catalogs/products/products.module';
 
 @Module({
   controllers: [DiscountsController],

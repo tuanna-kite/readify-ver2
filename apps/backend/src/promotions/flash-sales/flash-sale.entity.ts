@@ -7,7 +7,7 @@ import {
   JoinColumn,
   OneToOne,
 } from 'typeorm';
-import { Product } from '../products/product.entity';
+import { Product } from '../../catalogs/products/product.entity';
 import { Discount } from '../discounts/discount.entity';
 
 @Entity('flash_sales')
