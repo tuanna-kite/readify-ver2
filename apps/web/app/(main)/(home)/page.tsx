@@ -7,6 +7,7 @@ import Authors from "@/components/home/Authors";
 import Testimonials from "@/components/home/Testimonials";
 import NewReleases from "@/components/home/NewReleases";
 import React from 'react';
+import { Connect } from '@/components/home/Connect';
 export default function Home() {
   return (
     <>
@@ -25,6 +26,7 @@ export default function Home() {
         <Recommendation />
         <Authors />
         <Testimonials />
+        <Connect/>
       </div>
     </>
   );

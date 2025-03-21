@@ -12,7 +12,7 @@ function Testimonials() {
                src="/images/read-with-readify.png"
                alt="Read with Readify" />
       </div>
-      <div className="basis-3/4">
+      <div className="basis-3/4 flex flex-col justify-between">
         <div className="">
           <div className="flex justify-content-between gap-12">
             <div className="text-text-primary text-5xl font-semibold">Chúng tôi tin vào sức mạnh <span className="text-primary"> biến đổi</span> của tri thức</div>

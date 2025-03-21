@@ -12,7 +12,7 @@ import { useAuthContext } from "@/context/AuthProvider";
 import { Button } from "@/components/ui/button";
 
 const NavbarRoutes: { name: string; path: string }[] = [
-  { name: "Sách điện tử", path: Routes.store },
+  { name: "Sách điện tử", path: Routes.product },
   { name: "Flash Sale", path: Routes.sales },
 ];
 
