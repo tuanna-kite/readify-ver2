@@ -20,19 +20,15 @@ import { BundlesModule } from './catalogs/bundles/bundles.module';
 import { SeriesModule } from './catalogs/series/series.module';
 import { OrderItemsModule } from './checkouts/order-items/order-items.module';
 import { CartsModule } from './checkouts/carts/carts.module';
-import { PromotionsModule } from './checkouts/promotions/promotions.module';
 import { SalesEventsModule } from './checkouts/sales-events/sales-events.module';
 import { MediaModule } from './common/modules/media/media.module';
 import { VerificationsModule } from './identity/verifications/verifications.module';
-import { FlashSalesModule } from './promotions/flash-sales/flash-sales.module';
-import { DiscountsModule } from './promotions/discounts/discounts.module';
-import { CouponsModule } from './promotions/coupons/coupons.module';
-import { VouchersModule } from './promotions/vouchers/vouchers.module';
 import { OrdersModule } from './checkouts/orders/orders.module';
 import AppConfig from './configs/app.config';
 import DatabaseConfig from './configs/database.config';
 import environmentValidation from './configs/environment.validation';
 import { LoggerModule } from './common/modules/logger/pino-logger.module';
+import { PromotionsModule } from './promotions/promotions.module';
 
 const ENV = process.env.NODE_ENV;
 
@@ -78,14 +74,10 @@ const ENV = process.env.NODE_ENV;
     SeriesModule,
     OrderItemsModule,
     CartsModule,
-    PromotionsModule,
     SalesEventsModule,
     MediaModule,
-    FlashSalesModule,
-    DiscountsModule,
-    CouponsModule,
-    VouchersModule,
     LoggerModule,
+    PromotionsModule,
   ],
   providers: [AppService, PinoLoggerService],
   exports: [PinoLoggerService],

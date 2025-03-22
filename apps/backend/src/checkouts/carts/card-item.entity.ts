@@ -19,6 +19,6 @@ export class CartItem extends EntityWithTimestamp {
   @Column('int')
   quantity: number;
 
-  @Column('decimal')
+  @Column('integer')
   unitPrice: number;
 }
