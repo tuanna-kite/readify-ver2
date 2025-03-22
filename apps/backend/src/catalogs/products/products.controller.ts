@@ -1,8 +1,15 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
-import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
+import {
+  ApiBearerAuth,
+  ApiBody,
+  ApiOperation,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { CreateProductDto } from './dto/create-product.dto';
 import { ProductsService } from './providers/products.service';
 import { Product } from './product.entity';
+import { JwtAuthGuard } from '../../identity/auth/guards/jwt-auth.guard';
 
 @ApiTags('Products')
 @Controller('products')
@@ -15,6 +22,8 @@ export class ProductsController {
    * @returns The created product
    */
   @Post()
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Create a new product' })
   @ApiBody({ type: CreateProductDto })
   @ApiResponse({

@@ -8,6 +8,7 @@ import {
   ApiResponse,
   ApiParam,
   ApiBody,
+  ApiBearerAuth,
 } from '@nestjs/swagger';
 
 @ApiTags('Authors')
@@ -21,6 +22,7 @@ export class AuthorsController {
    * @returns The created Author entity
    */
   @Post()
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Create a new author' })
   @ApiBody({ type: CreateAuthorDto })
   @ApiResponse({
@@ -74,8 +76,8 @@ export class AuthorsController {
     },
   })
   async getAll(): Promise<Author[]> {
-    // Future enhancement: add filters, pagination, etc.
-    return []; // Placeholder or call service when ready
+    // TODO: Future enhancement: add filters, pagination, etc.
+    return this.authorsService.findAll(); // Placeholder or call service when ready
   }
 
   /**

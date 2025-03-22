@@ -14,6 +14,7 @@ import {
   ApiCreatedResponse,
   ApiConflictResponse,
   ApiBadRequestResponse,
+  ApiBearerAuth,
 } from '@nestjs/swagger';
 import { AuthService } from './providers/auth.service';
 import { SignInDto } from './dto/sign-in.dto';
@@ -112,6 +113,7 @@ export class AuthController {
    * @returns { message: string } Logout confirmation message.
    */
   @Post('sign-out')
+  @ApiBearerAuth()
   @HttpCode(HttpStatus.OK)
   public signOut(@Res() response: Response): { message: string } {
     return this.authService.signOut(response);

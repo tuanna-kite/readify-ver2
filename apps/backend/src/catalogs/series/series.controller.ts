@@ -1,7 +1,13 @@
 import { Body, Controller, Post } from '@nestjs/common';
 import { SeriesService } from './providers/series.service';
 import { CreateSeriesDto } from './dto/create-series.dto';
-import { ApiTags, ApiOperation, ApiResponse, ApiBody } from '@nestjs/swagger';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiResponse,
+  ApiBody,
+  ApiBearerAuth,
+} from '@nestjs/swagger';
 import { Series } from './series.entity';
 
 @ApiTags('Series')
@@ -15,6 +21,7 @@ export class SeriesController {
    * @returns The created series entity
    */
   @Post()
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Create a new book series' })
   @ApiBody({ type: CreateSeriesDto })
   @ApiResponse({

@@ -5,10 +5,10 @@ import {
   ApiResponse,
   ApiBody,
   ApiParam,
+  ApiBearerAuth,
 } from '@nestjs/swagger';
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { CategoriesService } from './providers/categories.service';
-import { Category } from './category.entity';
 
 @ApiTags('Categories')
 @Controller('categories')
@@ -19,6 +19,7 @@ export class CategoriesController {
    * Creates a new category
    */
   @Post()
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Create a new category' })
   @ApiBody({ type: CreateCategoryDto })
   @ApiResponse({
