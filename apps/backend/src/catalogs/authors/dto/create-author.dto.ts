@@ -16,7 +16,7 @@ export class CreateAuthorDto {
    */
   @ApiProperty({
     description: 'Full name of the author',
-    example: 'Nguyễn Nhật Ánh',
+    example: 'J.K. Rowling',
   })
   @IsString()
   @IsNotEmpty()
@@ -27,7 +27,7 @@ export class CreateAuthorDto {
    */
   @ApiProperty({
     description: 'Unique slug for the author (used in URLs and lookups)',
-    example: 'nguyen-nhat-anh',
+    example: 'jk-rowling',
   })
   @IsString()
   @IsNotEmpty()
@@ -38,8 +38,7 @@ export class CreateAuthorDto {
    */
   @ApiProperty({
     description: 'Introduction or biography of the author',
-    example:
-      'Nguyễn Nhật Ánh is a Vietnamese author known for his books for teenagers...',
+    example: 'Author of the Harry Potter series',
   })
   @IsString()
   @IsNotEmpty()
@@ -50,7 +49,7 @@ export class CreateAuthorDto {
    */
   @ApiPropertyOptional({
     description: 'Contact email of the author (optional)',
-    example: 'author@example.com',
+    example: 'jk@example.com',
   })
   @IsOptional()
   @IsEmail()
@@ -61,7 +60,7 @@ export class CreateAuthorDto {
    */
   @ApiPropertyOptional({
     description: 'Link to the author’s Facebook profile (optional)',
-    example: 'https://www.facebook.com/authorpage',
+    example: 'https://facebook.com/jk',
   })
   @IsOptional()
   @IsUrl()
@@ -72,7 +71,7 @@ export class CreateAuthorDto {
    */
   @ApiPropertyOptional({
     description: 'Link to the author’s YouTube channel (optional)',
-    example: 'https://www.youtube.com/@authoryoutube',
+    example: 'https://youtube.com/jk',
   })
   @IsOptional()
   @IsUrl()

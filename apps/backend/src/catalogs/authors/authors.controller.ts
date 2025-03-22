@@ -73,7 +73,7 @@ export class AuthorsController {
       },
     },
   })
-  public async getAll(): Promise<Author[]> {
+  async getAll(): Promise<Author[]> {
     // Future enhancement: add filters, pagination, etc.
     return []; // Placeholder or call service when ready
   }

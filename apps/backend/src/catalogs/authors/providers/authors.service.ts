@@ -51,4 +51,20 @@ export class AuthorsService {
 
     return author;
   }
+
+  async findAll(): Promise<Author[]> {
+    return await this.repository.find({
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        email: true,
+        introduction: true,
+        facebookProfile: true,
+        youtubeProfile: true,
+        products: { id: true, title: true },
+      },
+      relations: ['products'],
+    });
+  }
 }
