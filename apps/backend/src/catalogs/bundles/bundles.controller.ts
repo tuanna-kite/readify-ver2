@@ -1,4 +1,4 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Post, UseGuards } from '@nestjs/common';
 import { BundlesService } from './providers/bundles.service';
 import { CreateBundleDto } from './dto/create-bundle.dto';
 import { Bundle } from './bundle.entity';
@@ -9,6 +9,7 @@ import {
   ApiBody,
   ApiBearerAuth,
 } from '@nestjs/swagger';
+import { JwtAuthGuard } from '../../identity/auth/guards/jwt-auth.guard';
 
 @ApiTags('Bundles')
 @Controller('bundles')
@@ -22,6 +23,7 @@ export class BundlesController {
    * @returns {Promise<Bundle>} The created bundle
    */
   @Post()
+  @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create a new bundle of products' })
   @ApiBody({ type: CreateBundleDto })

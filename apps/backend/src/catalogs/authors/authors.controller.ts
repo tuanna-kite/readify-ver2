@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
 import { AuthorsService } from './providers/authors.service';
 import { CreateAuthorDto } from './dto/create-author.dto';
 import { Author } from './author.entity';
@@ -10,6 +10,7 @@ import {
   ApiBody,
   ApiBearerAuth,
 } from '@nestjs/swagger';
+import { JwtAuthGuard } from '../../identity/auth/guards/jwt-auth.guard';
 
 @ApiTags('Authors')
 @Controller('authors')
@@ -22,6 +23,7 @@ export class AuthorsController {
    * @returns The created Author entity
    */
   @Post()
+  @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create a new author' })
   @ApiBody({ type: CreateAuthorDto })
