@@ -2,5 +2,5 @@ import { Request } from 'express';
 import User from '../../users/user.entity';
 
 export interface IRequestWithUser extends Request {
-  user?: Partial<User>;
+  user?: Omit<User, 'password'>;
 }

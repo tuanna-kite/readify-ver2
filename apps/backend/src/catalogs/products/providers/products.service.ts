@@ -146,4 +146,27 @@ export class ProductsService {
       relations: ['author', 'categories', 'series', 'bundles', 'tags'],
     });
   }
+
+  async findOneById(id: string, verbose: boolean = false): Promise<Product> {
+    const product = await this.productsRepository.findOne({
+      where: { id: id },
+      select: verbose
+        ? undefined
+        : {
+            id: true,
+            title: true,
+            author: { id: true, name: true, slug: true },
+            year: true,
+            price: true,
+            slug: true,
+            categories: { name: true, slug: true, id: true },
+            series: { name: true, slug: true, id: true },
+          },
+      relations: ['author', 'categories', 'series'],
+    });
+
+    if (!product) throw new NotFoundException('Product not found');
+
+    return product;
+  }
 }

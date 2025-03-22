@@ -45,7 +45,7 @@ export class Product extends EntityWithTimestamp {
   @Column({ type: 'text', nullable: false })
   description: string;
 
-  @Column({ type: 'decimal', nullable: false })
+  @Column({ type: 'integer', nullable: false })
   price: number;
 
   @Column({ type: 'integer', nullable: false })

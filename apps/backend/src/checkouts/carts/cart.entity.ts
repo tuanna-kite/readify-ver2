@@ -1,7 +1,7 @@
 import { Entity, ManyToOne, OneToMany } from 'typeorm';
 import User from '../../identity/users/user.entity';
 import { EntityWithTimestamp } from '../../common/entities/entity-with-timestamp.entity';
-import { CartItem } from '../cart-items/card-item.entity';
+import { CartItem } from './card-item.entity';
 
 @Entity('carts')
 export class Cart extends EntityWithTimestamp {

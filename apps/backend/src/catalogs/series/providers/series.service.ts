@@ -10,6 +10,7 @@ import { Repository } from 'typeorm';
 import { Series } from '../series.entity';
 import { CreateSeriesDto } from '../dto/create-series.dto';
 import { ProductsService } from '../../products/providers/products.service';
+import { Product } from '../../products/product.entity';
 
 @Injectable()
 export class SeriesService {
@@ -69,5 +70,30 @@ export class SeriesService {
     });
 
     return this.seriesRepository.save(newSeries);
+  }
+
+  async findOneById(id: string): Promise<Series> {
+    const series = await this.seriesRepository.findOne({
+      where: { id },
+      select: {
+        id: true,
+        slug: true,
+        products: {
+          id: true,
+          title: true,
+          author: { id: true, name: true, slug: true },
+          year: true,
+          price: true,
+          slug: true,
+          categories: { name: true, slug: true, id: true },
+        },
+        name: true,
+      },
+      relations: ['products'],
+    });
+
+    if (!series) throw new NotFoundException('Product not found');
+
+    return series;
   }
 }

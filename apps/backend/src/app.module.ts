@@ -29,10 +29,10 @@ import { DiscountsModule } from './promotions/discounts/discounts.module';
 import { CouponsModule } from './promotions/coupons/coupons.module';
 import { VouchersModule } from './promotions/vouchers/vouchers.module';
 import { OrdersModule } from './checkouts/orders/orders.module';
-import { CartItemsModule } from './checkouts/cart-items/cart-items.module';
 import AppConfig from './configs/app.config';
 import DatabaseConfig from './configs/database.config';
 import environmentValidation from './configs/environment.validation';
+import { LoggerModule } from './common/modules/logger/pino-logger.module';
 
 const ENV = process.env.NODE_ENV;
 
@@ -85,7 +85,7 @@ const ENV = process.env.NODE_ENV;
     DiscountsModule,
     CouponsModule,
     VouchersModule,
-    CartItemsModule,
+    LoggerModule,
   ],
   providers: [AppService, PinoLoggerService],
   exports: [PinoLoggerService],

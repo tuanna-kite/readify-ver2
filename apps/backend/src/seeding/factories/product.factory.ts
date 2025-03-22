@@ -15,7 +15,9 @@ export async function productFactory(
   product.slug = await generateUniqueSlug(product.title, productRepo);
   product.shortDescription = faker.lorem.sentence();
   product.description = faker.lorem.paragraphs(2);
-  product.price = +faker.commerce.price({ min: 50000, max: 300000 });
+  product.price = Math.round(
+    +faker.commerce.price({ min: 50000, max: 300000 }),
+  );
   product.year = faker.date.anytime().getFullYear();
   product.author = author;
   product.categories = faker.helpers.arrayElements(categories, 2);

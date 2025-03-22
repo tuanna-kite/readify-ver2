@@ -4,12 +4,14 @@ import {
   forwardRef,
   Inject,
   Injectable,
+  NotFoundException,
 } from '@nestjs/common';
 import { In, Repository } from 'typeorm';
 import { Bundle } from '../bundle.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CreateBundleDto } from '../dto/create-bundle.dto';
 import { ProductsService } from '../../products/providers/products.service';
+import { Product } from '../../products/product.entity';
 
 @Injectable()
 export class BundlesService {
@@ -69,5 +71,30 @@ export class BundlesService {
     });
 
     return await this.bundleRepository.save(newBundle);
+  }
+
+  async findOneById(id: string): Promise<Bundle> {
+    const bundle = await this.bundleRepository.findOne({
+      where: { id },
+      select: {
+        id: true,
+        slug: true,
+        products: {
+          id: true,
+          title: true,
+          author: { id: true, name: true, slug: true },
+          year: true,
+          price: true,
+          slug: true,
+          categories: { name: true, slug: true, id: true },
+        },
+        name: true,
+      },
+      relations: ['products'],
+    });
+
+    if (!bundle) throw new NotFoundException('Product not found');
+
+    return bundle;
   }
 }
