@@ -32,12 +32,12 @@ export default function TabHistory() {
   ];
 
   return (
-    <div className="max-w-4xl mt-8">
-      <div className="bg-white shadow-md rounded-lg overflow-hidden">
-        <table className="w-full border-collapse">
+    <div className="mt-8 overflow-x-auto">
+      <div className="rounded-lg w-full min-w-[600px]">
+        <table className="w-full border-collapse rounded">
           <thead>
-          <tr className="bg-gray-100 text-left">
-            <th className="py-3 px-4">Mã đơn hàng</th>
+          <tr className="bg-gray-100 text-left text-[#71717B] text-sm">
+            <th className="py-3 px-4 rounded-bl-lg">Mã đơn hàng</th>
             <th className="py-3 px-4">Thời gian</th>
             <th className="py-3 px-4">Phương thức thanh toán</th>
             <th className="py-3 px-4">Thành tiền</th>
@@ -45,22 +45,37 @@ export default function TabHistory() {
             <th className="py-3 px-4 text-right">Hành động</th>
           </tr>
           </thead>
-          <tbody>
+          <tbody className="mt-8">
           {transactions.map((transaction, index) => (
             <tr
               key={transaction.id}
-              className={`border-t ${index === 0 ? "border-purple-400" : ""}`}
+              className={`${index === 0 ? "border-t-[8px] border-white bg-[#F4F4F5]" : "border-t bg-[#F4F4F5] border-[#E4E4E7]"}`}
             >
-              <td className="py-3 px-4">{transaction.id}</td>
-              <td className="py-3 px-4 font-semibold">
-                {transaction.date} <br /> {transaction.time}
+              <td className="py-3 px-4 text-sm">
+                <div className="size-max">
+                  {transaction.id}
+                </div>
               </td>
-              <td className="py-3 px-4">{transaction.method}</td>
-              <td className="py-3 px-4 font-semibold text-red-600">{transaction.amount}</td>
-              <td className="py-3 px-4">
-                  <span className={`px-3 py-1 rounded-lg text-sm font-medium ${transaction.statusColor}`}>
+              <td className="py-3 px-4 font-semibold text-sm">
+                <div>
+                  <div>
+                    {transaction.date}
+                  </div>
+                  <div className="font-normal text-[#71717B]">
+                    {transaction.time}
+                  </div>
+                </div>
+              </td>
+              <td className="py-3 px-4 text-sm">
+                <div className="size-max">
+                  {transaction.method}
+                </div>
+              </td>
+              <td className="py-3 px-4 font-semibold text-[#FF6900] text-sm">{transaction.amount}</td>
+              <td className="py-3 px-4 size-fit text-sm">
+                  <div className={`px-3 py-1 size-max rounded-lg text-sm font-medium ${transaction.statusColor}`}>
                     {transaction.status}
-                  </span>
+                  </div>
               </td>
               <td className="py-3 px-4 text-right">
                 <button className="text-gray-500 hover:text-gray-700">

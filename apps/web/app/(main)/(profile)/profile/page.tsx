@@ -47,9 +47,9 @@ export default function Profile() {
 
   return (
     <div className="pt-[100px] flex justify-center items-center w-full">
-      <div className="flex flex-col md:flex-row p-6 md:p-12 bg-white rounded-lg w-full mx-auto">
+      <div className="flex flex-col md:flex-row p-6 md:pr-[10%] md:pl-[10%] bg-white rounded-lg w-full mx-auto">
         {/* Sidebar */}
-        <div className="md:w-1/4 w-full border-r md:border-none p-4">
+        <div className="md:w-1/4 w-full md:border-none p-4">
           <div className="flex items-center space-x-3">
             <Image width={48} height={48} className="rounded-full object-cover" src="/images/avatar-author.png" alt="avatar" />
             <div>
@@ -73,7 +73,7 @@ export default function Profile() {
           </div>
           <div className="md:hidden mt-4 relative">
             <select
-              className="w-full border rounded-lg px-4 py-2"
+              className="w-full border rounded-lg px-4 py-2 h-[48px] text-sm font-semibold"
               value={selectedTab}
               onChange={(e) => setSelectedTab(e.target.value)}
             >
@@ -88,7 +88,7 @@ export default function Profile() {
 
         {/* Content */}
         <div className="md:w-3/4 w-full p-6">
-          <h2 className="text-2xl font-semibold mb-12">{selectedTab}</h2>
+          <h2 className="text-2xl font-semibold mb-12 hidden md:block">{selectedTab}</h2>
           {listTabs.find((tab) => tab.title === selectedTab)?.content}
         </div>
       </div>
