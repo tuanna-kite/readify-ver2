@@ -37,7 +37,7 @@ const BookCard = (data: PropsBook) => {
       <div className="text-gray-500 text-sm">{data.author}</div>
 
       {/* Price info */}
-      <div className="flex items-cente">
+      <div className="flex items-center">
         <span className="text-amber-500 font-bold text-xl">{data.salePrice}</span>
         <span className="text-gray-400 line-through text-sm ml-2">{data.originalPrice}</span>
       </div>

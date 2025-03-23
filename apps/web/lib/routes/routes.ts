@@ -2,7 +2,7 @@ export class Routes {
   static home = "/";
   static about = "/about";
   static store = "/store";
-  static sales = "/sales";
+  static flashSale = "/flash-sale";
   static cart = "/cart";
   static checkout = "/checkout";
   static dashboard = "/dashboard";
