@@ -11,7 +11,7 @@ import SignInForm from "@/components/form/SignInForm";
 import { Button } from "@/components/ui/button";
 import GoogleIcon from "@/components/icons/GoogleIcon";
 
-function SignInPopup() {
+function SignInPopup({ open, onOpenChange, asChild }: { open?: boolean; onOpenChange?: (open: boolean) => void, asChild: boolean }) {
   return (
     <Dialog>
       <DialogTrigger asChild>

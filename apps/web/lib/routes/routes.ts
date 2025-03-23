@@ -2,14 +2,16 @@ export class Routes {
   static home = "/";
   static about = "/about";
   static store = "/store";
-  static sales = "/sales";
+  static flashSale = "/flash-sale";
   static cart = "/cart";
   static checkout = "/checkout";
   static dashboard = "/dashboard";
   static orders = "/dashboard/orders";
+  static product = "/products";
+  static profile = "/profile";
 
   // Dynamic routes using methods
-  static product(slug: string): string {
+  static productSlug(slug: string): string {
     return `/products/${slug}`;
   }
 

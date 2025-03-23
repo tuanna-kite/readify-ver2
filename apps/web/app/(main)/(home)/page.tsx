@@ -6,18 +6,28 @@ import Recommendation from "@/components/home/Recommendation";
 import Authors from "@/components/home/Authors";
 import Testimonials from "@/components/home/Testimonials";
 import NewReleases from "@/components/home/NewReleases";
-
+import React from 'react';
+import { Connect } from '@/components/home/Connect';
 export default function Home() {
   return (
     <>
       <Hero />
-      <BestSellers />
-      <Trending />
-      <ExclusiveContent />
-      <NewReleases />
-      <Recommendation />
-      <Authors />
-      <Testimonials />
+      <div className="`max-w-7xl mx-auto px-6">
+        <BestSellers />
+        <Trending />
+        <div className="py-16">
+          <div className="flex gap-8 items-center justify-center h-[320px]">
+            <div className="basis-2/3 bg-[#D9D9D9] rounded-3xl h-full"></div>
+            <div className="basis-1/3 bg-[#D9D9D9] rounded-3xl h-full"></div>
+          </div>
+        </div>
+        <ExclusiveContent />
+        <NewReleases />
+        <Recommendation />
+        <Authors />
+        <Testimonials />
+        <Connect/>
+      </div>
     </>
   );
 }

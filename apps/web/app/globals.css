@@ -1,4 +1,4 @@
-@import "tailwindcss";
+ @import "tailwindcss";
 
 @plugin "tailwindcss-animate";
 
@@ -27,6 +27,9 @@
   --text-disabled: #9f9fa9;
   --text-brand: var(--primary-600);
   --text-white: #ffffff;
+
+  /*Custom*/
+  --all-zinc-900: #18181B;
 }
 
 .dark {
@@ -56,6 +59,9 @@
   --color-disabled: #9f9fa9;
   --color-brand: var(--primary-600);
   --color-white: #ffffff;
+
+  /*Custom*/
+  --color-zinc-900: var(--all-zinc-900);
 }
 
 @layer base {
