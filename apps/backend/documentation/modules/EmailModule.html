@@ -215,7 +215,7 @@
             <h3>File</h3>
         </p>
         <p class="comment">
-            <code>src/email/email.module.ts</code>
+            <code>src/common/modules/email/email.module.ts</code>
         </p>
 
 
@@ -262,13 +262,16 @@ import { EjsAdapter } from &#x27;@nestjs-modules/mailer/dist/adapters/ejs.adapte
 import { EmailService } from &#x27;./providers/email.service&#x27;;
 import { MailerModule } from &#x27;@nestjs-modules/mailer&#x27;;
 import { ConfigModule, ConfigService } from &#x27;@nestjs/config&#x27;;
-import { getConfigKey } from &#x27;../configs/config-utils&#x27;;
-import MailConfig, { IMailConfig } from &#x27;../configs/mail.config&#x27;;
-import { EConfigKeys } from &#x27;../configs/config-keys&#x27;;
+import { getConfigKey } from &#x27;../../../configs/config-utils&#x27;;
+import MailConfig, { IMailConfig } from &#x27;../../../configs/mail.config&#x27;;
+import { EConfigKeys } from &#x27;../../../configs/config-keys&#x27;;
 import * as path from &#x27;path&#x27;;
 import { BullModule } from &#x27;@nestjs/bull&#x27;;
 import { EmailQueueService } from &#x27;./queue/email-queue.service&#x27;;
 import { EmailProcessor } from &#x27;./queue/email.processor&#x27;;
+import JwtConfig from &#x27;../../../configs/jwt.config&#x27;;
+import { JwtModule } from &#x27;@nestjs/jwt&#x27;;
+import AppConfig from &#x27;../../../configs/app.config&#x27;;
 
 @Global()
 @Module({
@@ -309,6 +312,9 @@ import { EmailProcessor } from &#x27;./queue/email.processor&#x27;;
         },
       }),
     }),
+    ConfigModule.forFeature(JwtConfig),
+    JwtModule.registerAsync(JwtConfig.asProvider()),
+    ConfigModule.forFeature(AppConfig),
   ],
   providers: [EmailService, EmailQueueService, EmailProcessor],
   exports: [EmailService, EmailQueueService],

@@ -1,8 +1,9 @@
-import { Column, Entity, JoinTable, ManyToMany } from 'typeorm';
+import { Column, Entity, JoinTable, ManyToMany, OneToMany } from 'typeorm';
 import { Exclude } from 'class-transformer';
 import { ERole } from '../auth/enums/role.enum';
 import { Group } from '../groups/group.entity';
 import { EntityWithTimestamp } from '../../common/entities/entity-with-timestamp.entity';
+import { VerificationCode } from '../verifications/verification-code.entity';
 
 @Entity('users')
 class User extends EntityWithTimestamp {
@@ -38,6 +39,12 @@ class User extends EntityWithTimestamp {
   @ManyToMany(() => Group, (group) => group.users)
   @JoinTable()
   groups: Group[];
+
+  @OneToMany(
+    () => VerificationCode,
+    (verificationCode) => verificationCode.user,
+  )
+  verificationCodes: VerificationCode[];
 }
 
 export default User;

@@ -1,0 +1,58 @@
+### 📌 Get current user's cart
+GET http://localhost:3001/carts
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1NzhkZTE1YS1kZjU0LTQ4ZWMtYWYxMi0wNTc5MWZiZWZkZTgiLCJlbWFpbCI6InR1YW5uYUBnbWFpbC5jb20iLCJpYXQiOjE3NDI1NTYwOTYsImV4cCI6MTc0MjY0MjQ5NiwiYXVkIjoibG9jYWxob3N0OjMwMDEiLCJpc3MiOiJsb2NhbGhvc3Q6MzAwMSJ9.Wjw8MvZMw6o8HeiKo8Jc3mzELm9cl_4EAMZTLrgM-vk
+Content-Type: application/json
+
+###
+
+### ➕ Add item to cart
+POST http://localhost:3001/carts/add
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1NzhkZTE1YS1kZjU0LTQ4ZWMtYWYxMi0wNTc5MWZiZWZkZTgiLCJlbWFpbCI6InR1YW5uYUBnbWFpbC5jb20iLCJpYXQiOjE3NDI1NTYwOTYsImV4cCI6MTc0MjY0MjQ5NiwiYXVkIjoibG9jYWxob3N0OjMwMDEiLCJpc3MiOiJsb2NhbGhvc3Q6MzAwMSJ9.Wjw8MvZMw6o8HeiKo8Jc3mzELm9cl_4EAMZTLrgM-vk
+Content-Type: application/json
+
+{
+  "itemType": "product",
+  "itemId": "518bd5f2-5c95-42c8-94e0-f509adf90410",
+  "quantity": 5
+}
+
+###
+
+### ➕ Add item to cart
+PATCH http://localhost:3001/carts/items/ca16dc68-2263-48c3-8b3b-0ee7378414bf
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1NzhkZTE1YS1kZjU0LTQ4ZWMtYWYxMi0wNTc5MWZiZWZkZTgiLCJlbWFpbCI6InR1YW5uYUBnbWFpbC5jb20iLCJpYXQiOjE3NDI1NTYwOTYsImV4cCI6MTc0MjY0MjQ5NiwiYXVkIjoibG9jYWxob3N0OjMwMDEiLCJpc3MiOiJsb2NhbGhvc3Q6MzAwMSJ9.Wjw8MvZMw6o8HeiKo8Jc3mzELm9cl_4EAMZTLrgM-vk
+Content-Type: application/json
+
+{
+  "quantity": 0
+}
+
+
+### ❌ Remove item from cart
+DELETE http://localhost:3001/carts/replace-with-item-id
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1NzhkZTE1YS1kZjU0LTQ4ZWMtYWYxMi0wNTc5MWZiZWZkZTgiLCJlbWFpbCI6InR1YW5uYUBnbWFpbC5jb20iLCJpYXQiOjE3NDI1NTYwOTYsImV4cCI6MTc0MjY0MjQ5NiwiYXVkIjoibG9jYWxob3N0OjMwMDEiLCJpc3MiOiJsb2NhbGhvc3Q6MzAwMSJ9.Wjw8MvZMw6o8HeiKo8Jc3mzELm9cl_4EAMZTLrgM-vk
+
+###
+
+### 🧹 Clear entire cart
+DELETE http://localhost:3001/carts/clear
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1NzhkZTE1YS1kZjU0LTQ4ZWMtYWYxMi0wNTc5MWZiZWZkZTgiLCJlbWFpbCI6InR1YW5uYUBnbWFpbC5jb20iLCJpYXQiOjE3NDI1NTYwOTYsImV4cCI6MTc0MjY0MjQ5NiwiYXVkIjoibG9jYWxob3N0OjMwMDEiLCJpc3MiOiJsb2NhbGhvc3Q6MzAwMSJ9.Wjw8MvZMw6o8HeiKo8Jc3mzELm9cl_4EAMZTLrgM-vk
+
+###
+
+### 🎟️ Apply promotion code
+POST http://localhost:3001/carts/apply-code
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1NzhkZTE1YS1kZjU0LTQ4ZWMtYWYxMi0wNTc5MWZiZWZkZTgiLCJlbWFpbCI6InR1YW5uYUBnbWFpbC5jb20iLCJpYXQiOjE3NDI1NTYwOTYsImV4cCI6MTc0MjY0MjQ5NiwiYXVkIjoibG9jYWxob3N0OjMwMDEiLCJpc3MiOiJsb2NhbGhvc3Q6MzAwMSJ9.Wjw8MvZMw6o8HeiKo8Jc3mzELm9cl_4EAMZTLrgM-vk
+Content-Type: application/json
+
+{
+  "code": "DISCOUNT20"
+}
+
+###
+
+### 🚫 Remove promotion code
+DELETE http://localhost:3001/carts/remove-code
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1NzhkZTE1YS1kZjU0LTQ4ZWMtYWYxMi0wNTc5MWZiZWZkZTgiLCJlbWFpbCI6InR1YW5uYUBnbWFpbC5jb20iLCJpYXQiOjE3NDI1NTYwOTYsImV4cCI6MTc0MjY0MjQ5NiwiYXVkIjoibG9jYWxob3N0OjMwMDEiLCJpc3MiOiJsb2NhbGhvc3Q6MzAwMSJ9.Wjw8MvZMw6o8HeiKo8Jc3mzELm9cl_4EAMZTLrgM-vk
+
+###

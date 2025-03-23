@@ -12,6 +12,7 @@ import { Author } from '../authors/author.entity';
 import { Category } from '../categories/category.entity';
 import { EntityWithTimestamp } from '../../common/entities/entity-with-timestamp.entity';
 import { Tag } from '../tags/tag.entity';
+import { EProductLabel } from './enums/product-label.enum';
 
 @Entity('products')
 export class Product extends EntityWithTimestamp {
@@ -45,7 +46,7 @@ export class Product extends EntityWithTimestamp {
   @Column({ type: 'text', nullable: false })
   description: string;
 
-  @Column({ type: 'decimal', nullable: false })
+  @Column({ type: 'integer', nullable: false })
   price: number;
 
   @Column({ type: 'integer', nullable: false })
@@ -65,4 +66,10 @@ export class Product extends EntityWithTimestamp {
   @ManyToMany(() => Tag, (tag) => tag.products)
   @JoinTable()
   tags?: Tag[];
+
+  @Column({
+    enum: EProductLabel,
+    nullable: true,
+  })
+  label?: EProductLabel;
 }

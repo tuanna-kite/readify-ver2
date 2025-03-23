@@ -4,12 +4,12 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Group } from '../group.entity';
 import { Repository } from 'typeorm';
+import { Group } from '../group.entity';
 import { CreateGroupDto } from '../dto/create-group.dto';
+import { AddUsersToGroupDto } from '../dto/add-users-to-group.dto';
 import { PermissionsService } from '../../permissions/providers/permissions.service';
 import { Permission } from '../../permissions/permission.entity';
-import { AddUsersToGroupDto } from '../dto/add-users-to-group.dto';
 import { UsersService } from '../../users/providers/users.service';
 
 @Injectable()
@@ -21,49 +21,62 @@ export class GroupsService {
     private readonly usersService: UsersService,
   ) {}
 
+  /**
+   * Creates a new group with optional permissions.
+   * Validates the uniqueness of the group slug and ensures all permissions exist.
+   *
+   * @param createGroupDto - DTO containing group name, slug, and permissions.
+   * @returns {Promise<Group>} The newly created group.
+   * @throws ConflictException if the slug already exists.
+   * @throws NotFoundException if any provided permission does not exist.
+   */
   async createOne(createGroupDto: CreateGroupDto): Promise<Group> {
-    // Check group existed
-    const group = await this.groupsRepository.findOneBy({
+    const existing = await this.groupsRepository.findOneBy({
       slug: createGroupDto.slug,
     });
 
-    if (group) {
+    if (existing) {
       throw new ConflictException('Group slug already exists');
     }
 
-    // Check correct permissions in group
+    let permissions: Permission[] = [];
     const groupPermissions = createGroupDto.permissions;
 
-    let permissions: Permission[] = [];
-
-    if (groupPermissions && groupPermissions.length) {
+    if (groupPermissions?.length) {
       permissions =
         await this.permissionsService.findManyBySlugs(groupPermissions);
-
       if (permissions.length !== groupPermissions.length) {
         throw new NotFoundException('Wrong permissions for this group');
       }
     }
 
-    const newGroup = new Group();
-    newGroup.name = createGroupDto.name;
-    newGroup.slug = createGroupDto.slug;
-
-    if (permissions.length) {
-      newGroup.permissions = permissions;
-    }
+    const newGroup = this.groupsRepository.create({
+      name: createGroupDto.name,
+      slug: createGroupDto.slug,
+      permissions,
+    });
 
     return this.groupsRepository.save(newGroup);
   }
 
+  /**
+   * Retrieves all groups in the system.
+   *
+   * @returns {Promise<Group[]>} An array of group entities.
+   */
   async findAll(): Promise<Group[]> {
     return this.groupsRepository.find();
   }
 
+  /**
+   * Retrieves a group by its unique slug.
+   *
+   * @param slug - The slug of the group.
+   * @returns {Promise<Group>} The group entity.
+   * @throws NotFoundException if the group is not found.
+   */
   async findOne(slug: string): Promise<Group> {
-    const group = await this.groupsRepository.findOneBy({
-      slug,
-    });
+    const group = await this.groupsRepository.findOneBy({ slug });
 
     if (!group) {
       throw new NotFoundException('Group not found');
@@ -72,8 +85,20 @@ export class GroupsService {
     return group;
   }
 
-  async addUsersToGroup(slug: string, addUserToGroupDto: AddUsersToGroupDto) {
-    // Check existed
+  /**
+   * Adds a list of users to the specified group by slug.
+   * Validates all user IDs and ensures users are not already in the group.
+   *
+   * @param slug - The group slug.
+   * @param addUserToGroupDto - DTO containing user IDs to add.
+   * @returns {Promise<Group>} The updated group with new users added.
+   * @throws NotFoundException if the group or any user is not found.
+   * @throws ConflictException if any user already exists in the group.
+   */
+  async addUsersToGroup(
+    slug: string,
+    addUserToGroupDto: AddUsersToGroupDto,
+  ): Promise<Group> {
     const group = await this.groupsRepository.findOne({
       where: { slug },
       relations: ['users'],
@@ -83,30 +108,25 @@ export class GroupsService {
       throw new NotFoundException('Group not found');
     }
 
-    // Check valid users
     const users = await this.usersService.findManyByIds(
       addUserToGroupDto.users,
     );
-
     if (users.length !== addUserToGroupDto.users.length) {
       throw new NotFoundException('Wrong users for this group');
     }
 
-    // Handle duplicated users added to group
-    if (group.users) {
-      const existingUsers = new Set(group.users.map((u) => u.id));
-      const duplicatedUsers = users.filter((u) => existingUsers.has(u.id));
+    group.users = group.users ?? [];
 
-      if (duplicatedUsers.length) {
-        throw new ConflictException(
-          `Users [${duplicatedUsers.map((u) => u.email).join(', ')}] already exist in the group`,
-        );
-      }
+    const existingUserIds = new Set(group.users.map((u) => u.id));
+    const duplicates = users.filter((u) => existingUserIds.has(u.id));
+
+    if (duplicates.length) {
+      throw new ConflictException(
+        `Users [${duplicates.map((u) => u.email).join(', ')}] already exist in the group`,
+      );
     }
 
-    group.users = group.users ?? [];
     group.users.push(...users);
-
     return this.groupsRepository.save(group);
   }
 }

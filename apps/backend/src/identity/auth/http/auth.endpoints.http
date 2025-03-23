@@ -2,7 +2,7 @@ POST http://localhost:3001/auth/sign-in
 Content-Type: application/json
 
 {
-  "email": "tuanna12231232@gmail.com",
+  "email": "tuanna@gmail.com",
   "password": "password"
 }
 
@@ -11,7 +11,7 @@ POST http://localhost:3001/auth/sign-up
 Content-Type: application/json
 
 {
-  "email": "tuanna@gmail.com",
+  "email": "tuanna1@gmail.com",
   "password": "password",
   "passwordConfirmation": "password",
   "firstName": "Tuan",

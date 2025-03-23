@@ -115,7 +115,7 @@
             <h3>File</h3>
         </p>
         <p class="comment">
-            <code>src/auth/providers/sign-up.provider.ts</code>
+            <code>src/identity/auth/providers/sign-up.provider.ts</code>
         </p>
 
 
@@ -167,12 +167,12 @@
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(usersService: <a href="../injectables/UsersService.html" target="_self">UsersService</a>, emailQueueService: <a href="../injectables/EmailQueueService.html" target="_self">EmailQueueService</a>)</code>
+<code>constructor(usersService: <a href="../injectables/UsersService.html" target="_self">UsersService</a>, emailVerificationProvider: <a href="../injectables/EmailVerificationProvider.html" target="_self">EmailVerificationProvider</a>)</code>
                     </td>
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/auth/providers/sign-up.provider.ts:13</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/identity/auth/providers/sign-up.provider.ts:14</a></div>
                             </td>
                         </tr>
 
@@ -202,10 +202,10 @@
                                                     
                                                 </tr>
                                                 <tr>
-                                                        <td>emailQueueService</td>
+                                                        <td>emailVerificationProvider</td>
                                                   
                                                         <td>
-                                                                        <code><a href="../injectables/EmailQueueService.html" target="_self" >EmailQueueService</a></code>
+                                                                        <code><a href="../injectables/EmailVerificationProvider.html" target="_self" >EmailVerificationProvider</a></code>
                                                         </td>
                                                   
                                                     <td>
@@ -250,8 +250,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="48"
-                                    class="link-to-prism">src/auth/providers/sign-up.provider.ts:48</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="52"
+                                    class="link-to-prism">src/identity/auth/providers/sign-up.provider.ts:52</a></div>
                         </td>
                     </tr>
 
@@ -333,8 +333,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="68"
-                                    class="link-to-prism">src/auth/providers/sign-up.provider.ts:68</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="67"
+                                    class="link-to-prism">src/identity/auth/providers/sign-up.provider.ts:67</a></div>
                         </td>
                     </tr>
 
@@ -411,8 +411,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="29"
-                                    class="link-to-prism">src/auth/providers/sign-up.provider.ts:29</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="30"
+                                    class="link-to-prism">src/identity/auth/providers/sign-up.provider.ts:30</a></div>
                         </td>
                     </tr>
 
@@ -487,18 +487,19 @@ Flow:</p>
   forwardRef,
   Inject,
   Injectable,
+  NotFoundException,
 } from &#x27;@nestjs/common&#x27;;
 import { SignUpDto } from &#x27;../dto/sign-up.dto&#x27;;
 import { UsersService } from &#x27;../../users/providers/users.service&#x27;;
-import { EmailQueueService } from &#x27;../../email/queue/email-queue.service&#x27;;
 import User from &#x27;../../users/user.entity&#x27;;
+import { EmailVerificationProvider } from &#x27;./email-verification.provider&#x27;;
 
 @Injectable()
 export class SignUpProvider {
   constructor(
     @Inject(forwardRef(() &#x3D;&gt; UsersService))
     private readonly usersService: UsersService,
-    private readonly emailQueueService: EmailQueueService,
+    private readonly emailVerificationProvider: EmailVerificationProvider,
   ) {}
 
   /**
@@ -511,15 +512,18 @@ export class SignUpProvider {
    * @param {SignUpDto} signUpDto - User registration data.
    */
   async signUp(signUpDto: SignUpDto) {
-    const existingUser &#x3D; await this.usersService.findOneByEmail(
-      signUpDto.email,
-    );
+    let existingUser: User | null &#x3D; null;
 
-    if (existingUser) {
-      return this.handleExistingUser(existingUser);
+    try {
+      existingUser &#x3D; await this.usersService.findOneByEmail(signUpDto.email);
+    } catch (err) {
+      if (err instanceof NotFoundException) {
+        return await this.registerNewUser(signUpDto);
+      }
+      throw err;
     }
 
-    return this.registerNewUser(signUpDto);
+    return await this.handleExistingUser(existingUser);
   }
 
   /**
@@ -534,12 +538,7 @@ export class SignUpProvider {
       throw new ConflictException(&#x27;User already exists&#x27;);
     }
 
-    await this.emailQueueService.addEmailToQueue(
-      user.email,
-      &#x27;Verification Email&#x27;,
-      &#x27;email-verification&#x27;,
-      { email: user.email },
-    );
+    await this.emailVerificationProvider.sendEmailVerification(user);
 
     return user;
   }
@@ -550,16 +549,11 @@ export class SignUpProvider {
    * @returns {Promise&lt;User&gt;}
    */
   private async registerNewUser(signUpDto: SignUpDto): Promise&lt;User&gt; {
-    const newUser &#x3D; await this.usersService.createUser(signUpDto);
+    const user &#x3D; await this.usersService.createUser(signUpDto);
 
-    await this.emailQueueService.addEmailToQueue(
-      newUser.email,
-      &#x27;Verification Email&#x27;,
-      &#x27;email-verification&#x27;,
-      { email: newUser.email },
-    );
+    await this.emailVerificationProvider.sendEmailVerification(user);
 
-    return newUser;
+    return user;
   }
 }
 </code></pre>

@@ -123,6 +123,13 @@
         </p>
 
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Global exception filter to handle and log all errors.</p>
+
+            </p>
 
 
             <p class="comment">
@@ -161,6 +168,54 @@
     </table>
 </section>
 
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(logger: <a href="../injectables/PinoLoggerService.html" target="_self">PinoLoggerService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/common/filters/http-exception.filter.ts:16</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>logger</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/PinoLoggerService.html" target="_self" >PinoLoggerService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
 
 
             <section data-compodoc="block-methods">
@@ -181,15 +236,15 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>catch(exception: HttpException, host: ArgumentsHost)</code>
+<code>catch(exception, host: ArgumentsHost)</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="13"
-                                    class="link-to-prism">src/common/filters/http-exception.filter.ts:13</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="19"
+                                    class="link-to-prism">src/common/filters/http-exception.filter.ts:19</a></div>
                         </td>
                     </tr>
 
@@ -212,7 +267,6 @@
                                         <tr>
                                                 <td>exception</td>
                                             <td>
-                                                        <code>HttpException</code>
                                             </td>
 
                                             <td>
@@ -264,24 +318,67 @@
   HttpException,
   HttpStatus,
 } from &#x27;@nestjs/common&#x27;;
-import { Response } from &#x27;express&#x27;;
+import { Response, Request } from &#x27;express&#x27;;
 import { ResponseStatus } from &#x27;../enums/response-status.enum&#x27;;
+import { PinoLoggerService } from &#x27;../modules/logger/pino-logger.service&#x27;;
 
-@Catch(HttpException) // ✅ Catches all HTTP Exceptions
+/**
+ * Global exception filter to handle and log all errors.
+ */
+@Catch()
 export class HttpExceptionFilter implements ExceptionFilter {
-  catch(exception: HttpException, host: ArgumentsHost) {
+  constructor(private readonly logger: PinoLoggerService) {}
+
+  catch(exception: unknown, host: ArgumentsHost) {
     const ctx &#x3D; host.switchToHttp();
     const response &#x3D; ctx.getResponse&lt;Response&gt;();
-    const status &#x3D; exception.getStatus
-      ? exception.getStatus()
-      : HttpStatus.INTERNAL_SERVER_ERROR;
+    const request &#x3D; ctx.getRequest&lt;Request&gt;();
+
+    let status &#x3D; HttpStatus.INTERNAL_SERVER_ERROR;
+    let message &#x3D; &#x27;An unexpected error occurred&#x27;;
+    let errorType &#x3D; &#x27;InternalServerError&#x27;;
+    let errorDetails: string | object &#x3D; {};
+
+    if (exception instanceof HttpException) {
+      status &#x3D; exception.getStatus();
+      message &#x3D; exception.message || &#x27;An error occurred&#x27;;
+      errorType &#x3D; exception.name;
+      errorDetails &#x3D; exception.getResponse();
+    } else if (exception instanceof Error) {
+      message &#x3D; exception.message;
+      errorType &#x3D; exception.name;
+      errorDetails &#x3D; { message, stack: exception.stack };
+    }
 
     const errorResponse &#x3D; {
       status: ResponseStatus.Failure,
       statusCode: status,
-      message: exception.message || &#x27;An error occurred&#x27;,
-      error: exception.name,
+      message,
+      error: errorType,
+      path: request.url,
+      timestamp: new Date().toISOString(),
     };
+
+    const isDev &#x3D; process.env.NODE_ENV !&#x3D;&#x3D; &#x27;production&#x27;;
+
+    if (isDev) {
+      this.logger.error(&#x27;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x27;);
+      this.logger.error(&#x60;❌ ERROR: ${request.method} ${request.url}&#x60;);
+      this.logger.error(&#x27;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x27;);
+      this.logger.error({
+        method: request.method,
+        url: request.originalUrl,
+        status,
+        errorType,
+        message,
+        errorDetails,
+      });
+      this.logger.error(&#x27;\n\n&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;END&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;\n&#x27;);
+    } else {
+      this.logger.error(
+        &#x60;❌ ERROR ${status} - ${request.method} ${request.url} - ${message}&#x60;,
+      );
+    }
 
     response.status(status).json(errorResponse);
   }

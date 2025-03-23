@@ -115,7 +115,7 @@
             <h3>File</h3>
         </p>
         <p class="comment">
-            <code>src/users/providers/users.service.ts</code>
+            <code>src/identity/users/providers/users.service.ts</code>
         </p>
 
 
@@ -126,21 +126,6 @@
     <h3 id="index">Index</h3>
     <table class="table table-sm table-bordered index-table">
         <tbody>
-                <tr>
-                    <td class="col-md-4">
-                        <h6><b>Properties</b></h6>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
-                        <ul class="index-list">
-                            <li>
-                                    <span class="modifier">Public</span>
-                                <a href="#findOneById" >findOneById</a>
-                            </li>
-                        </ul>
-                    </td>
-                </tr>
 
                 <tr>
                     <td class="col-md-4">
@@ -165,6 +150,16 @@
                                     <span class="modifier">Async</span>
                                 <a href="#findOneByEmail" >findOneByEmail</a>
                             </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#findOneById" >findOneById</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#verifyEmail" >verifyEmail</a>
+                            </li>
                         </ul>
                     </td>
                 </tr>
@@ -188,7 +183,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/users/providers/users.service.ts:17</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/identity/users/providers/users.service.ts:17</a></div>
                             </td>
                         </tr>
 
@@ -257,7 +252,7 @@
                                                     
                                                         <td>
                                                                 <ul>
-<li>The email service to send email</li>
+<li>The service responsible for sending email via queue.</li>
 </ul>
 
                                                         </td>
@@ -299,15 +294,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="96"
-                                    class="link-to-prism">src/users/providers/users.service.ts:96</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="74"
+                                    class="link-to-prism">src/identity/users/providers/users.service.ts:74</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Creates a new user with a hashed password.</p>
+                        <div class="io-description"><p>Creates a new user with hashed password.
+Sends verification email via queue.</p>
 </div>
 
                             <div class="io-description">
@@ -336,7 +332,7 @@
 
                                             <td>
                                                     <ul>
-<li>The data transfer object containing user details.</li>
+<li>DTO containing user&#39;s registration data.</li>
 </ul>
 
                                             </td>
@@ -349,9 +345,7 @@
 
                         </div>
                             <div class="io-description">
-                                <ul>
-<li>The newly created user.</li>
-</ul>
+                                <p>The newly created user.</p>
 
                             </div>
                 </td>
@@ -381,14 +375,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="139"
-                                    class="link-to-prism">src/users/providers/users.service.ts:139</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="115"
+                                    class="link-to-prism">src/identity/users/providers/users.service.ts:115</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Finds multiple users by an array of user IDs.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -399,6 +395,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -413,6 +410,12 @@
                                             </td>
 
 
+                                            <td>
+                                                    <ul>
+<li>An array of user UUIDs.</li>
+</ul>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -422,7 +425,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An array of users matching the IDs.</p>
+
                             </div>
                 </td>
             </tr>
@@ -451,15 +455,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="70"
-                                    class="link-to-prism">src/users/providers/users.service.ts:70</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="57"
+                                    class="link-to-prism">src/identity/users/providers/users.service.ts:57</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Finds a user by their email address.</p>
+                        <div class="io-description"><p>Finds a user by email.</p>
 </div>
 
                             <div class="io-description">
@@ -501,21 +505,13 @@
 
                         </div>
                             <div class="io-description">
-                                <ul>
-<li>The user object if found.</li>
-</ul>
+                                <p>The user object.</p>
 
                             </div>
                 </td>
             </tr>
         </tbody>
     </table>
-</section>
-            <section data-compodoc="block-properties">
-    
-    <h3 id="inputs">
-        Properties
-    </h3>
     <table class="table table-sm table-bordered">
         <tbody>
             <tr>
@@ -523,55 +519,175 @@
                     <a name="findOneById"></a>
                     <span class="name">
                             <span class="modifier">Public</span>
+                            <span class="modifier">Async</span>
                         <span ><b>findOneById</b></span>
                         <a href="#findOneById"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
-                <tr>
-                    <td class="col-md-4">
-                        <i>Default value : </i><code>() &#x3D;&gt; {...}</code>
-                    </td>
-                </tr>
-                    <tr>
-                        <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/users/providers/users.service.ts:42</a></div>
-                        </td>
-                    </tr>
-
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Retrieves a user by their unique ID.</p>
-</div>
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findOneById(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
-                <tr>
-                    <td class="col-md-4">
-                        <div class="io-description">
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="41"
+                                    class="link-to-prism">src/identity/users/providers/users.service.ts:41</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Finds a user by ID.</p>
+</div>
+
+                            <div class="io-description">
                                 <b>Parameters :</b>
+                                
                                 <table class="params">
                                     <thead>
                                         <tr>
                                             <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
                                                 <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                            <tr>
-                                                    <td>id</td>
-                                                    <td>
-                                                            <code><ul>
-<li>The unique identifier of the user.</li>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The UUID of the user to retrieve.</li>
 </ul>
-</code>
-                                                    </td>
-                                            </tr>
+
+                                            </td>
+                                        </tr>
                                     </tbody>
                                 </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../entitys/User.html" target="_self" >Promise&lt;User&gt;</a></code>
+
                         </div>
-                    </td>
-                </tr>
+                            <div class="io-description">
+                                <p>The user object.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="verifyEmail"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>verifyEmail</b></span>
+                        <a href="#verifyEmail"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>verifyEmail(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, email: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="129"
+                                    class="link-to-prism">src/identity/users/providers/users.service.ts:129</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Verifies a user&#39;s email by setting <code>emailVerified</code> to true.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The user&#39;s ID.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>email</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The user&#39;s email.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../entitys/User.html" target="_self" >Promise&lt;User&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>The updated user with emailVerified set to true.</p>
+
+                            </div>
+                </td>
+            </tr>
         </tbody>
     </table>
 </section>
@@ -593,16 +709,16 @@ import { InjectRepository } from &#x27;@nestjs/typeorm&#x27;;
 import { In, Repository } from &#x27;typeorm&#x27;;
 import { HashingProvider } from &#x27;../../auth/providers/hashing.provider&#x27;;
 import { CreateUserDto } from &#x27;../dto/create-user.dto&#x27;;
-import { EmailQueueService } from &#x27;../../email/queue/email-queue.service&#x27;;
+import { EmailQueueService } from &#x27;../../../common/modules/email/queue/email-queue.service&#x27;;
 
 @Injectable()
 export class UsersService {
   /**
    * Constructor: Injects required dependencies.
    *
-   * @param {Repository&lt;User&gt;} usersRepository - The repository for user entity operations.
-   * @param {HashingProvider} hashingProvider - The service responsible for password hashing.
-   * @param {EmailQueueService} emailQueueService - The email service to send email
+   * @param usersRepository - The repository for user entity operations.
+   * @param hashingProvider - The service responsible for password hashing.
+   * @param emailQueueService - The service responsible for sending email via queue.
    */
   constructor(
     @InjectRepository(User)
@@ -613,117 +729,110 @@ export class UsersService {
   ) {}
 
   /**
-   * Retrieves a user by their unique ID.
+   * Finds a user by ID.
    *
-   * @param {string} id - The unique identifier of the user.
-   * @returns {Promise&lt;User&gt;} - The user object if found.
-   *
-   * @throws {NotFoundException} - If the user does not exist.
-   * @throws {RequestTimeoutException} - If the database query fails.
+   * @param id - The UUID of the user to retrieve.
+   * @returns The user object.
+   * @throws NotFoundException if the user is not found.
+   * @throws RequestTimeoutException if there is a database query error.
    */
-  public findOneById &#x3D; async (id: string): Promise&lt;User&gt; &#x3D;&gt; {
-    let user: User | null;
-
-    try {
-      user &#x3D; await this.usersRepository.findOne({ where: { id } });
-    } catch (error) {
-      console.log(&#x27;Users findOneById: &#x27;, error);
-      throw new RequestTimeoutException(
-        &#x27;Unable to process your request at this time&#x27;,
-      );
-    }
-
+  public async findOneById(id: string): Promise&lt;User&gt; {
+    const user &#x3D; await this.usersRepository.findOne({ where: { id } });
     if (!user) {
       throw new NotFoundException(&#x60;User with id ${id} not found&#x60;);
     }
-
-    return user;
-  };
-
-  /**
-   * Finds a user by their email address.
-   *
-   * @param {string} email - The email address of the user.
-   * @returns {Promise&lt;User&gt;} - The user object if found.
-   *
-   * @throws {NotFoundException} - If no user is found with the provided email.
-   * @throws {RequestTimeoutException} - If the database query fails.
-   */
-  public async findOneByEmail(email: string): Promise&lt;User&gt; {
-    let user: User | null;
-    try {
-      user &#x3D; await this.usersRepository.findOneBy({
-        email,
-      });
-    } catch (err) {
-      throw new RequestTimeoutException(err);
-    }
-
-    if (!user) {
-      throw new NotFoundException(&#x27;User does not exist&#x27;);
-    }
-
     return user;
   }
 
   /**
-   * Creates a new user with a hashed password.
+   * Finds a user by email.
    *
-   * @param {CreateUserDto} createUserDto - The data transfer object containing user details.
-   * @returns {Promise&lt;User&gt;} - The newly created user.
+   * @param email - The email address of the user.
+   * @returns The user object.
+   * @throws NotFoundException if the user is not found.
+   * @throws RequestTimeoutException if the query fails.
+   */
+  public async findOneByEmail(email: string): Promise&lt;User&gt; {
+    const user &#x3D; await this.usersRepository.findOneBy({ email });
+    if (!user) {
+      throw new NotFoundException(&#x27;User does not exist&#x27;);
+    }
+    return user;
+  }
+
+  /**
+   * Creates a new user with hashed password.
+   * Sends verification email via queue.
    *
-   * @throws {BadRequestException} - If a user with the given email already exists.
-   * @throws {RequestTimeoutException} - If the database operation fails.
+   * @param createUserDto - DTO containing user&#x27;s registration data.
+   * @returns The newly created user.
+   * @throws BadRequestException if the user already exists.
+   * @throws RequestTimeoutException if DB or hashing operation fails.
    */
   public async createUser(createUserDto: CreateUserDto): Promise&lt;User&gt; {
-    // Check is user exists with the same email
-    let existingUser: User | null;
+    const existingUser &#x3D; await this.usersRepository.findOneBy({
+      email: createUserDto.email,
+    });
 
-    // Handle Exception
-    try {
-      existingUser &#x3D; await this.usersRepository.findOneBy({
-        email: createUserDto.email,
-      });
-    } catch (err) {
-      console.log(err);
-      throw new RequestTimeoutException(
-        &#x27;Unable to process your request at this time&#x27;,
-      );
-    }
-
-    // Throw Exception when user existed
     if (existingUser) {
       throw new BadRequestException(&#x27;There is already a user with this email&#x27;);
     }
 
-    // Create new user and return info
-    let newUser &#x3D; this.usersRepository.create({
+    const hashedPassword &#x3D; await this.hashingProvider.hashPassword(
+      createUserDto.password,
+    );
+
+    const newUser &#x3D; this.usersRepository.create({
       ...createUserDto,
-      password: await this.hashingProvider.hashPassword(createUserDto.password),
+      password: hashedPassword,
     });
 
     try {
-      newUser &#x3D; await this.usersRepository.save(newUser);
+      const savedUser &#x3D; await this.usersRepository.save(newUser);
+
+      // Send welcome/verification email
+      await this.emailQueueService.addEmailToQueue(
+        savedUser.email,
+        &#x27;Verify Your Email&#x27;,
+        &#x27;welcome&#x27;,
+        { email: savedUser.email },
+      );
+
+      return savedUser;
     } catch (err) {
       throw new RequestTimeoutException(err);
     }
-
-    await this.emailQueueService.addEmailToQueue(
-      newUser.email,
-      &#x27;Verify Your Email&#x27;,
-      &#x27;welcome&#x27;,
-      { email: newUser.email },
-    );
-
-    return newUser;
   }
 
+  /**
+   * Finds multiple users by an array of user IDs.
+   *
+   * @param ids - An array of user UUIDs.
+   * @returns An array of users matching the IDs.
+   */
   public async findManyByIds(ids: string[]): Promise&lt;User[]&gt; {
-    return await this.usersRepository.find({
-      where: {
-        id: In(ids),
-      },
+    return this.usersRepository.find({
+      where: { id: In(ids) },
     });
+  }
+
+  /**
+   * Verifies a user&#x27;s email by setting &#x60;emailVerified&#x60; to true.
+   *
+   * @param id - The user&#x27;s ID.
+   * @param email - The user&#x27;s email.
+   * @returns The updated user with emailVerified set to true.
+   * @throws NotFoundException if the user is not found.
+   */
+  public async verifyEmail(id: string, email: string): Promise&lt;User&gt; {
+    const user &#x3D; await this.usersRepository.findOne({ where: { id, email } });
+
+    if (!user) {
+      throw new NotFoundException(&#x27;Not found&#x27;);
+    }
+
+    user.emailVerified &#x3D; true;
+    return this.usersRepository.save(user);
   }
 }
 </code></pre>
