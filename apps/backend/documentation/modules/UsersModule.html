@@ -117,13 +117,13 @@
 <title>cluster_UsersModule</title>
 <polygon fill="none" stroke="black" stroke-dasharray="1,5" points="170,-70 170,-268 326,-268 326,-70 170,-70"/>
 </g>
-<g id="clust4" class="cluster">
-<title>cluster_UsersModule_exports</title>
-<polygon fill="none" stroke="black" points="193,-208 193,-260 303,-260 303,-208 193,-208"/>
-</g>
 <g id="clust6" class="cluster">
 <title>cluster_UsersModule_providers</title>
 <polygon fill="none" stroke="black" points="178,-78 178,-130 318,-130 318,-78 178,-78"/>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_UsersModule_exports</title>
+<polygon fill="none" stroke="black" points="193,-208 193,-260 303,-260 303,-208 193,-208"/>
 </g>
 <!-- UsersService  -->
 <g id="node1" class="node">
@@ -191,7 +191,7 @@
             <h3>File</h3>
         </p>
         <p class="comment">
-            <code>src/users/users.module.ts</code>
+            <code>src/identity/users/users.module.ts</code>
         </p>
 
 
@@ -244,7 +244,7 @@ import User from &#x27;./user.entity&#x27;;
 import { ConfigModule } from &#x27;@nestjs/config&#x27;;
 import { JwtModule } from &#x27;@nestjs/jwt&#x27;;
 import { UsersController } from &#x27;./users.controller&#x27;;
-import JwtConfig from &#x27;../configs/jwt.config&#x27;;
+import JwtConfig from &#x27;../../configs/jwt.config&#x27;;
 import { AuthModule } from &#x27;../auth/auth.module&#x27;;
 
 @Module({

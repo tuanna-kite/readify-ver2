@@ -7,7 +7,7 @@ const Product = () => {
     <>
       <TitlePage />
       <div className="max-w-7xl mx-auto px-6">
-        <ContentProduct />
+        <ContentProduct title="Phổ biến nhất" />
       </div>
     </>
   )

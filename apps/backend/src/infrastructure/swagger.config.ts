@@ -9,10 +9,7 @@ export function setupSwagger(app: INestApplication, port: number = 3001): void {
     .addBearerAuth() // ✅ Enables JWT Authentication in Swagger UI
     // .setContact('Readify Team', 'https://readify.com', 'support@readify.com') // ✅ Contact info
     .setLicense('MIT', 'https://opensource.org/licenses/MIT') // ✅ License info
-    .addTag('Auth', 'Endpoints related to user authentication') // ✅ Grouping by tags
-    .addTag('Users', 'Endpoints for user management')
-    .addTag('Products', 'Endpoints for books, bundles, and categories')
-    .addServer('http://localhost:3001', 'Local Development') // ✅ Server definition
+    .addServer(`http://localhost:${port}`, 'Local Development') // ✅ Server definition
     // .addServer('https://api.readify.com', 'Production API') // ✅ Production API URL
     .build();
 

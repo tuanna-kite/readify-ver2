@@ -4,11 +4,16 @@ import { SeriesController } from './series.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Series } from './series.entity';
 import { ProductsModule } from '../products/products.module';
+import { JwtModule } from '@nestjs/jwt';
+import JwtConfig from '../../configs/jwt.config';
+import { UsersModule } from '../../identity/users/users.module';
 
 @Module({
   controllers: [SeriesController],
   providers: [SeriesService],
   imports: [
+    JwtModule.registerAsync(JwtConfig.asProvider()),
+    UsersModule,
     TypeOrmModule.forFeature([Series]),
     forwardRef(() => ProductsModule),
   ],

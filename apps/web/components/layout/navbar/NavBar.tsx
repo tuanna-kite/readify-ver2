@@ -10,10 +10,11 @@ import NavLink from "@/components/layout/navbar/NavLink";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useAuthContext } from "@/context/AuthProvider";
 import { Button } from "@/components/ui/button";
+import Image from 'next/image';
 
 const NavbarRoutes: { name: string; path: string }[] = [
   { name: "Sách điện tử", path: Routes.product },
-  { name: "Flash Sale", path: Routes.sales },
+  { name: "Flash Sale", path: Routes.flashSale },
 ];
 
 function Navbar() {
@@ -46,7 +47,7 @@ function Navbar() {
         <div className="flex justify-between items-center mx-auto max-w-7xl">
           {/* Nav Routes */}
           <div className="flex items-center space-x-8">
-            <div className="bg-primary px-4 py-2">Logo</div>
+            <Image src="/images/logo.png" alt="Logo" width={182} height={48} />
 
             {NavbarRoutes.map(({ name, path }) => (
               <NavLink key={path} href={path}>

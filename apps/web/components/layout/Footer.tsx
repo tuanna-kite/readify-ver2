@@ -1,6 +1,7 @@
 import React from "react";
 import { Button } from '@/components/ui/button';
 import { Driver } from 'iconsax-react';
+import Image from 'next/image';
 
 function Footer() {
   return (
@@ -8,7 +9,7 @@ function Footer() {
       <div className="max-w-7xl mx-auto pt-16 pb-8 px-6 text-white">
         <div className="grid grid-cols-6 gap-2">
           <div className="col-span-3 lg:max-w-2/3">
-            <div>LOGO</div>
+            <Image src="/images/logo-white.png" alt="Logo" width={182} height={48} />
             <div className="mt-8 text-base text-white">Lorem ipsum dolor sit amet consectetur. Sit pellentesque diam non ullamcorper eu pharetra dapibus..</div>
           </div>
           <div className="flex flex-col gap-2 text-sm">

@@ -4,10 +4,10 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { CreateCategoryDto } from '../dto/create-category.dto';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Category } from '../category.entity';
 import { In, Repository } from 'typeorm';
+import { Category } from '../category.entity';
+import { CreateCategoryDto } from '../dto/create-category.dto';
 
 @Injectable()
 export class CategoriesService {
@@ -16,40 +16,47 @@ export class CategoriesService {
     private readonly categoryRepository: Repository<Category>,
   ) {}
 
-  async create(createCategoryDto: CreateCategoryDto) {
-    // Check existing
-    const category = await this.categoryRepository.findOneBy({
-      slug: createCategoryDto.slug,
-    });
+  /**
+   * Creates a new category.
+   * If `parentCategory` slug is provided, links the category as a sub-category.
+   *
+   * @param {CreateCategoryDto} createCategoryDto - The DTO containing name, slug, and optional parentCategory.
+   * @returns {Promise<Category>} The newly created category.
+   * @throws {ConflictException} If the category slug already exists.
+   * @throws {NotFoundException} If the provided parent category does not exist.
+   */
+  async create(createCategoryDto: CreateCategoryDto): Promise<Category> {
+    const { name, slug, parentCategory: parentSlug } = createCategoryDto;
 
-    if (category) {
+    const existing = await this.categoryRepository.findOneBy({ slug });
+    if (existing) {
       throw new ConflictException('Category already exists');
     }
 
-    // If sub category, check existing parent category
-    let parentCategory: Category | null = null;
-
-    if (createCategoryDto.parentCategory) {
-      parentCategory = await this.categoryRepository.findOneBy({
-        slug: createCategoryDto.parentCategory,
-      });
-      if (!parentCategory) {
+    let parent: Category | undefined | null;
+    if (parentSlug) {
+      parent = await this.categoryRepository.findOneBy({ slug: parentSlug });
+      if (!parent) {
         throw new NotFoundException('Parent category does not exist');
       }
     }
 
-    // Create and save
-    const newCategory = new Category();
-    newCategory.name = createCategoryDto.name;
-    newCategory.slug = createCategoryDto.slug;
+    const newCategory = this.categoryRepository.create({
+      name,
+      slug,
+      parentCategory: parent ?? undefined,
+    });
 
-    if (parentCategory) {
-      newCategory.parentCategory = parentCategory;
-    }
-
-    return await this.categoryRepository.save(newCategory);
+    return this.categoryRepository.save(newCategory);
   }
 
+  /**
+   * Finds a single category by its slug.
+   *
+   * @param {string} slug - The slug of the category.
+   * @returns {Promise<Category>} The found category.
+   * @throws {NotFoundException} If no category is found.
+   */
   async findOneBySlug(slug: string): Promise<Category> {
     const category = await this.categoryRepository.findOneBy({ slug });
 
@@ -60,11 +67,16 @@ export class CategoriesService {
     return category;
   }
 
+  /**
+   * Finds multiple categories by their slugs.
+   *
+   * @param {string[]} slugs - Array of slugs to search for.
+   * @returns {Promise<Category[]>} The list of matching categories.
+   * @throws {BadRequestException} If any provided slug is invalid.
+   */
   async findManyBySlugs(slugs: string[]): Promise<Category[]> {
     const categories = await this.categoryRepository.find({
-      where: {
-        slug: In(slugs),
-      },
+      where: { slug: In(slugs) },
     });
 
     if (categories.length !== slugs.length) {

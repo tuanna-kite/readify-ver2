@@ -119,10 +119,17 @@
             <h3>File</h3>
         </p>
         <p class="comment">
-            <code>src/groups/dto/create-group.dto.ts</code>
+            <code>src/identity/groups/dto/create-group.dto.ts</code>
         </p>
 
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>DTO for creating a new user group with optional permissions.</p>
+
+            </p>
 
 
 
@@ -141,6 +148,7 @@
                         <ul class="index-list">
                             <li>
                                     <span class="modifier"></span>
+                                    <span class="modifier"></span>
                                 <a href="#name" >name</a>
                             </li>
                             <li>
@@ -151,6 +159,7 @@
                                 <a href="#permissions" >permissions</a>
                             </li>
                             <li>
+                                    <span class="modifier"></span>
                                     <span class="modifier"></span>
                                 <a href="#slug" >slug</a>
                             </li>
@@ -180,6 +189,7 @@
                     <a name="name"></a>
                     <span class="name">
                             <span class="modifier"></span>
+                            <span class="modifier"></span>
                         <span ><b>name</b></span>
                         <a href="#name"><span class="icon ion-ios-link"></span></a>
                     </span>
@@ -196,16 +206,22 @@
                         <b>Decorators : </b>
                         <br />
                         <code>
-                            @IsNotEmpty()<br />
+                            @ApiProperty({description: &#x27;The display name of the group&#x27;, example: &#x27;Marketing&#x27;})<br />@IsNotEmpty()<br />
                         </code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="5" class="link-to-prism">src/groups/dto/create-group.dto.ts:5</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/identity/groups/dto/create-group.dto.ts:16</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>The name of the group (e.g., &quot;Marketing&quot;, &quot;Sales&quot;).</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -235,16 +251,22 @@
                         <b>Decorators : </b>
                         <br />
                         <code>
-                            @IsOptional()<br />@IsArray()<br />@IsUUID(&#x27;all&#x27;, {each: true})<br />
+                            @ApiPropertyOptional({description: &#x27;Array of permission UUIDs to assign to the group&#x27;, example: undefined, type: undefined, format: &#x27;action_resource&#x27;})<br />@IsOptional()<br />@IsArray()<br />
                         </code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/groups/dto/create-group.dto.ts:13</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/identity/groups/dto/create-group.dto.ts:39</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Optional list of permission UUIDs assigned to the group.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -254,6 +276,7 @@
                 <td class="col-md-4">
                     <a name="slug"></a>
                     <span class="name">
+                            <span class="modifier"></span>
                             <span class="modifier"></span>
                         <span ><b>slug</b></span>
                         <a href="#slug"><span class="icon ion-ios-link"></span></a>
@@ -271,16 +294,22 @@
                         <b>Decorators : </b>
                         <br />
                         <code>
-                            @IsNotEmpty()<br />
+                            @ApiProperty({description: &#x27;Unique slug for the group (used in URLs or lookups)&#x27;, example: &#x27;marketing&#x27;})<br />@IsNotEmpty()<br />
                         </code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="8" class="link-to-prism">src/groups/dto/create-group.dto.ts:8</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/identity/groups/dto/create-group.dto.ts:26</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>The unique slug used for referencing the group.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -297,17 +326,43 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { IsArray, IsNotEmpty, IsOptional, IsUUID } from &#x27;class-validator&#x27;;
+import { ApiProperty, ApiPropertyOptional } from &#x27;@nestjs/swagger&#x27;;
 
+/**
+ * DTO for creating a new user group with optional permissions.
+ */
 export class CreateGroupDto {
+  /**
+   * The name of the group (e.g., &quot;Marketing&quot;, &quot;Sales&quot;).
+   */
+  @ApiProperty({
+    description: &#x27;The display name of the group&#x27;,
+    example: &#x27;Marketing&#x27;,
+  })
   @IsNotEmpty()
   name: string;
 
+  /**
+   * The unique slug used for referencing the group.
+   */
+  @ApiProperty({
+    description: &#x27;Unique slug for the group (used in URLs or lookups)&#x27;,
+    example: &#x27;marketing&#x27;,
+  })
   @IsNotEmpty()
   slug: string;
 
+  /**
+   * Optional list of permission UUIDs assigned to the group.
+   */
+  @ApiPropertyOptional({
+    description: &#x27;Array of permission UUIDs to assign to the group&#x27;,
+    example: [&#x27;create_voucher&#x27;, &#x27;create_flash_sale&#x27;],
+    type: [String],
+    format: &#x27;action_resource&#x27;,
+  })
   @IsOptional()
   @IsArray()
-  @IsUUID(&#x27;all&#x27;, { each: true })
   permissions?: string[];
 }
 </code></pre>

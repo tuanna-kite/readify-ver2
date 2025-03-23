@@ -115,7 +115,7 @@
             <h3>File</h3>
         </p>
         <p class="comment">
-            <code>src/email/queue/email-queue.service.ts</code>
+            <code>src/common/modules/email/queue/email-queue.service.ts</code>
         </p>
 
 
@@ -139,6 +139,13 @@
                                     <span class="modifier">Async</span>
                                 <a href="#addEmailToQueue" >addEmailToQueue</a>
                             </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#sendEmailVerification" >sendEmailVerification</a>
+                            </li>
+                            <li>
+                                <a href="#sendOtp" >sendOtp</a>
+                            </li>
                         </ul>
                     </td>
                 </tr>
@@ -157,12 +164,12 @@
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(emailQueue: Queue)</code>
+<code>constructor(emailQueue: Queue, jwtService: JwtService, jwtConfig: ConfigType<>, appConfig: ConfigType<>)</code>
                     </td>
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="6" class="link-to-prism">src/email/queue/email-queue.service.ts:6</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/common/modules/email/queue/email-queue.service.ts:11</a></div>
                             </td>
                         </tr>
 
@@ -184,6 +191,42 @@
                                                   
                                                         <td>
                                                                     <code>Queue</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>jwtService</td>
+                                                  
+                                                        <td>
+                                                                    <code>JwtService</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>jwtConfig</td>
+                                                  
+                                                        <td>
+                                                                    <code>ConfigType&lt;&gt;</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>appConfig</td>
+                                                  
+                                                        <td>
+                                                                    <code>ConfigType&lt;&gt;</code>
                                                         </td>
                                                   
                                                     <td>
@@ -220,18 +263,26 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>addEmailToQueue(to: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, subject: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, template: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, context: Record<string | any>)</code>
+                    <code>addEmailToQueue(to: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, subject: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, template: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, context: T)</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="9"
-                                    class="link-to-prism">src/email/queue/email-queue.service.ts:9</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="21"
+                                    class="link-to-prism">src/common/modules/email/queue/email-queue.service.ts:21</a></div>
                         </td>
                     </tr>
 
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
 
             <tr>
                 <td class="col-md-4">
@@ -287,7 +338,155 @@
                                         <tr>
                                                 <td>context</td>
                                             <td>
-                                                        <code>Record&lt;string | any&gt;</code>
+                                                        <code>T</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="sendEmailVerification"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>sendEmailVerification</b></span>
+                        <a href="#sendEmailVerification"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>sendEmailVerification(user: <a href="../entitys/User.html" target="_self">User</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="34"
+                                    class="link-to-prism">src/common/modules/email/queue/email-queue.service.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="../entitys/User.html" target="_self" >User</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="sendOtp"></a>
+                    <span class="name">
+                        <span ><b>sendOtp</b></span>
+                        <a href="#sendOtp"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>sendOtp(user: <a href="../entitys/User.html" target="_self">User</a>, code: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="59"
+                                    class="link-to-prism">src/common/modules/email/queue/email-queue.service.ts:59</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="../entitys/User.html" target="_self" >User</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>code</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
                                             </td>
 
                                             <td>
@@ -316,24 +515,73 @@
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@nestjs/common&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Inject, Injectable } from &#x27;@nestjs/common&#x27;;
 import { InjectQueue } from &#x27;@nestjs/bull&#x27;;
 import { Queue } from &#x27;bull&#x27;;
+import User from &#x27;../../../../identity/users/user.entity&#x27;;
+import { JwtService } from &#x27;@nestjs/jwt&#x27;;
+import JwtConfig from &#x27;../../../../configs/jwt.config&#x27;;
+import { ConfigType } from &#x27;@nestjs/config&#x27;;
+import AppConfig from &#x27;../../../../configs/app.config&#x27;;
 
 @Injectable()
 export class EmailQueueService {
-  constructor(@InjectQueue(&#x27;email-queue&#x27;) private readonly emailQueue: Queue) {}
+  constructor(
+    @InjectQueue(&#x27;email-queue&#x27;) private readonly emailQueue: Queue,
+    private readonly jwtService: JwtService,
+    @Inject(JwtConfig.KEY)
+    private readonly jwtConfig: ConfigType&lt;typeof JwtConfig&gt;,
+    @Inject(AppConfig.KEY)
+    private readonly appConfig: ConfigType&lt;typeof AppConfig&gt;,
+  ) {}
 
-  async addEmailToQueue(
+  async addEmailToQueue&lt;T &#x3D; any&gt;(
     to: string,
     subject: string,
     template: string,
-    context: Record&lt;string, any&gt;,
+    context: T,
   ) {
     await this.emailQueue.add(
       &#x27;send-email&#x27;,
       { to, subject, template, context },
       { attempts: 3, removeOnComplete: true },
+    );
+  }
+
+  async sendEmailVerification(user: User) {
+    const token &#x3D; await this.jwtService.signAsync(
+      {
+        email: user.email,
+        sub: user.id,
+      },
+      {
+        audience: this.jwtConfig.audience,
+        issuer: this.jwtConfig.issuer,
+        secret: this.jwtConfig.secret,
+        expiresIn: 24 * 60 * 60,
+      },
+    );
+
+    return this.addEmailToQueue&lt;{ email: string; verificationLink: string }&gt;(
+      user.email,
+      &#x27;Verification Email&#x27;,
+      &#x27;email-verification&#x27;,
+      {
+        email: user.email,
+        verificationLink: &#x60;${this.appConfig.FrontendUrl}/auth/verification?token&#x3D;${token}&#x60;,
+      },
+    );
+  }
+
+  sendOtp(user: User, code: string) {
+    return this.addEmailToQueue&lt;{ email: string; code: string }&gt;(
+      user.email,
+      &#x27;Verification Email&#x27;,
+      &#x27;email-otp&#x27;,
+      {
+        code,
+        email: user.email,
+      },
     );
   }
 }

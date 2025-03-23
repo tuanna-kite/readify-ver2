@@ -260,7 +260,7 @@ export class ApiDataResponseInterceptor&lt;T&gt; implements NestInterceptor&lt;T
       map((data) &#x3D;&gt; ({
         status: ResponseStatus.Success,
         message: response.statusMessage || &#x27;Request successful&#x27;,
-        data: data ?? null, // Ensures &#x60;null&#x60; is returned if no data
+        data: data ?? null, // ✅ Ensures &#x60;null&#x60; is returned if no data
       })),
     );
   }

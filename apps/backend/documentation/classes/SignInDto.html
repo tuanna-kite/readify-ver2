@@ -119,7 +119,7 @@
             <h3>File</h3>
         </p>
         <p class="comment">
-            <code>src/auth/dto/sign-in.dto.ts</code>
+            <code>src/identity/auth/dto/sign-in.dto.ts</code>
         </p>
 
 
@@ -142,9 +142,11 @@
                             <li>
                                     <span class="modifier"></span>
                                     <span class="modifier"></span>
+                                    <span class="modifier"></span>
                                 <a href="#email" >email</a>
                             </li>
                             <li>
+                                    <span class="modifier"></span>
                                     <span class="modifier"></span>
                                     <span class="modifier"></span>
                                 <a href="#password" >password</a>
@@ -176,6 +178,7 @@
                     <span class="name">
                             <span class="modifier"></span>
                             <span class="modifier"></span>
+                            <span class="modifier"></span>
                         <span ><b>email</b></span>
                         <a href="#email"><span class="icon ion-ios-link"></span></a>
                     </span>
@@ -192,13 +195,13 @@
                         <b>Decorators : </b>
                         <br />
                         <code>
-                            @IsEmail()<br />@IsNotEmpty()<br />
+                            @ApiProperty({example: &#x27;user@example.com&#x27;, description: &#x27;The email of the user&#x27;, format: &#x27;email&#x27;})<br />@IsEmail()<br />@IsNotEmpty()<br />
                         </code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="6" class="link-to-prism">src/auth/dto/sign-in.dto.ts:6</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/identity/auth/dto/sign-in.dto.ts:12</a></div>
                         </td>
                     </tr>
 
@@ -211,6 +214,7 @@
                 <td class="col-md-4">
                     <a name="password"></a>
                     <span class="name">
+                            <span class="modifier"></span>
                             <span class="modifier"></span>
                             <span class="modifier"></span>
                         <span ><b>password</b></span>
@@ -229,13 +233,13 @@
                         <b>Decorators : </b>
                         <br />
                         <code>
-                            @IsString()<br />@IsNotEmpty()<br />
+                            @ApiProperty({example: &#x27;SecurePassword123&#x27;, description: &#x27;The password of the user&#x27;, minLength: 6, maxLength: 50})<br />@IsString()<br />@IsNotEmpty()<br />
                         </code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/auth/dto/sign-in.dto.ts:10</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/identity/auth/dto/sign-in.dto.ts:22</a></div>
                         </td>
                     </tr>
 
@@ -254,13 +258,25 @@
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { IsEmail, IsNotEmpty, IsString } from &#x27;class-validator&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ApiProperty } from &#x27;@nestjs/swagger&#x27;;
+import { IsEmail, IsNotEmpty, IsString } from &#x27;class-validator&#x27;;
 
 export class SignInDto {
+  @ApiProperty({
+    example: &#x27;user@example.com&#x27;,
+    description: &#x27;The email of the user&#x27;,
+    format: &#x27;email&#x27;,
+  })
   @IsEmail()
   @IsNotEmpty()
   email: string;
 
+  @ApiProperty({
+    example: &#x27;SecurePassword123&#x27;,
+    description: &#x27;The password of the user&#x27;,
+    minLength: 6,
+    maxLength: 50,
+  })
   @IsString()
   @IsNotEmpty()
   password: string;
