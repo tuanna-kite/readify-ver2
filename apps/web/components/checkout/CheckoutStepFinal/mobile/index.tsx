@@ -7,7 +7,7 @@ export default function CheckoutStepFinalMobile() {
   return(
     <div className="w-full px-[24px] mb-[50px]">
       <div className="w-full h-max mb-5">
-        <div className="text-2xl font-semibold mb-[12px]">Thông tin khách hàng</div>
+        <div className="text-lg font-semibold mb-[12px]">Thông tin khách hàng</div>
         <div className="text-sm">
           <div className="flex gap-[20px] items-center mb-2">
             <div className="w-[100px] text-[#71717B]">Tên</div>
@@ -32,7 +32,7 @@ export default function CheckoutStepFinalMobile() {
         </div>
       </div>
       <div className="w-full h-max bg-gray-100 rounded-lg p-[24px] mb-5">
-        <div className="text-2xl font-semibold mb-[12px]">Mã đơn hàng: #RDF-00001</div>
+        <div className="text-lg font-semibold mb-[12px]">Mã đơn hàng: #RDF-00001</div>
         <div className="border-b pb-2 border-b-[#E4E4E7]">
           {dataBook.map(it => (
             <div key={it.id} className="flex justify-between items-center mb-2">
