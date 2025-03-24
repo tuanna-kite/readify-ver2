@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import IconPaypal from '@/components/icons/IconPaypal';
+import { isMobile } from '@/ultils';
 
 export default function ExpandItem() {
   const [isOpen, setIsOpen] = useState(false);
@@ -10,7 +12,7 @@ export default function ExpandItem() {
     <div className="w-full border border-[#D4D4D8] rounded-xl p-4 shadow-sm bg-[#F4F4F5]">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center justify-between w-full text-left font-[400] text-gray-800"
+        className={`flex items-center justify-between w-full text-left font-[400] text-gray-800 border border-[#D4D4D8] p-[12px] ${isOpen ? 'rounded-t-lg' : 'rounded-lg'}`}
       >
         <div className="flex gap-2 items-center">
           <svg width="40" height="41" viewBox="0 0 40 41" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -52,14 +54,30 @@ export default function ExpandItem() {
       </button>
 
       <div
-        className={`overflow-hidden transition-[max-height] duration-300 ${
-          isOpen ? 'max-h-40 opacity-100' : 'max-h-0 opacity-0'
+        className={`overflow-hidden transition-[max-height] duration-300 border-b border-l border-r p-[12px] rounded-b-lg border-[#D4D4D8] ${
+          isOpen ? 'max-h-max opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
-        <div>
-          <span>Mở ứng dụng Internet banking và chọn <span>Quét mã</span></span>
-
+        <div className={`mt-3 ${isMobile() ? 'text-center' : ''}`}>
+          <span>Mở ứng dụng Internet banking và chọn <span className="font-bold">Quét mã</span></span>
+          <div className="flex gap-[32px] mt-4 items-center flex-col md:flex-row">
+            <img
+              src="/images/books/qr_bank.png"
+              alt="qr bank"
+              className="w-max h-[224px] object-cover rounded-lg shadow-md"
+            />
+            <div className="flex flex-col gap-2">
+              <span>Tài khoản VP Bank: <span className="font-semibold">03363826286</span></span>
+              <span>Tên: <span className="font-semibold">Readify</span></span>
+              <span>Số tiền: <span className="font-semibold">198.000đ</span></span>
+              <span>Lời nhắn: <span className="font-semibold">YZ6GJ</span></span>
+            </div>
+          </div>
         </div>
+      </div>
+      <div className={`border border-[#D4D4D8] p-[12px] rounded-lg flex items-center cursor-pointer ${isOpen ? 'mt-6' : ''}`}>
+        <IconPaypal />
+        <div>Thanh toán trực tuyến qua PayPal</div>
       </div>
     </div>
   );

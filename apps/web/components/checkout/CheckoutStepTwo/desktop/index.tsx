@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Dispatch, SetStateAction } from 'react';
 import IconVoucher from '@/components/icons/IconVoucher';
 import { Button } from '@/components/ui/button';
 import ExpandItem from '@/components/checkout/CheckoutStepTwo/expand-item';
@@ -9,16 +9,24 @@ export const dataBook = [
     image: "/images/books/book2.jpeg",
     title: "Book name",
     amount: "99.000₫",
+    price: "99.000₫",
+    oldPrice: "199.000₫",
   },
   {
     id: "#RDF-00002",
     image: "/images/books/book2.jpeg",
     title: "Book name",
     amount: "99.000₫",
+    price: "99.000₫",
+    oldPrice: "199.000₫",
   },
 ];
 
-export default function CheckoutStepTwoDesktop() {
+interface ICheckoutStepTwoDesktopProps {
+  setStep: Dispatch<SetStateAction<number>>
+}
+
+export default function CheckoutStepTwoDesktop({setStep}: ICheckoutStepTwoDesktopProps) {
   return (
     <div className="flex gap-[40px] w-full px-[5%] mb-[100px]">
       <div className="w-[75%] h-max">
@@ -42,10 +50,8 @@ export default function CheckoutStepTwoDesktop() {
         </div>
         <div className="w-full h-max bg-gray-100 rounded-lg p-[24px]">
           <div className="text-2xl font-semibold mb-[24px]">Chọn phương thức thanh toán</div>
-
           <ExpandItem />
         </div>
-
       </div>
       <div>
         <div className="bg-[#F4F4F5] p-[24px] flex justify-between rounded-xl">
@@ -74,10 +80,10 @@ export default function CheckoutStepTwoDesktop() {
           </div>
           <div className="flex justify-between mt-2">
             <span className="text-[#71717B]">Tổng tiền</span>
-            <span>198.000đ</span>
+            <span className="text-[#FF6900] font-semibold">198.000đ</span>
           </div>
           <div className="flex flex-col mt-[16px]">
-            <Button className="text-white px-4 py-2 rounded-lg">
+            <Button className="text-white px-4 py-2 rounded-lg" onClick={() => setStep(2)}>
               Đã chuyển khoản
             </Button>
           </div>

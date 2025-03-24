@@ -12,7 +12,7 @@ export default function Checkout() {
       case 0:
         return <CheckoutStepOne setStep={setStep} />
       case 1:
-        return <CheckoutStepTwo />
+        return <CheckoutStepTwo setStep={setStep} />
       default:
         return <CheckoutStepFinal />
     }

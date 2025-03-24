@@ -1,5 +1,7 @@
+import { isMobile } from '@/ultils';
+import CheckoutStepFinalMobile from '@/components/checkout/CheckoutStepFinal/mobile';
+import CheckoutStepFinalDesktop from '@/components/checkout/CheckoutStepFinal/desktop';
+
 export default function CheckoutStepFinal() {
-  return (
-    <div></div>
-  )
+  return isMobile() ? <CheckoutStepFinalMobile /> : <CheckoutStepFinalDesktop />
 }
