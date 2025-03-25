@@ -6,11 +6,12 @@ import {
   IsUrl,
 } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { BaseCatalogCreateDto } from '../../core/dto/base-catalog.dto';
 
 /**
  * DTO for creating a new author.
  */
-export class CreateAuthorDto {
+export class CreateAuthorDto extends BaseCatalogCreateDto {
   /**
    * Full name of the author.
    */
@@ -21,17 +22,6 @@ export class CreateAuthorDto {
   @IsString()
   @IsNotEmpty()
   name: string;
-
-  /**
-   * Unique slug used to reference the author.
-   */
-  @ApiProperty({
-    description: 'Unique slug for the author (used in URLs and lookups)',
-    example: 'jk-rowling',
-  })
-  @IsString()
-  @IsNotEmpty()
-  slug: string;
 
   /**
    * Short introduction or biography of the author.

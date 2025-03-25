@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
 import { AuthorsService } from './providers/authors.service';
 import { CreateAuthorDto } from './dto/create-author.dto';
-import { Author } from './author.entity';
+import { Author } from './entities/author.entity';
 import {
   ApiTags,
   ApiOperation,
@@ -51,7 +51,7 @@ export class AuthorsController {
     description: 'Author with this slug already exists',
   })
   public create(@Body() createAuthorDto: CreateAuthorDto): Promise<Author> {
-    return this.authorsService.create(createAuthorDto);
+    return this.authorsService.createOne(createAuthorDto);
   }
 
   /**
@@ -108,6 +108,6 @@ export class AuthorsController {
   })
   @ApiResponse({ status: 404, description: 'Author not found' })
   public async getOne(@Param('slug') slug: string): Promise<Author> {
-    return this.authorsService.findOneBySlug(slug);
+    return this.authorsService.findBySlug(slug);
   }
 }

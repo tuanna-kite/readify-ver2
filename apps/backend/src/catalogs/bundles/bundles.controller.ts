@@ -1,7 +1,7 @@
 import { Body, Controller, Post, UseGuards } from '@nestjs/common';
 import { BundlesService } from './providers/bundles.service';
 import { CreateBundleDto } from './dto/create-bundle.dto';
-import { Bundle } from './bundle.entity';
+import { Bundle } from './entites/bundle.entity';
 import {
   ApiTags,
   ApiOperation,
@@ -49,6 +49,6 @@ export class BundlesController {
   })
   @ApiResponse({ status: 409, description: 'Bundle already exists' })
   create(@Body() createBundleDto: CreateBundleDto): Promise<Bundle> {
-    return this.bundlesService.create(createBundleDto);
+    return this.bundlesService.createOne(createBundleDto);
   }
 }

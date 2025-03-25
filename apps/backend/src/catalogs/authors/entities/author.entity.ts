@@ -1,14 +1,11 @@
 import { Column, Entity, OneToMany } from 'typeorm';
-import { Product } from '../products/product.entity';
-import { EntityWithTimestamp } from '../../common/entities/entity-with-timestamp.entity';
+import { Product } from '../../products/entities/product.entity';
+import { BaseCatalogEntity } from '../../core/entities/base-catalog.entity';
 
 @Entity('authors')
-export class Author extends EntityWithTimestamp {
+export class Author extends BaseCatalogEntity {
   @Column({ type: 'varchar', nullable: false, length: 512 })
   name: string;
-
-  @Column({ type: 'varchar', nullable: false, length: 512, unique: true })
-  slug: string;
 
   @OneToMany(() => Product, (product) => product.author, {
     onDelete: 'SET NULL',

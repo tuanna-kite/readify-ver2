@@ -12,9 +12,9 @@ import { ECartItemType } from '../enums/cart-item.type.enum';
 import { ProductsService } from '../../../catalogs/products/providers/products.service';
 import { SeriesService } from '../../../catalogs/series/providers/series.service';
 import { BundlesService } from '../../../catalogs/bundles/providers/bundles.service';
-import { Product } from '../../../catalogs/products/product.entity';
-import { Bundle } from '../../../catalogs/bundles/bundle.entity';
-import { Series } from '../../../catalogs/series/series.entity';
+import { Product } from '../../../catalogs/products/entities/product.entity';
+import { Bundle } from '../../../catalogs/bundles/entites/bundle.entity';
+import { Series } from '../../../catalogs/series/entities/series.entity';
 
 @Injectable()
 export class CartsService {
@@ -52,13 +52,13 @@ export class CartsService {
 
         switch (item.itemType) {
           case ECartItemType.PRODUCT:
-            detail = await this.productsService.findOneById(item.referenceId);
+            detail = await this.productsService.findById(item.referenceId);
             break;
           case ECartItemType.SERIES:
-            detail = await this.seriesService.findOneById(item.referenceId);
+            detail = await this.seriesService.findById(item.referenceId);
             break;
           case ECartItemType.BUNDLE:
-            detail = await this.bundlesService.findOneById(item.referenceId);
+            detail = await this.bundlesService.findById(item.referenceId);
             break;
         }
 
@@ -93,19 +93,19 @@ export class CartsService {
     // Validate and calculate price
     switch (itemType) {
       case ECartItemType.PRODUCT: {
-        const product = await this.productsService.findOneById(itemId);
+        const product = await this.productsService.findById(itemId);
         unitPrice = product.price;
         entityId = product.id;
         break;
       }
       case ECartItemType.SERIES: {
-        const series = await this.seriesService.findOneById(itemId);
+        const series = await this.seriesService.findById(itemId);
         unitPrice = series.products?.reduce((sum, p) => sum + p.price, 0) || 0;
         entityId = series.id;
         break;
       }
       case ECartItemType.BUNDLE: {
-        const bundle = await this.bundlesService.findOneById(itemId);
+        const bundle = await this.bundlesService.findById(itemId);
         unitPrice = bundle.products?.reduce((sum, p) => sum + p.price, 0) || 0;
         entityId = bundle.id;
         break;

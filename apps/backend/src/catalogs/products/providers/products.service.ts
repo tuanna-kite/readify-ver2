@@ -1,25 +1,34 @@
-import {
-  ConflictException,
-  forwardRef,
-  Inject,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
-import { CreateProductDto } from '../dto/create-product.dto';
-import { Product } from '../product.entity';
-import { In, Repository } from 'typeorm';
-import { InjectRepository } from '@nestjs/typeorm';
+import { forwardRef, Inject, Injectable } from '@nestjs/common';
+import { Product } from '../entities/product.entity';
+import { FindManyOptions, FindOptionsWhere, Like } from 'typeorm';
 import { CategoriesService } from '../../categories/providers/categories.service';
 import { AuthorsService } from '../../authors/providers/authors.service';
 import { SeriesService } from '../../series/providers/series.service';
 import { BundlesService } from '../../bundles/providers/bundles.service';
 import { TagsService } from '../../tags/providers/tags.service';
+import { ProductRepository } from '../repositories/product.repository';
+import { FilterProductDto } from '../dto/filter-product.dto';
+import { CreateProductDto } from '../dto/create-product.dto';
+import { Tag } from '../../tags/tag.entity';
+import { Series } from '../../series/entities/series.entity';
+import { UpdateProductDto } from '../dto/update-product.dto';
+import { Author } from '../../authors/entities/author.entity';
+import { Category } from '../../categories/entites/category.entity';
+import { Bundle } from '../../bundles/entites/bundle.entity';
+import { CatalogHelperService } from '../../core/services/catalog-helper.service';
+import { BaseCatalogService } from '../../core/services/base-catalog.service';
 
 @Injectable()
-export class ProductsService {
+export class ProductsService extends BaseCatalogService<
+  Product,
+  CreateProductDto,
+  UpdateProductDto,
+  FilterProductDto,
+  ProductRepository
+> {
   constructor(
-    @InjectRepository(Product)
-    private readonly productsRepository: Repository<Product>,
+    repository: ProductRepository,
+    catalogHelper: CatalogHelperService,
     private readonly categoriesService: CategoriesService,
     private readonly authorsService: AuthorsService,
     @Inject(forwardRef(() => SeriesService))
@@ -27,146 +36,199 @@ export class ProductsService {
     @Inject(forwardRef(() => BundlesService))
     private readonly bundlesService: BundlesService,
     private readonly tagsService: TagsService,
-  ) {}
+  ) {
+    super(repository, catalogHelper, 'Product');
+  }
 
   /**
-   * Creates a new product after validating categories, author, series, bundles, and tags.
-   * @param createProductDto - DTO containing product creation data
-   * @returns Newly created Product entity
+   * Find products by author
    */
-  async create(createProductDto: CreateProductDto): Promise<Product> {
-    const product = await this.productsRepository.findOne({
-      where: { slug: createProductDto.slug },
-    });
-    if (product) throw new ConflictException('Product already exists');
+  async findByAuthor(authorId: string): Promise<Product[]> {
+    return this.repository.findByAuthor(authorId);
+  }
 
-    const categories = await this.categoriesService.findManyBySlugs(
-      createProductDto.categories,
+  /**
+   * Find products by category
+   */
+  async findByCategory(categoryId: string): Promise<Product[]> {
+    return this.repository.findByCategory(
+      categoryId,
+      this.getDefaultFindOptions(),
     );
-    const author = await this.authorsService.findOneBySlug(
-      createProductDto.author,
-    );
-    const series = createProductDto.series
-      ? await this.seriesService.findOneBySlug(createProductDto.series)
-      : undefined;
-    const bundles = createProductDto.bundles
-      ? await this.bundlesService.findManyBySlugs(createProductDto.bundles)
-      : undefined;
-    const tags = createProductDto.tags
-      ? await this.tagsService.findManyBySlugs(createProductDto.tags)
-      : undefined;
+  }
+  /**
+   * Find products by category
+   */
+  async findBySeries(seriesId: string): Promise<Product[]> {
+    return this.repository.findBySeries(seriesId, this.getDefaultFindOptions());
+  }
 
-    const newProduct = this.productsRepository.create({
-      ...createProductDto,
-      categories,
+  /**
+   * Find products by tag
+   */
+  async findByTag(tagId: string): Promise<Product[]> {
+    return this.repository.findByTag(tagId);
+  }
+
+  /**
+   * Create a new product
+   */
+  override async createOne(createDto: CreateProductDto): Promise<Product> {
+    // Fetch related entities
+    const author = await this.authorsService.findById(createDto.author);
+    const categories = await this.categoriesService.findByIds(
+      createDto.categories,
+    );
+
+    let series: Series | undefined = undefined;
+    if (createDto.series) {
+      series = await this.seriesService.findById(createDto.series);
+    }
+
+    let tags: Tag[] = [];
+    if (createDto.tags && createDto.tags.length > 0) {
+      tags = await this.tagsService.findByIds(createDto.tags);
+    }
+
+    let bundles: Bundle[] = [];
+    if (createDto.bundles && createDto.bundles.length > 0) {
+      bundles = await this.bundlesService.findByIds(createDto.bundles);
+    }
+
+    const slug =
+      createDto.slug ||
+      (await this.catalogHelper.generateSlug(createDto.name, async (slug) => {
+        // Check if a product with this slug already exists
+        const existing = await this.repository.findBySlug(slug);
+        return !!existing; // Return true if found (exists), false if not
+      }));
+
+    return this.repository.createOne({
+      name: createDto.name,
+      slug,
+      shortDescription: createDto.shortDescription,
+      description: createDto.description,
+      price: createDto.price,
+      year: createDto.year,
+      label: createDto.label,
       author,
+      categories,
       series,
+      tags,
       bundles,
+    });
+  }
+
+  /**
+   * Update a product
+   */
+  override async updateOne(
+    id: string,
+    updateDto: UpdateProductDto,
+  ): Promise<Product> {
+    const product = await this.findById(id);
+
+    const author: Author = updateDto.author
+      ? await this.authorsService.findById(updateDto.author)
+      : product.author;
+
+    const categories: Category[] = updateDto.categories
+      ? await this.categoriesService.findByIds(updateDto.categories)
+      : product.categories;
+
+    const series = updateDto.series
+      ? await this.seriesService.findById(updateDto.series)
+      : product.series;
+
+    const tags = updateDto.tags
+      ? await this.tagsService.findByIds(updateDto.tags)
+      : product.tags;
+
+    const name = updateDto.name ?? product.name;
+    const description = updateDto.description ?? product.description;
+    const shortDescription =
+      updateDto.shortDescription ?? product.shortDescription;
+    const price = updateDto.price ?? product.price;
+    const year = updateDto.year ?? product.year;
+    const label = updateDto.label ?? product.label;
+
+    const slug =
+      updateDto.name || updateDto.slug
+        ? await this.createSlug(name, updateDto.slug)
+        : product.slug;
+
+    return this.repository.update(id, {
+      name,
+      slug,
+      description,
+      shortDescription,
+      price,
+      year,
+      label,
+      // Relations
+      author,
+      categories,
+      series,
       tags,
     });
-    return this.productsRepository.save(newProduct);
   }
 
   /**
-   * Retrieves all products from the database.
-   * @returns Array of Product entities
+   * Get entity relations to include in queries
    */
-  async findAll(): Promise<Product[]> {
-    return this.productsRepository.find({
-      relations: ['author', 'categories', 'series', 'bundles', 'tags'],
-    });
+  protected override getRelations(): string[] {
+    return ['categories', 'author', 'tags', 'series'];
   }
 
   /**
-   * Finds multiple products by their slugs.
-   * @param slugs - Array of product slugs
-   * @returns Array of matching Product entities
+   * Helper function to create find options from filter DTO
    */
-  async findManyBySlugs(slugs: string[]): Promise<Product[]> {
-    const products = await this.productsRepository.find({
-      where: { slug: In(slugs) },
-      relations: ['author', 'categories', 'series', 'bundles', 'tags'],
-    });
-    if (products.length !== slugs.length) {
-      throw new NotFoundException('Some products not found');
+  protected override customizeFilterOptions(
+    options: FindManyOptions<Product>,
+    filterDto: FilterProductDto,
+  ): FindManyOptions<Product> {
+    const where = options.where as FindOptionsWhere<Product>;
+
+    if (filterDto.search) {
+      where.name = Like(`%${filterDto.search}%`);
     }
-    return products;
-  }
 
-  /**
-   * Finds multiple products by their IDs.
-   * @param ids - Array of product IDs
-   * @returns Array of matching Product entities
-   */
-  async findManyByIds(ids: string[]): Promise<Product[]> {
-    const products = await this.productsRepository.find({
-      where: { id: In(ids) },
-      relations: ['author', 'categories', 'series', 'bundles', 'tags'],
-    });
-    if (products.length !== ids.length) {
-      throw new NotFoundException('Some products not found');
+    if (filterDto.name) {
+      where.name = Like(`%${filterDto.name}%`);
     }
-    return products;
-  }
 
-  /**
-   * Retrieves trending products based on a custom rule (e.g., view count).
-   * @returns Array of trending Product entities
-   */
-  async getTrendings(): Promise<Product[]> {
-    // Example: Return most recently created products as trending
-    return this.productsRepository.find({
-      order: { createdAt: 'DESC' },
-      take: 10,
-      relations: ['author', 'categories', 'series', 'bundles', 'tags'],
-    });
-  }
+    if (filterDto.authorId) {
+      where.author = { id: filterDto.authorId };
+    }
 
-  /**
-   * Retrieves best-selling products based on order history.
-   * @returns Array of best-selling Product entities
-   */
-  async getBestSellers(): Promise<Product[]> {
-    // TODO: Replace with actual sales aggregation once available
-    return this.productsRepository.find({
-      order: { createdAt: 'DESC' },
-      take: 10,
-      relations: ['author', 'categories', 'series', 'bundles', 'tags'],
-    });
-  }
+    if (filterDto.categoryId) {
+      where.categories = { id: filterDto.categoryId };
+    }
 
-  /**
-   * Retrieves newly released products based on publish year or added date.
-   * @returns Array of new release Product entities
-   */
-  async getNewReleases(): Promise<Product[]> {
-    return this.productsRepository.find({
-      order: { year: 'DESC' },
-      take: 10,
-      relations: ['author', 'categories', 'series', 'bundles', 'tags'],
-    });
-  }
+    if (filterDto.seriesId) {
+      where.series = { id: filterDto.seriesId };
+    }
 
-  async findOneById(id: string, verbose: boolean = false): Promise<Product> {
-    const product = await this.productsRepository.findOne({
-      where: { id: id },
-      select: verbose
-        ? undefined
-        : {
-            id: true,
-            title: true,
-            author: { id: true, name: true, slug: true },
-            year: true,
-            price: true,
-            slug: true,
-            categories: { name: true, slug: true, id: true },
-            series: { name: true, slug: true, id: true },
-          },
-      relations: ['author', 'categories', 'series'],
-    });
+    if (filterDto.tagId) {
+      where.tags = { id: filterDto.tagId };
+    }
 
-    if (!product) throw new NotFoundException('Product not found');
+    if (filterDto.year) {
+      where.year = filterDto.year;
+    }
 
-    return product;
+    if (filterDto.label) {
+      where.label = filterDto.label;
+    }
+
+    // Handle price filtering
+    this.applyRangeFilter(
+      where,
+      'price',
+      filterDto.minPrice,
+      filterDto.maxPrice,
+    );
+
+    return options;
   }
 }

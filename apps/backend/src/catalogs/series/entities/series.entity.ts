@@ -1,6 +1,6 @@
 import { Entity, Column, OneToMany } from 'typeorm';
-import { Product } from '../products/product.entity';
-import { EntityWithTimestamp } from '../../common/entities/entity-with-timestamp.entity';
+import { Product } from '../../products/entities/product.entity';
+import { EntityWithTimestamp } from '../../../common/entities/entity-with-timestamp.entity';
 
 @Entity()
 export class Series extends EntityWithTimestamp {

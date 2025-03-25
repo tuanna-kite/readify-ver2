@@ -1,100 +1,125 @@
 import {
-  BadRequestException,
   ConflictException,
   forwardRef,
   Inject,
   Injectable,
-  NotFoundException,
 } from '@nestjs/common';
-import { In, Repository } from 'typeorm';
-import { Bundle } from '../bundle.entity';
-import { InjectRepository } from '@nestjs/typeorm';
+import { Bundle } from '../entites/bundle.entity';
 import { CreateBundleDto } from '../dto/create-bundle.dto';
 import { ProductsService } from '../../products/providers/products.service';
-import { Product } from '../../products/product.entity';
+import { BundleRepository } from '../repositories/bundle.repository';
+import { CatalogHelperService } from '../../core/services/catalog-helper.service';
+import { UpdateBundleDto } from '../dto/update-bundle.dto';
+import { BaseCatalogService } from '../../core/services/base-catalog.service';
+import { FilterBundleDto } from '../dto/filter-bundle.dto';
+import { FindOptionsSelect } from 'typeorm';
 
 @Injectable()
-export class BundlesService {
+export class BundlesService extends BaseCatalogService<
+  Bundle,
+  CreateBundleDto,
+  UpdateBundleDto,
+  FilterBundleDto,
+  BundleRepository
+> {
   constructor(
-    @InjectRepository(Bundle)
-    private readonly bundleRepository: Repository<Bundle>,
-
+    repository: BundleRepository,
+    catalogHelper: CatalogHelperService,
     @Inject(forwardRef(() => ProductsService))
     private readonly productsService: ProductsService,
-  ) {}
-
-  /**
-   * Finds multiple bundles by their slugs.
-   *
-   * @param {string[]} slugs - The array of bundle slugs to search for.
-   * @returns {Promise<Bundle[]>} - Array of matched bundles.
-   *
-   * @throws {BadRequestException} - If any slug does not match a bundle.
-   */
-  async findManyBySlugs(slugs: string[]): Promise<Bundle[]> {
-    const bundles = await this.bundleRepository.find({
-      where: { slug: In(slugs) },
-    });
-
-    if (bundles.length !== slugs.length) {
-      throw new BadRequestException('Invalid bundles');
-    }
-
-    return bundles;
+  ) {
+    super(repository, catalogHelper, 'Bundle');
   }
 
   /**
    * Creates a new bundle with associated products.
    *
-   * @param {CreateBundleDto} createBundleDto - DTO containing bundle details.
+   * @param {CreateBundleDto} createDto - DTO containing bundle details.
    * @returns {Promise<Bundle>} - The created bundle.
-   *
-   * @throws {ConflictException} - If the bundle slug already exists.
-   * @throws {BadRequestException} - If provided product slugs are invalid.
    */
-  async create(createBundleDto: CreateBundleDto): Promise<Bundle> {
-    const existingBundle = await this.bundleRepository.findOneBy({
-      slug: createBundleDto.slug,
-    });
+  override async createOne(createDto: CreateBundleDto): Promise<Bundle> {
+    let slug = createDto.slug;
+    if (createDto.slug) {
+      const existingBundle = await this.repository.findBySlug(createDto.slug);
 
-    if (existingBundle) {
-      throw new ConflictException('Bundle already exists');
+      if (existingBundle) {
+        throw new ConflictException('Bundle already exists');
+      }
     }
 
-    const products = createBundleDto.products?.length
-      ? await this.productsService.findManyBySlugs(createBundleDto.products)
+    if (!createDto.slug) {
+      slug = await this.createSlug(createDto.name, createDto.slug);
+    }
+
+    const products = createDto.products?.length
+      ? await this.productsService.findByIds(createDto.products)
       : [];
 
-    const newBundle = this.bundleRepository.create({
-      ...createBundleDto,
+    // TODO: Handle add discounts
+    // const discounts = [];
+
+    return await this.repository.createOne({
+      name: createDto.name,
+      slug,
       products,
     });
-
-    return await this.bundleRepository.save(newBundle);
   }
 
-  async findOneById(id: string): Promise<Bundle> {
-    const bundle = await this.bundleRepository.findOne({
-      where: { id },
-      select: {
-        id: true,
-        slug: true,
-        products: {
-          id: true,
-          title: true,
-          author: { id: true, name: true, slug: true },
-          year: true,
-          price: true,
-          slug: true,
-          categories: { name: true, slug: true, id: true },
-        },
-        name: true,
-      },
-      relations: ['products'],
+  override async updateOne(
+    id: string,
+    updateDto: UpdateBundleDto,
+  ): Promise<Bundle> {
+    const bundle = await this.findById(id);
+
+    if (updateDto.slug) {
+      const existing = await this.repository.findBySlug(updateDto.slug);
+      if (existing) {
+        throw new ConflictException('Category already exists');
+      }
+    }
+
+    let slug = updateDto.slug ?? bundle.slug;
+    if (updateDto.name && !updateDto.slug) {
+      slug = await this.createSlug(updateDto.name);
+    }
+
+    const products = updateDto.products?.length
+      ? await this.productsService.findByIds(updateDto.products)
+      : bundle.products;
+
+    const name = updateDto.name ?? bundle.name;
+
+    return this.repository.update(id, {
+      slug,
+      name,
+      products,
     });
+  }
 
-    if (!bundle) throw new NotFoundException('Product not found');
+  /**
+   * Override getRelations
+   */
+  protected override getRelations(): string[] {
+    return ['products'];
+  }
 
-    return bundle;
+  /**
+   * Override getSelect
+   */
+  protected override getSelect(): FindOptionsSelect<Bundle> {
+    return {
+      id: true,
+      slug: true,
+      products: {
+        id: true,
+        name: true,
+        author: { id: true, name: true, slug: true },
+        year: true,
+        price: true,
+        slug: true,
+        categories: { name: true, slug: true, id: true },
+      },
+      name: true,
+    };
   }
 }

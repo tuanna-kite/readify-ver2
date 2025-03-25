@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker';
-import { Bundle } from '../../catalogs/bundles/bundle.entity';
-import { Product } from '../../catalogs/products/product.entity';
+import { Bundle } from '../../catalogs/bundles/entites/bundle.entity';
+import { Product } from '../../catalogs/products/entities/product.entity';
 import { generateUniqueSlug } from '../../common/utils/generate-unique-slug.util';
 import { Repository } from 'typeorm';
 

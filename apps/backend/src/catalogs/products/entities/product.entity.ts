@@ -6,26 +6,16 @@ import {
   JoinTable,
   Index,
 } from 'typeorm';
-import { Series } from '../series/series.entity';
-import { Bundle } from '../bundles/bundle.entity';
-import { Author } from '../authors/author.entity';
-import { Category } from '../categories/category.entity';
-import { EntityWithTimestamp } from '../../common/entities/entity-with-timestamp.entity';
-import { Tag } from '../tags/tag.entity';
-import { EProductLabel } from './enums/product-label.enum';
+import { Series } from '../../series/entities/series.entity';
+import { Bundle } from '../../bundles/entites/bundle.entity';
+import { Author } from '../../authors/entities/author.entity';
+import { Category } from '../../categories/entites/category.entity';
+import { Tag } from '../../tags/tag.entity';
+import { EProductLabel } from '../enums/product-label.enum';
+import { BaseCatalogEntity } from '../../core/entities/base-catalog.entity';
 
 @Entity('products')
-export class Product extends EntityWithTimestamp {
-  @Column({
-    type: 'varchar',
-    nullable: false,
-  })
-  title: string;
-
-  @Column({ type: 'varchar', nullable: false, unique: true })
-  @Index()
-  slug: string;
-
+export class Product extends BaseCatalogEntity {
   @ManyToOne(() => Author)
   @Index()
   author: Author;

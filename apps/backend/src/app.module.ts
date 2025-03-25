@@ -4,10 +4,6 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppService } from './app.service';
 import { UsersModule } from './identity/users/users.module';
 import { AuthModule } from './identity/auth/auth.module';
-import { ProductsModule } from './catalogs/products/products.module';
-import { CategoriesModule } from './catalogs/categories/categories.module';
-import { TagsModule } from './catalogs/tags/tags.module';
-import { AuthorsModule } from './catalogs/authors/authors.module';
 import { PaymentsModule } from './checkouts/payments/payments.module';
 import { AdminsModule } from './identity/admins/admins.module';
 import { VendorsModule } from './identity/vendors/vendors.module';
@@ -16,8 +12,6 @@ import { EmailModule } from './common/modules/email/email.module';
 import { PinoLoggerService } from './common/modules/logger/pino-logger.service';
 import { GroupsModule } from './identity/groups/groups.module';
 import { PermissionsModule } from './identity/permissions/permissions.module';
-import { BundlesModule } from './catalogs/bundles/bundles.module';
-import { SeriesModule } from './catalogs/series/series.module';
 import { OrderItemsModule } from './checkouts/order-items/order-items.module';
 import { CartsModule } from './checkouts/carts/carts.module';
 import { SalesEventsModule } from './checkouts/sales-events/sales-events.module';
@@ -29,6 +23,7 @@ import DatabaseConfig from './configs/database.config';
 import environmentValidation from './configs/environment.validation';
 import { LoggerModule } from './common/modules/logger/pino-logger.module';
 import { PromotionsModule } from './promotions/promotions.module';
+import { CatalogsModule } from './catalogs/catalogs.module';
 
 const ENV = process.env.NODE_ENV;
 
@@ -59,10 +54,7 @@ const ENV = process.env.NODE_ENV;
     AuthModule,
     VerificationsModule,
     UsersModule,
-    ProductsModule,
-    CategoriesModule,
-    TagsModule,
-    AuthorsModule,
+    CatalogsModule,
     OrdersModule,
     PaymentsModule,
     AdminsModule,
@@ -70,8 +62,6 @@ const ENV = process.env.NODE_ENV;
     EmailModule,
     GroupsModule,
     PermissionsModule,
-    BundlesModule,
-    SeriesModule,
     OrderItemsModule,
     CartsModule,
     SalesEventsModule,

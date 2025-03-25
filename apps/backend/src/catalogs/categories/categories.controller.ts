@@ -42,7 +42,7 @@ export class CategoriesController {
   })
   @ApiResponse({ status: 409, description: 'Category already exists' })
   create(@Body() createCategoryDto: CreateCategoryDto) {
-    return this.categoriesService.create(createCategoryDto);
+    return this.categoriesService.createOne(createCategoryDto);
   }
 
   /**
@@ -69,6 +69,6 @@ export class CategoriesController {
   })
   @ApiResponse({ status: 404, description: 'Category not found' })
   findOne(@Param('slug') slug: string) {
-    return this.categoriesService.findOneBySlug(slug);
+    return this.categoriesService.findBySlug(slug);
   }
 }
