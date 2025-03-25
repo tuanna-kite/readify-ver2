@@ -11,6 +11,8 @@ import About from '@/components/products/detail/About';
 import Feedback from '@/components/products/detail/Feedback';
 import Favorite from '@/components/products/detail/Favorite';
 import { Connect } from '@/components/home/Connect';
+import { useRouter } from 'next/navigation';
+import { Routes } from '@/lib/routes/routes';
 
 function DetailProduct() {
   const information = [
@@ -20,8 +22,12 @@ function DetailProduct() {
     { label: "Số tập", value: "24 tập" },
   ];
 
+  const router = useRouter();
+
   const [valueClassify, setValueClassify] = useState<string[]>([]);
-  const handleClickRead = () => {};
+  const handleClickRead = () => {
+    router.push(Routes.readBook)
+  };
   const handleClickHeart = () => {};
   const handleClickShare = () => {};
 

@@ -9,6 +9,7 @@ export class Routes {
   static orders = "/dashboard/orders";
   static product = "/products";
   static profile = "/profile";
+  static readBook = "/read-book";
 
   // Dynamic routes using methods
   static productSlug(slug: string): string {
