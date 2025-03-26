@@ -108,9 +108,9 @@ const BestSellers = () => {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="bg-[#F4F4F5] rounded-lg top-[calc(100%+0.5rem)] translate-y-[-50px] left-[-100px]" />
+            <CarouselPrevious className="bg-[#F4F4F5] border-none rounded-lg top-[calc(100%+0.5rem)] translate-y-[-50px] left-[-100px]" />
             <CarouselNext
-              className="bg-[#F4F4F5] rounded-lg top-[calc(100%+0.5rem)] translate-y-[-50px] left-[-90px] translate-x-full flex items-center justify-center" />
+              className="bg-[#F4F4F5] rounded-lg border-none top-[calc(100%+0.5rem)] translate-y-[-50px] left-[-90px] translate-x-full" />
           </Carousel>
         </div>
       </div>

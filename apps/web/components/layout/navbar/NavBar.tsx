@@ -11,12 +11,27 @@ import { useAuthStore } from "@/store/useAuthStore";
 import { useAuthContext } from "@/context/AuthProvider";
 import { Button } from "@/components/ui/button";
 import Image from 'next/image';
-import { CloseCircle, Flash } from 'iconsax-react';
+import { ArrowDown2, CloseCircle, Flash } from 'iconsax-react';
 import { usePathname, useRouter } from 'next/navigation';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown";
+import { DropdownMenuItem } from '@/components/ui/menu';
 
 const NavbarRoutes: { name: string; path: string }[] = [
-  { name: "Sách điện tử", path: Routes.product },
-  { name: "Flash Sale", path: Routes.flashSale },
+  { name: "Phổ biến nhất", path: Routes.product },
+  { name: "Tâm lý học tội phạm", path: Routes.product },
+  { name: "Lịch sử - Địa lý", path: Routes.product },
+  { name: "Thơ - Tản văn", path: Routes.product },
+  { name: "Sức khoẻ", path: Routes.product },
+  { name: "Tiểu thuyết", path: Routes.product },
+  { name: "Tôn giáo", path: Routes.product },
+  { name: "Chữa lành", path: Routes.product },
+  { name: "Thể thao", path: Routes.product }
 ];
 
 function Navbar() {
@@ -112,11 +127,27 @@ function Navbar() {
             <div className="flex items-center space-x-8">
               <Image src="/images/logo.png" alt="Logo" width={182} height={48} />
 
-              {NavbarRoutes.map(({ name, path }) => (
-                <NavLink key={path} href={path}>
-                  {name}
-                </NavLink>
-              ))}
+              <DropdownMenu>
+                <DropdownMenuTrigger className="focus-visible:outline-none">
+                  <div className="flex gap-2 items-center cursor-pointer">
+                    <div>Sách điện tử</div>
+                    <ArrowDown2 size={16} color="#27272A"/>
+                  </div>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  align="start"
+                  sideOffset={20}
+                  alignOffset={-10}
+                  className="grid grid-cols-3 grid-rows-3 bg-white border-none">
+                  {NavbarRoutes.map((route, index) => (
+                    <DropdownMenuItem className="block">
+                      <Button variant="ghost" className="block w-full text-left text-normal text-text-primary font-normal hover:text-text-primary">
+                        {route.name}
+                      </Button>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
 
             {/* Buttons */}

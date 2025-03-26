@@ -10,6 +10,38 @@ import { Toggle } from "@/components/ui/toggle";
 import BookCard from "@/components/common/BookItem";
 import { bookDatas } from "@/ultils/dataBook";
 
+
+const datClick = [
+  {
+    id: 1,
+    title: "Tài chính",
+  },
+  {
+    id: 2,
+    title: "Tâm lý",
+  },
+  {
+    id: 3,
+    title: "Ngôn tình",
+  },
+  {
+    id: 4,
+    title: "Trinh thám",
+  },
+  {
+    id: 5,
+    title: "Sách thiếu nhi",
+  },
+  {
+    id: 6,
+    title: "Sức khoẻ",
+  },
+  {
+    id: 7,
+    title: "Làm đẹp",
+  }
+]
+
 function ExclusiveContent() {
   // @ts-ignore
   return (
@@ -22,81 +54,25 @@ function ExclusiveContent() {
         </div>
         <div className="w-[750px]">
           <Swiper
-            slidesPerView={5}
+            slidesPerView={3}
             spaceBetween={30}
             freeMode={true}
+            loop={false}
             pagination={{
               clickable: true,
             }}
             modules={[FreeMode]}
             className="mySwiper"
           >
-            <SwiperSlide>
-              <Toggle
-                onClick={() => {
-                  console.log("123 click");
-                }}
-                className="h-12 rounded-full px-6 py-3"
-                variant="outline"
-                aria-label="Toggle italic2"
-              >
-                Tài chính
-              </Toggle>
-            </SwiperSlide>
-            <SwiperSlide>
-              <Toggle
-                className="h-12 rounded-full px-6 py-3"
-                variant="outline"
-                aria-label="Toggle italic3"
-              >
-                Tâm Lý
-              </Toggle>
-            </SwiperSlide>
-            <SwiperSlide>
-              <Toggle
-                className="h-12 rounded-full px-6 py-3"
-                variant="outline"
-                aria-label="Toggle italic33"
-              >
-                Ngôn tình
-              </Toggle>
-            </SwiperSlide>
-            <SwiperSlide>
-              <Toggle
-                className="h-12 rounded-full px-6 py-3"
-                variant="outline"
-                aria-label="Toggle italic133"
-              >
-                Trinh thám
-              </Toggle>
-            </SwiperSlide>
-            <SwiperSlide>
-              <Toggle
-                className="h-12 rounded-full px-6 py-3"
-                variant="outline"
-                aria-label="Toggle itali12c"
-              >
-                Sách thiếu nhi
-              </Toggle>
-            </SwiperSlide>
-            <SwiperSlide>
-              <Toggle
-                className="h-12 rounded-full px-6 py-3"
-                variant="outline"
-                aria-label="Toggle itali12c"
-              >
-                Sức khoẻ
-              </Toggle>
-            </SwiperSlide>
-            <SwiperSlide>
-              <Toggle
-                className="h-12 rounded-full px-6 py-3"
-                variant="outline"
-                aria-label="Toggle itali12c"
-              >
-                Làm đẹp
-              </Toggle>
-            </SwiperSlide>
+            {
+              datClick.map((item) => (
+                <SwiperSlide key={item.id}>
+                  <Toggle className="w-full rounded-full flex items-center justify-center px-6 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50">
+                    {item.title}
+                  </Toggle>
+                </SwiperSlide>
+              ))
+            }
           </Swiper>
         </div>
       </div>
