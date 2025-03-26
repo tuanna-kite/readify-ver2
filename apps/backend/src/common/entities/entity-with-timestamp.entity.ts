@@ -7,7 +7,7 @@ import {
 import {
   IBaseEntity,
   ISoftDeletableEntity,
-} from '../repositories/base.repository';
+} from '../interfaces/base-entity.interface';
 
 export abstract class EntityWithTimestamp
   implements IBaseEntity, ISoftDeletableEntity

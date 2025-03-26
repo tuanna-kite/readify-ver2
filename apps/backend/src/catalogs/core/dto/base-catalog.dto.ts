@@ -1,5 +1,5 @@
-import { IsEnum, IsNotEmpty, IsOptional, IsString } from 'class-validator';
-import { ESortOrder } from '../../../common/enums/sort-order.enum';
+import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import { BaseEntityFilterDto } from '../../../common/dto/base-filter-entity.dto';
 
 /**
  * Base DTO for creating catalog entities
@@ -14,20 +14,8 @@ export class BaseCatalogCreateDto {
   description: string;
 }
 
-export class BaseCatalogFilterDto {
-  @IsOptional()
-  @IsString()
-  search?: string;
-
+export class BaseCatalogFilterDto extends BaseEntityFilterDto {
   @IsOptional()
   @IsString()
   slug?: string;
-
-  @IsOptional()
-  @IsString()
-  sortBy?: string;
-
-  @IsOptional()
-  @IsEnum(ESortOrder)
-  sortOrder?: 'ASC' | 'DESC';
 }

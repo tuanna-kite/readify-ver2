@@ -1,10 +1,10 @@
 import { faker } from '@faker-js/faker';
 import { Repository } from 'typeorm';
-import { Product } from '../../catalogs/products/entities/product.entity';
-import { Author } from '../../catalogs/authors/entities/author.entity';
-import { Category } from '../../catalogs/categories/entites/category.entity';
-import { Tag } from '../../catalogs/tags/tag.entity';
-import { EProductLabel } from '../../catalogs/products/enums/product-label.enum';
+import { Product } from '../../../catalogs/products/entities/product.entity';
+import { Author } from '../../../catalogs/authors/entities/author.entity';
+import { Category } from '../../../catalogs/categories/entites/category.entity';
+import { Tag } from '../../../catalogs/tags/tag.entity';
+import { EProductLabel } from '../../../catalogs/products/enums/product-label.enum';
 
 export const productFactory = async (
   repository: Repository<Product>,

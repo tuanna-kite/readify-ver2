@@ -2,7 +2,7 @@
 
 import { faker } from '@faker-js/faker';
 import { Repository } from 'typeorm';
-import { Tag } from '../../catalogs/tags/tag.entity';
+import { Tag } from '../../../catalogs/tags/tag.entity';
 
 /**
  * Tag categories that are relevant for an e-commerce catalog

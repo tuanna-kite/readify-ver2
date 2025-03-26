@@ -1,4 +1,10 @@
-import { FindOneOptions, FindOptionsWhere, Repository } from 'typeorm';
+import {
+  FindManyOptions,
+  FindOneOptions,
+  FindOptionsWhere,
+  In,
+  Repository,
+} from 'typeorm';
 import { BaseRepository } from '../../../common/repositories/base.repository';
 import { PaginationService } from '../../../common/services/pagination.service';
 import { ICatalogEntity } from '../interfaces/calalog-entity.interface';
@@ -37,5 +43,25 @@ export abstract class CatalogRepository<
     }
 
     return existed;
+  }
+
+  /**
+   * Finds entities by Slugs.
+   *
+   * @param slugs - Array of entity slugs
+   * @param options - Optional TypeORM find options
+   * @returns Promise resolving to an array of found entities
+   */
+  async findBySlugs(
+    slugs: string[],
+    options?: FindManyOptions<T>,
+  ): Promise<T[]> {
+    return this.repository.find({
+      ...options,
+      where: {
+        id: In(slugs),
+        ...(options?.where ? options.where : {}),
+      } as FindOptionsWhere<T>,
+    });
   }
 }

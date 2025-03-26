@@ -1,7 +1,7 @@
 import { faker } from '@faker-js/faker';
-import { Author } from '../../catalogs/authors/entities/author.entity';
+import { Author } from '../../../catalogs/authors/entities/author.entity';
 import { Repository } from 'typeorm';
-import { generateUniqueSlug } from '../../common/utils/generate-unique-slug.util';
+import { generateUniqueSlug } from '../../../common/utils/generate-unique-slug.util';
 
 export async function authorFactory(
   authorRepo: Repository<Author>,

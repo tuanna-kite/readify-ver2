@@ -1,8 +1,8 @@
 import { faker } from '@faker-js/faker';
-import { Series } from '../../catalogs/series/entities/series.entity';
-import { Product } from '../../catalogs/products/entities/product.entity';
+import { Series } from '../../../catalogs/series/entities/series.entity';
+import { Product } from '../../../catalogs/products/entities/product.entity';
 import { Repository } from 'typeorm';
-import { generateUniqueSlug } from '../../common/utils/generate-unique-slug.util';
+import { generateUniqueSlug } from '../../../common/utils/generate-unique-slug.util';
 
 export async function seriesFactory(
   seriesRepo: Repository<Series>,

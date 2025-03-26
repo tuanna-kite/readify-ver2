@@ -1,6 +1,7 @@
 export enum EPromotionType {
-  COUPON = 'coupon',
-  DISCOUNT = 'discount',
-  VOUCHER = 'voucher',
-  FLASH_SALE = 'flash_sale',
+  PERCENTAGE = 'PERCENTAGE',
+  FIXED_AMOUNT = 'FIXED_AMOUNT',
+  BUY_X_GET_Y = 'BUY_X_GET_Y',
+  BUNDLE = 'BUNDLE',
+  FREE_SHIPPING = 'FREE_SHIPPING',
 }

@@ -1,12 +1,10 @@
-import {
-  IBaseEntity,
-  ISoftDeletableEntity,
-} from '../../../common/repositories/base.repository';
+import { ISoftDeletableEntity } from '../../../common/interfaces/base-entity.interface';
+
 
 /**
  * Base interface for all catalog entities
  */
-export interface ICatalogEntity extends IBaseEntity, ISoftDeletableEntity {
+export interface ICatalogEntity extends ISoftDeletableEntity {
   slug: string;
   name: string;
 }

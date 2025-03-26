@@ -23,15 +23,10 @@ import {
   EntityUpdateException,
   RepositoryException,
 } from '../exceptions/repository.exception';
-import { InjectRepository } from '@nestjs/typeorm';
-
-export interface IBaseEntity {
-  id: string | number;
-}
-
-export interface ISoftDeletableEntity {
-  deletedAt?: Date | null;
-}
+import {
+  IBaseEntity,
+  ISoftDeletableEntity,
+} from '../interfaces/base-entity.interface';
 
 /**
  * Abstract base repository class that provides common CRUD operations and pagination
@@ -140,26 +135,6 @@ export abstract class BaseRepository<T extends IBaseEntity> {
       ...options,
       where: {
         id: In(ids),
-        ...(options?.where ? options.where : {}),
-      } as FindOptionsWhere<T>,
-    });
-  }
-
-  /**
-   * Finds entities by Slugs.
-   *
-   * @param slugs - Array of entity slugs
-   * @param options - Optional TypeORM find options
-   * @returns Promise resolving to an array of found entities
-   */
-  async findBySlugs(
-    slugs: string[],
-    options?: FindManyOptions<T>,
-  ): Promise<T[]> {
-    return this.repository.find({
-      ...options,
-      where: {
-        id: In(slugs),
         ...(options?.where ? options.where : {}),
       } as FindOptionsWhere<T>,
     });
