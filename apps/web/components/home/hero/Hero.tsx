@@ -4,7 +4,7 @@ import BookCarousel from "@/components/home/hero/BookCarousel";
 function Hero() {
   return (
     <div className="relative pt-[200px] bg-primary-100">
-      <div className="p-6 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
+      <div className="p-6 md:max-w-3xl max-w-sm lg:max-w-5xl xl:max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
         {/* Left Content */}
         <div className="w-full px-4 md:px-8 xl:px-0 text-center lg:text-left md:w-2/5 max-w-[400px] space-y-4">
           <h1 className="text-5xl md:text-6xl font-semibold leading-tight">

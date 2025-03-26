@@ -3,7 +3,7 @@ import React from "react";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
-import { motion } from "framer-motion";
+import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow, Pagination } from "swiper/modules";
 import { BookCover } from "@/components/ui/book-cover/BookCover";
 import {
@@ -15,7 +15,6 @@ import {
 } from '@/components/ui/carousel';
 import { Card } from "@/components/ui/card";
 import { cn } from '@/lib/utils';
-import { ArrowRight } from "iconsax-react";
 
 function BookCarousel({ images }: { images: string[] }) {
   const [api, setApi] = React.useState<CarouselApi>();

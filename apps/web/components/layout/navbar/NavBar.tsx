@@ -66,6 +66,10 @@ function Navbar() {
     router.push(Routes.flashSale);
   }
 
+  const handleNavigateToHome = () => {
+    router.push(Routes.home);
+  }
+
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY >= 30) {
@@ -79,6 +83,8 @@ function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+
+
   return (
     <div className="">
       {
@@ -86,16 +92,16 @@ function Navbar() {
 
           <motion.div
             className='bg-zinc-950 relative'>
-            <div onClick={() => setIsFlashSale(false)} className="cursor-pointer p-2 absolute right-2 top-[50%] translate-y-[-50%]">
+            <div onClick={() => setIsFlashSale(false)} className="cursor-pointer p-2 absolute right-2 lg:top-[50%] lg:translate-y-[-50%] top-2">
               <CloseCircle size="20" color="#FFFFFF"/>
             </div>
-            <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4.5">
-              <div onClick={navigateToFlashSale} className="cursor-pointer flex gap-1">
-                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <div className="md:max-w-3xl max-w-sm lg:max-w-5xl xl:max-w-7xl mx-auto items-start lg:flex-row flex-col flex lg:items-center justify-between px-6 py-4.5">
+              <div onClick={navigateToFlashSale} className="cursor-pointer flex-col lg:flex-row flex gap-1">
+                <svg className="hidden lg:block" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M20.895 12.5067H17.29V4.10667C17.29 2.14667 16.2283 1.75 14.9333 3.22L14 4.28167L6.10166 13.265C5.01666 14.49 5.47166 15.4933 7.105 15.4933H10.71V23.8933C10.71 25.8533 11.7717 26.25 13.0667 24.78L14 23.7183L21.8983 14.735C22.9833 13.51 22.5283 12.5067 20.895 12.5067Z" fill="#D2A96E"/>
                 </svg>
-                <span className="text-primary text-lg font-semibold">FLASH SALE!</span>
-                <span className="text-lg text-white">Mua ngay để nhận được ưu đãi trong thời gian có hạn</span>
+                <span className="text-primary lg:text-lg text-base font-semibold">FLASH SALE!</span>
+                <span className="lg:text-lg text-white text-xs">Mua ngay để nhận được ưu đãi trong thời gian có hạn</span>
               </div>
               <div className="flex gap-2 items-center">
                 <span className="text-sm font-semibold text-white">KẾT THÚC TRONG</span>
@@ -122,10 +128,10 @@ function Navbar() {
         }`}
       >
         <div className="w-full py-2">
-          <div className="flex justify-between items-center mx-auto max-w-7xl">
+          <div className="flex justify-between items-center mx-auto md:max-w-3xl max-w-sm lg:max-w-5xl xl:max-w-7xl">
             {/* Nav Routes */}
             <div className="flex items-center space-x-8">
-              <Image src="/images/logo.png" alt="Logo" width={182} height={48} />
+              <Image src="/images/logo.png" alt="Logo" width={182} height={48} onClick={handleNavigateToHome} className="cursor-pointer"/>
 
               <DropdownMenu>
                 <DropdownMenuTrigger className="focus-visible:outline-none">

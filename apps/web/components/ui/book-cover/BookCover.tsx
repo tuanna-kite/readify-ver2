@@ -5,7 +5,7 @@ import React from 'react';
 
 type Props = {
   imageUrl: string;
-  active: boolean
+  active?: boolean
 };
 
 export const BookCover = ({ imageUrl, active }: Props) => {

@@ -6,7 +6,7 @@ import Image from 'next/image';
 function Footer() {
   return (
     <footer className="footer bg-zinc-900">
-      <div className="max-w-7xl mx-auto pt-16 pb-8 px-6 text-white">
+      <div className="md:max-w-3xl max-w-sm lg:max-w-5xl xl:max-w-7xl mx-auto pt-16 pb-8 px-6 text-white">
         <div className="grid grid-cols-6 gap-2">
           <div className="col-span-3 lg:max-w-2/3">
             <Image src="/images/logo-white.png" alt="Logo" width={182} height={48} />

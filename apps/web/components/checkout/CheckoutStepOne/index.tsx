@@ -56,22 +56,6 @@ const books = [
     coverImage: "/images/books/book2.jpeg",
     originalPrice: "199.000đ",
     salePrice: "99.000đ"
-  },
-  {
-    id: 7,
-    title: "Voi to ốc bằng quả nho",
-    author: "Author",
-    coverImage: "/images/books/book2.jpeg",
-    originalPrice: "199.000đ",
-    salePrice: "99.000đ"
-  },
-  {
-    id: 8,
-    title: "Đường triều quỷ sự lục",
-    author: "Author",
-    coverImage: "/images/books/book2.jpeg",
-    originalPrice: "199.000đ",
-    salePrice: "99.000đ"
   }
 ];
 

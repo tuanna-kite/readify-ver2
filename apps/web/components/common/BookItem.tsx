@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from 'next/navigation';
+import { Routes } from '@/lib/routes/routes';
 
 interface PropsBook {
   title: string;
@@ -14,8 +15,12 @@ interface PropsBook {
 const BookCard = (data: PropsBook) => {
   const router = useRouter();
 
+  const handleNavigateToProductDetail = () => {
+    router.push(`${Routes.product}/1`);
+  }
+
   return (
-    <div className="flex flex-col" onClick={() => router.push('/products/1')}>
+    <div className="flex flex-col cursor-pointer" onClick={handleNavigateToProductDetail}>
       {/* Book Cover Image with HOT label */}
       <div className="relative mb-2">
         <div className="rounded-3xl overflow-hidden shadow-md">
