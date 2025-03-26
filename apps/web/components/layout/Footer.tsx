@@ -7,26 +7,26 @@ function Footer() {
   return (
     <footer className="footer bg-zinc-900">
       <div className="md:max-w-3xl max-w-sm lg:max-w-5xl xl:max-w-7xl mx-auto pt-16 pb-8 px-6 text-white">
-        <div className="grid grid-cols-6 gap-2">
-          <div className="col-span-3 lg:max-w-2/3">
+        <div className="grid lg:grid-cols-6 gap-2 grid-cols-1 md:grid-cols-3 gap-y-6">
+          <div className="col-span-1 md:col-span-3 lg:max-w-2/3">
             <Image src="/images/logo-white.png" alt="Logo" width={182} height={48} />
             <div className="mt-8 text-base text-white">Lorem ipsum dolor sit amet consectetur. Sit pellentesque diam non ullamcorper eu pharetra dapibus..</div>
           </div>
           <div className="flex flex-col gap-2 text-sm">
             <div className="text-xl font-semibold">Tài khoản</div>
-            <div className="mt-6 cursor-pointer hover:text-primary text-zinc-400">Hồ sơ của tôi</div>
+            <div className="md:mt-6 cursor-pointer hover:text-primary text-zinc-400">Hồ sơ của tôi</div>
             <div className="cursor-pointer hover:text-primary text-zinc-400">Thư viện cá nhân</div>
             <div className="cursor-pointer hover:text-primary text-zinc-400">Lịch sử đơn hàng</div>
           </div>
           <div className="flex flex-col gap-2 text-sm">
             <div className="text-xl font-semibold">Thông tin</div>
-            <div className="mt-6 cursor-pointer hover:text-primary text-zinc-400">Về chúng tôi</div>
+            <div className="md:mt-6 cursor-pointer hover:text-primary text-zinc-400">Về chúng tôi</div>
             <div className="cursor-pointer hover:text-primary text-zinc-400">Lịch sử hình thành</div>
             <div className="cursor-pointer hover:text-primary text-zinc-400">Câu hỏi thường gặp</div>
           </div>
           <div className="flex flex-col gap-2 text-sm">
             <div className="text-xl font-semibold">Liên hệ với chúng tôi</div>
-            <div className="mt-6">
+            <div className="md:mt-6">
               <div className="text-xs text-zinc-400">Gọi cho chúng tôi</div>
               <div className="text-lg font-semibold">+84 345 622 999</div>
             </div>
@@ -45,7 +45,7 @@ function Footer() {
           </div>
         </div>
         <div className="my-8 w-full h-[1px] bg-zinc-600"></div>
-        <div className="flex items-center justify-between">
+        <div className="lg:flex items-center justify-between">
           <div className="text-sm">© 2025 Readify.</div>
           <div className="text-zinc-400 text-sm">
             <label>Điều khoản & Điền kiện</label>

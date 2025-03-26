@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from 'react';
 import { motion } from "framer-motion";
 import { Routes } from "@/lib/routes/routes";
 import SignInPopup from "@/components/layout/navbar/SignInPopup";
@@ -21,6 +21,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown";
 import { DropdownMenuItem } from '@/components/ui/menu';
+import { isLaptop, isTablet } from '@/ultils';
 
 const NavbarRoutes: { name: string; path: string }[] = [
   { name: "Phổ biến nhất", path: Routes.product },
@@ -83,7 +84,13 @@ function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const renderHeightHeader = useCallback(() => {
+    if (isLaptop()) {
+      return 64;
+    }
+    return 80;
 
+  }, [])
 
   return (
     <div className="">
@@ -121,7 +128,7 @@ function Navbar() {
       }
       <motion.nav
         initial={{ y: -50, opacity: 0 }}
-        animate={{ y: (scrolled || !isFlashSale) ? 0 : 64, opacity: 1 }}
+        animate={{ y: (scrolled || !isFlashSale) ? 0 : renderHeightHeader(), opacity: 1 }}
         transition={{ duration: 0.2 }}
         className={`fixed left-0 w-full z-50 transition-all duration-100 ease-in-out ${
           scrolled ? "bg-white/85 backdrop-blur-sm top-0" : "bg-transparent top-8"
@@ -134,7 +141,7 @@ function Navbar() {
               <Image src="/images/logo.png" alt="Logo" width={182} height={48} onClick={handleNavigateToHome} className="cursor-pointer"/>
 
               <DropdownMenu>
-                <DropdownMenuTrigger className="focus-visible:outline-none">
+                <DropdownMenuTrigger className="hidden lg:block focus-visible:outline-none">
                   <div className="flex gap-2 items-center cursor-pointer">
                     <div>Sách điện tử</div>
                     <ArrowDown2 size={16} color="#27272A"/>

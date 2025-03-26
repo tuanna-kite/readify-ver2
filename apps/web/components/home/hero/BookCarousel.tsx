@@ -30,36 +30,27 @@ function BookCarousel({ images }: { images: string[] }) {
   }, [api]);
 
   const renderAnimationMotion = (index: number) => {
-    if (current === 0) {
-      if (index === images.length - 1) {
+      if (current === index) {
         return true
       } else {
         return false
       }
-    } else {
-      if (current - 1 === index) {
-        return true
-      } else {
-        return false
-      }
-    }
   }
 
   return (
-    <div className="w-full lg:w-3/5">
+    <div className="w-full md:w-1/2">
       <Carousel
         setApi={setApi}
         className="w-full z-20"
-        opts={{ loop: true }}
+        opts={{ loop: true, align: 'start' }}
       >
         <CarouselContent className="py-3">
           {images.map((imgUrl, index) => {
             return (
-              <CarouselItem key={index} className={cn("basis-[33%] pl-4", {
+              <CarouselItem key={index} className={cn("xl:basis-[33%] lg:basis-[55%] basis-[80%] pl-4", {
               })}>
                 <div className={cn("transition-transform duration-500 scale-[0.85]", {
                   "scale-[0.9]": renderAnimationMotion(index),
-                  "relative": current === 0 ? index === images.length - 1 : current - 1 === index,
                 })}>
                     <BookCover active={renderAnimationMotion(index)} imageUrl={imgUrl} />
                 </div>
@@ -67,9 +58,9 @@ function BookCarousel({ images }: { images: string[] }) {
             )
           })}
         </CarouselContent>
-        <CarouselPrevious className="bg-[#F4F4F5] rounded-lg top-[calc(100%-1rem)] translate-y-[-50px] right-20 z-20 border-none h-12" />
+        <CarouselPrevious className="hidden md:block bg-[#F4F4F5] rounded-lg top-[calc(100%-1rem)] translate-y-[-50px] md:right-10 right-20 z-20 border-none h-12" />
         <CarouselNext
-          className="bg-[#F4F4F5] rounded-lg top-[calc(100%-1rem)] translate-y-[-50px] right-10 z-20 border-none h-12" />
+          className="hidden md:block bg-[#F4F4F5] rounded-lg top-[calc(100%-1rem)] translate-y-[-50px] md:right-0 right-10 z-20 border-none h-12" />
 
       </Carousel>
     </div>

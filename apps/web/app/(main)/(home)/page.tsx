@@ -14,19 +14,19 @@ export default function Home() {
       <Hero />
       <div className="md:max-w-3xl max-w-sm lg:max-w-5xl xl:max-w-7xl mx-auto px-6">
         <BestSellers />
-        <Trending />
-        <div className="py-16">
-          <div className="flex gap-8 items-center justify-center h-[320px]">
-            <div className="basis-2/3 bg-[#D9D9D9] rounded-3xl h-full"></div>
-            <div className="basis-1/3 bg-[#D9D9D9] rounded-3xl h-full"></div>
-          </div>
-        </div>
-        <ExclusiveContent />
-        <NewReleases />
-        <Recommendation />
-        <Authors />
-        <Testimonials />
-        <Connect/>
+        {/*<Trending />*/}
+        {/*<div className="py-16">*/}
+        {/*  <div className="flex gap-8 items-center justify-center h-[320px]">*/}
+        {/*    <div className="basis-2/3 bg-[#D9D9D9] rounded-3xl h-full"></div>*/}
+        {/*    <div className="basis-1/3 bg-[#D9D9D9] rounded-3xl h-full"></div>*/}
+        {/*  </div>*/}
+        {/*</div>*/}
+        {/*<ExclusiveContent />*/}
+        {/*<NewReleases />*/}
+        {/*<Recommendation />*/}
+        {/*<Authors />*/}
+        {/*<Testimonials />*/}
+        {/*<Connect/>*/}
       </div>
     </>
   );
