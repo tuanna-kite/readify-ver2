@@ -12,9 +12,7 @@ import { EmailModule } from './common/modules/email/email.module';
 import { PinoLoggerService } from './common/modules/logger/pino-logger.service';
 import { GroupsModule } from './identity/groups/groups.module';
 import { PermissionsModule } from './identity/permissions/permissions.module';
-import { OrderItemsModule } from './checkouts/order-items/order-items.module';
 import { CartsModule } from './checkouts/carts/carts.module';
-import { SalesEventsModule } from './checkouts/sales-events/sales-events.module';
 import { MediaModule } from './common/modules/media/media.module';
 import { VerificationsModule } from './identity/verifications/verifications.module';
 import { OrdersModule } from './checkouts/orders/orders.module';
@@ -24,6 +22,7 @@ import environmentValidation from './configs/environment.validation';
 import { LoggerModule } from './common/modules/logger/pino-logger.module';
 import { PromotionsModule } from './promotions/promotions.module';
 import { CatalogsModule } from './catalogs/catalogs.module';
+import { CheckoutsModule } from './checkouts/checkouts.module';
 
 const ENV = process.env.NODE_ENV;
 
@@ -62,12 +61,11 @@ const ENV = process.env.NODE_ENV;
     EmailModule,
     GroupsModule,
     PermissionsModule,
-    OrderItemsModule,
     CartsModule,
-    SalesEventsModule,
     MediaModule,
     LoggerModule,
     PromotionsModule,
+    CheckoutsModule,
   ],
   providers: [AppService, PinoLoggerService],
   exports: [PinoLoggerService],

@@ -14,9 +14,9 @@ export class ApplyPromotionDto {
   code: string;
 
   @ApiProperty({ description: 'User ID (optional)', required: false })
-  @IsString()
   @IsOptional()
-  userId?: string;
+  @IsUUID()
+  userId?: string | null;
 
   @ApiProperty({ description: 'Cart items' })
   @IsArray()
