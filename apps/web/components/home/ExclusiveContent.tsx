@@ -45,19 +45,29 @@ const datClick = [
 function ExclusiveContent() {
   // @ts-ignore
   return (
-    <div className="py-16">
-      <div className="flex gap-12">
-        <div className="text-4xl text-primary">12,000+</div>
-        <div className="text-5xl">
-          <div>Nội Dung</div>
-          <div className="font-bold">Độc Quyền</div>
+    <div className="md:py-16 my-6">
+      <div className="flex flex-col md:flex-row md:items-center md:gap-12 gap-2">
+        <div className="flex-shrink-0 flex md:flex-row flex-col md:gap-12">
+          <span className="md:text-4xl text-2xl text-primary">12,000+</span>
+          <span className="md:text-5xl text-3xl flex flex-row md:flex-col gap-2">
+            <div>Nội Dung</div>
+            <div className="font-bold">Độc Quyền</div>
+          </span>
         </div>
-        <div className="w-[750px]">
+        <div className="flex-1 min-w-0">
           <Swiper
             slidesPerView={3}
             spaceBetween={30}
             freeMode={true}
             loop={false}
+            breakpoints={{
+              640: {
+                slidesPerView: 1.5
+              },
+              1024: {
+                slidesPerView: 4.5
+              },
+            }}
             pagination={{
               clickable: true,
             }}
@@ -76,7 +86,7 @@ function ExclusiveContent() {
           </Swiper>
         </div>
       </div>
-      <div className="py-12">
+      <div className="md:py-12 py-8">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8">
           {bookDatas.map((book) => (
             <BookCard

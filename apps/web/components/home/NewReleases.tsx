@@ -5,9 +5,9 @@ import { bookDatas } from '@/ultils/dataBook';
 import BookCard from '@/components/common/BookItem';
 
 function NewReleases() {
-  return <div className="py-16">
+  return <div className="md:py-16 py-8">
     <div className="flex justify-between items-center text-4xl">
-      <div className="text-4xl">
+      <div className="text-2xl md:text-4xl">
         <label className="font-bold">Mới{" "}</label>
         <label>Cập Nhật</label>
       </div>
@@ -16,7 +16,7 @@ function NewReleases() {
         <MoveRight />
       </Button>
     </div>
-    <div className="py-12">
+    <div className="md:py-12 py-8">
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8">
         {bookDatas.map(book => (
           <BookCard

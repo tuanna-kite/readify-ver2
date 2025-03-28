@@ -58,9 +58,9 @@ function BookCarousel({ images }: { images: string[] }) {
             )
           })}
         </CarouselContent>
-        <CarouselPrevious className="hidden md:block bg-[#F4F4F5] rounded-lg top-[calc(100%-1rem)] translate-y-[-50px] md:right-10 right-20 z-20 border-none h-12" />
+        <CarouselPrevious className="hidden md:flex bg-[#F4F4F5] rounded-lg top-[calc(100%-1rem)] translate-y-[-50px] md:right-10 right-20 z-20 border-none h-12" />
         <CarouselNext
-          className="hidden md:block bg-[#F4F4F5] rounded-lg top-[calc(100%-1rem)] translate-y-[-50px] md:right-0 right-10 z-20 border-none h-12" />
+          className="hidden md:flex bg-[#F4F4F5] rounded-lg top-[calc(100%-1rem)] translate-y-[-50px] md:right-0 right-10 z-20 border-none h-12" />
 
       </Carousel>
     </div>

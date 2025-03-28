@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 export const Connect = () => {
   return (
-    <div className="py-16">
+    <div className="md:py-16 py-8">
       <div className="relative">
         <Image className="w-full rounded-3xl" src="/images/connect.jpeg" alt="connect" height={500} width={1232} />
         <div className="absolute bottom-[32px] left-[32px] text-5xl font-semibold text-white lg:max-w-3/4">
