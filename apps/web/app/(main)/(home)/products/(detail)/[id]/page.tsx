@@ -10,8 +10,8 @@ import Details from "@/components/home/products/detail/Details";
 
 function DetailProduct() {
   return (
-    <div className="py-[156px]">
-      <div className="flex gap-16">
+    <div className="py-[156px] px-6">
+      <div className="flex md:gap-16 gap-6 md:flex-row flex-col">
         <div className="basis-1/3">
           <div className="sticky top-[156px]">
             <Image

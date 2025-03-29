@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowDown, ArrowDown2, Edit } from 'iconsax-react';
 import { Progress } from "@/components/ui/progress";
@@ -6,75 +6,44 @@ import { Rating } from 'react-simple-star-rating';
 import Image from 'next/image';
 import { bookDatas } from '@/ultils/dataBook';
 import BookCard from '@/components/common/BookItem';
+import { isMobile, isTablet } from '@/ultils';
 
 const Favorite = () => {
 
-  const datas = [
-    {
-      id: 1,
-      title: "Mười năm tuổi hai mươi",
-      author: "Author",
-      coverImage: "/images/books/book2.jpeg",
-      originalPrice: "199.000đ",
-      salePrice: "99.000đ"
-    },
-    {
-      id: 2,
-      title: "Đam mê không để làm cảnh",
-      author: "Author",
-      coverImage: "/images/books/book2.jpeg",
-      originalPrice: "199.000đ",
-      salePrice: "99.000đ"
-    },
-    {
-      id: 3,
-      title: "Content và nghệ thuật",
-      author: "Author",
-      coverImage: "/images/books/book2.jpeg",
-      originalPrice: "199.000đ",
-      salePrice: "99.000đ"
-    },
-    {
-      id: 4,
-      title: "Yêu sao cho đúng - Sống sao cho trọn",
-      author: "Author",
-      coverImage: "/images/books/book2.jpeg",
-      originalPrice: "199.000đ",
-      salePrice: "99.000đ"
-    },
+  const [listItem, setListItem] = React.useState(4);
 
-    {
-      id: 4,
-      title: "Yêu sao cho đúng - Sống sao cho trọn",
-      author: "Author",
-      coverImage: "/images/books/book2.jpeg",
-      originalPrice: "199.000đ",
-      salePrice: "99.000đ"
-    },
+  useEffect(() => {
+    const handleResize = () => {
+      // Điều chỉnh số lượng item dựa trên kích thước màn hình
+      if (isMobile() || isTablet()) {
+        setListItem(4)
+      } else {
+        setListItem(6)
+      }
+    };
 
-    {
-      id: 4,
-      title: "Yêu sao cho đúng - Sống sao cho trọn",
-      author: "Author",
-      coverImage: "/images/books/book2.jpeg",
-      originalPrice: "199.000đ",
-      salePrice: "99.000đ"
-    }
-  ];
+    // Khởi tạo ban đầu
+    handleResize();
+
+    // Thêm event listener
+    window.addEventListener('resize', handleResize);
+
+    // Cleanup
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
 
   return (
     <div className="py-14">
       <div className="text-3xl font-semibold">Có thể bạn thích</div>
-      <div className="pt-10 grid grid-cols-6 gap-8">
-        {datas.map(book => (
+      <div className="pt-10 grid md:grid-cols-4 grid-cols-2 lg:grid-cols-6 gap-8">
+        {Array.from({length: listItem}).map(book => (
           <BookCard
-            key={book.id}
-            title={book.title}
-            author={book.author}
-            coverImage={book.coverImage}
-            originalPrice={book.originalPrice}
-            salePrice={book.salePrice}
+            title="Yêu sao cho đúng - Sống sao cho trọn"
+            author="Author"
+            coverImage="/images/books/book2.jpeg"
+            originalPrice="199.000đ"
+            salePrice="99.000đ"
             label="HOT"
           />
         ))}
