@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 
 const NavbarBook = () => {
   return (
-    <div className="w-[300px] p-6 bg-zinc-100 h-full">
+    <div className="hidden lg:block w-[300px] p-6 bg-zinc-100 h-full">
       <div className="flex items-center gap-3">
         <Image
          className="rounded-lg"

@@ -70,8 +70,8 @@ function ListFlashSale() {
     }
   ];
   return (
-      <div className="px-6 py-12">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8">
+      <div className="px-3 md:px-6 py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {books.map(book => (
             <BookSale
               key={book.id}
