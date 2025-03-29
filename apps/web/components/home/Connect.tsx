@@ -4,8 +4,8 @@ export const Connect = () => {
   return (
     <div className="md:py-16 py-8">
       <div className="relative">
-        <Image className="w-full rounded-3xl" src="/images/connect.jpeg" alt="connect" height={500} width={1232} />
-        <div className="absolute bottom-[32px] left-[32px] text-5xl font-semibold text-white lg:max-w-3/4">
+        <Image className="w-full h-[500px] object-cover object-left rounded-3xl" src="/images/connect.jpeg" alt="connect" height={500} width={1232} />
+        <div className="absolute bottom-[32px] left-[32px] text-3xl md:text-5xl font-semibold text-white lg:max-w-3/4">
           Tiếp cận tri thức trở nên dễ dàng hơn với thư viện sách của chúng tôi
         </div>
         <div className="absolute top-[32px] right-[32px] bg-white rounded-2xl p-4">

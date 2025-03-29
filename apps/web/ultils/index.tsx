@@ -1,5 +1,5 @@
 export const isMobile = () => {
-  return typeof window !== "undefined" && window.innerWidth < 768;
+  return typeof window !== "undefined" && window.innerWidth <= 425;
 };
 
 export const isTablet = () => {

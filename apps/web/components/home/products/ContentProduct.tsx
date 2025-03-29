@@ -7,13 +7,13 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../ui/select";
+} from "../../ui/select";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "../ui/dropdown";
+} from "../../ui/dropdown";
 import {
   Carousel,
   CarouselApi,
@@ -265,8 +265,8 @@ function ContentProduct  ({title}: ContentProductProps) {
   return (
     <>
       {title && (
-        <div className="flex justify-between">
-          <div className="text-4xl font-bold">{title}</div>
+        <div className="flex justify-between md:flex-row gap-4 flex-col">
+          <div className="text-2xl md:text-4xl font-bold">{title}</div>
           <div className="flex gap-3">
             <Select value={value} onValueChange={setValue}>
               <SelectTrigger className="h-12 rounded-lg border-zinc-400 px-[14px] py-[5px]">
@@ -308,7 +308,7 @@ function ContentProduct  ({title}: ContentProductProps) {
         >
           <CarouselContent className="">
             {data.map((page, index) => (
-              <CarouselItem key={index} className="w-full grid grid-rows-3 grid-cols-4 gap-8">
+              <CarouselItem key={index} className="w-full grid grid-cols-2 grid-rows-6 md:grid-rows-3 md:grid-cols-3 lg:grid-cols-4 gap-8">
                 {page.map((item) => (
                   <BookCard
                     key={item.id}
@@ -331,7 +331,6 @@ function ContentProduct  ({title}: ContentProductProps) {
           {current} / {count}
         </div>
       </div>
-      <Connect />
     </>
   )
 }

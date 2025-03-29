@@ -1,6 +1,6 @@
-import TitlePage from "@/components/products/TitlePage";
+import TitlePage from "@/components/home/products/TitlePage";
 import React from 'react';
-import ContentProduct from '@/components/products/ContentProduct';
+import ContentProduct from '@/components/home/products/ContentProduct';
 import TitlePageFlashSale from '@/components/flash-sale/TitlePageFlashSale';
 import ListFlashSale from '@/components/flash-sale/ListFlashSale';
 

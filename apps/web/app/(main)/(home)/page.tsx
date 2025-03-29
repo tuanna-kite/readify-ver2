@@ -26,7 +26,7 @@ export default function Home() {
         <Recommendation />
         <Authors />
         <Testimonials />
-        {/*<Connect/>*/}
+        <Connect/>
       </div>
     </>
   );

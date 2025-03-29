@@ -2,11 +2,11 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import About from "@/components/products/detail/About";
-import Feedback from "@/components/products/detail/Feedback";
-import Favorite from "@/components/products/detail/Favorite";
+import About from "@/components/home/products/detail/About";
+import Feedback from "@/components/home/products/detail/Feedback";
+import Favorite from "@/components/home/products/detail/Favorite";
 import { Connect } from "@/components/home/Connect";
-import Details from "@/components/products/detail/Details";
+import Details from "@/components/home/products/detail/Details";
 
 function DetailProduct() {
   return (
