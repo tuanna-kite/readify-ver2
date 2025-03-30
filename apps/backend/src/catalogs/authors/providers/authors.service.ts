@@ -1,70 +1,89 @@
-import {
-  ConflictException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { ConflictException, Injectable } from '@nestjs/common';
 import { CreateAuthorDto } from '../dto/create-author.dto';
-import { Author } from '../author.entity';
-import { Repository } from 'typeorm';
-import { InjectRepository } from '@nestjs/typeorm';
+import { Author } from '../entities/author.entity';
+import { AuthorRepository } from '../repositories/author.repository';
+import { CatalogHelperService } from '../../core/services/catalog-helper.service';
+import { BaseCatalogService } from '../../core/services/base-catalog.service';
+import { UpdateAuthorDto } from '../dto/update-author.dto';
+import { FindManyOptions, FindOptionsSelect } from 'typeorm';
+import { FilterAuthorDto } from '../dto/filter-author.dto';
 
 @Injectable()
-export class AuthorsService {
+export class AuthorsService extends BaseCatalogService<
+  Author,
+  CreateAuthorDto,
+  UpdateAuthorDto,
+  FilterAuthorDto,
+  AuthorRepository
+> {
   constructor(
-    @InjectRepository(Author)
-    private readonly repository: Repository<Author>,
-  ) {}
+    repository: AuthorRepository,
+    catalogHelper: CatalogHelperService,
+  ) {
+    super(repository, catalogHelper, 'Author');
+  }
 
   /**
    * Creates a new author entry in the database.
    *
-   * @param createAuthorDto - Data required to create the author
+   * @param createDto - Data required to create the author
    * @returns The created Author entity
    * @throws ConflictException - If the slug is already taken
    */
-  async create(createAuthorDto: CreateAuthorDto): Promise<Author> {
-    const existingAuthor = await this.repository.findOneBy({
-      slug: createAuthorDto.slug,
-    });
+  override async createOne(createDto: CreateAuthorDto): Promise<Author> {
+    if (createDto.slug) {
+      const existingAuthor = await this.repository.findBySlug(createDto.slug);
 
-    if (existingAuthor) {
-      throw new ConflictException('Author with this slug already exists.');
+      if (existingAuthor) {
+        throw new ConflictException('Author with this slug already exists.');
+      }
     }
 
-    const author = this.repository.create(createAuthorDto);
-    return await this.repository.save(author);
+    const slug = createDto.slug
+      ? createDto.slug
+      : await this.createSlug(createDto.name);
+
+    return this.repository.createOne({ ...createDto, slug });
   }
 
-  /**
-   * Finds an author by slug.
-   *
-   * @param slug - Unique slug of the author
-   * @returns The Author entity if found
-   * @throws NotFoundException - If no author with the given slug exists
-   */
-  async findOneBySlug(slug: string): Promise<Author> {
-    const author = await this.repository.findOneBy({ slug });
+  override async updateOne(
+    id: string,
+    updateDto: UpdateAuthorDto,
+  ): Promise<Author> {
+    const author = await this.findById(id);
 
-    if (!author) {
-      throw new NotFoundException('Author not found.');
+    let slug = updateDto.slug ?? author.slug;
+    if (updateDto.name && updateDto.slug!) {
+      slug = await this.createSlug(updateDto.name);
     }
 
-    return author;
+    return this.repository.update(id, {
+      ...updateDto,
+      slug,
+    });
   }
 
-  async findAll(): Promise<Author[]> {
-    return await this.repository.find({
-      select: {
-        id: true,
-        name: true,
-        slug: true,
-        email: true,
-        introduction: true,
-        facebookProfile: true,
-        youtubeProfile: true,
-        products: { id: true, title: true },
-      },
-      relations: ['products'],
-    });
+  protected override getSelect(): FindOptionsSelect<Author> {
+    return {
+      id: true,
+      name: true,
+      slug: true,
+      email: true,
+      introduction: true,
+      facebookProfile: true,
+      youtubeProfile: true,
+      products: { id: true, name: true },
+    };
+  }
+
+  protected override getRelations(): string[] {
+    return ['products'];
+  }
+
+  protected override customizeFilterOptions(
+    options: FindManyOptions<Author>,
+    filterDto: FilterAuthorDto,
+  ): FindManyOptions<Author> {
+    return super.customizeFilterOptions(options, filterDto);
   }
 }

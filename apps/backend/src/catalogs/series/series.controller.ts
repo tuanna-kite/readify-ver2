@@ -8,7 +8,7 @@ import {
   ApiBody,
   ApiBearerAuth,
 } from '@nestjs/swagger';
-import { Series } from './series.entity';
+import { Series } from './entities/series.entity';
 import { JwtAuthGuard } from '../../identity/auth/guards/jwt-auth.guard';
 
 @ApiTags('Series')

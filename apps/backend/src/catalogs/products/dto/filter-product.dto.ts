@@ -1,77 +1,55 @@
 import {
-  IsArray,
-  IsBoolean,
   IsEnum,
+  IsInt,
+  IsNumber,
   IsOptional,
   IsString,
+  IsUUID,
+  Min,
 } from 'class-validator';
+import { Type } from 'class-transformer';
 import { EProductLabel } from '../enums/product-label.enum';
-import { ApiPropertyOptional } from '@nestjs/swagger';
+import { BaseCatalogFilterDto } from '../../core/dto/base-catalog.dto';
 
-export class FilterProductDto {
-  @ApiPropertyOptional({
-    example: 'programming',
-    description: 'Slug of the category to filter by',
-  })
+export class FilterProductDto extends BaseCatalogFilterDto {
   @IsOptional()
   @IsString()
-  categorySlug?: string;
+  name?: string;
 
-  @ApiPropertyOptional({
-    example: 'beginner-series',
-    description: 'Slug of the series to filter by',
-  })
   @IsOptional()
-  @IsString()
-  seriesSlug?: string;
+  @IsUUID()
+  authorId?: string;
 
-  @ApiPropertyOptional({
-    example: 'starter-bundle',
-    description: 'Slug of the bundle to filter by',
-  })
   @IsOptional()
-  @IsString()
-  bundleSlug?: string;
+  @IsUUID()
+  categoryId?: string;
 
-  @ApiPropertyOptional({
-    example: ['fantasy', 'bestseller'],
-    description: 'List of tag slugs to filter products by',
-  })
   @IsOptional()
-  @IsArray()
-  @IsString({ each: true })
-  tagSlugs?: string[];
+  @IsUUID()
+  seriesId?: string;
 
-  @ApiPropertyOptional({
-    example: EProductLabel.HOT,
-    enum: EProductLabel,
-    description: 'Label to filter by (e.g., hot, trending, new, exclusive)',
-  })
+  @IsOptional()
+  @IsUUID()
+  tagId?: string;
+
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  @Min(0)
+  minPrice?: number;
+
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  @Min(0)
+  maxPrice?: number;
+
+  @IsOptional()
+  @IsInt()
+  @Type(() => Number)
+  year?: number;
+
   @IsOptional()
   @IsEnum(EProductLabel)
   label?: EProductLabel;
-
-  @ApiPropertyOptional({
-    example: true,
-    description: 'Whether to filter for best sellers',
-  })
-  @IsOptional()
-  @IsBoolean()
-  bestSeller?: boolean;
-
-  @ApiPropertyOptional({
-    example: true,
-    description: 'Whether to filter for flash sale products',
-  })
-  @IsOptional()
-  @IsBoolean()
-  flashSale?: boolean;
-
-  @ApiPropertyOptional({
-    example: 'clean code',
-    description: 'Keyword to search products by title or description',
-  })
-  @IsOptional()
-  @IsString()
-  search?: string;
 }

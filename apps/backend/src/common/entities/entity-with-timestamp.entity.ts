@@ -4,8 +4,14 @@ import {
   DeleteDateColumn,
   PrimaryGeneratedColumn,
 } from 'typeorm';
+import {
+  IBaseEntity,
+  ISoftDeletableEntity,
+} from '../interfaces/base-entity.interface';
 
-export abstract class EntityWithTimestamp {
+export abstract class EntityWithTimestamp
+  implements IBaseEntity, ISoftDeletableEntity
+{
   @PrimaryGeneratedColumn('uuid')
   id: string;
 

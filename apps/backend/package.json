@@ -19,7 +19,7 @@
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json",
     "docs": "npx @compodoc/compodoc -p tsconfig.json -s",
-    "seed:catalogs": "NODE_ENV=development ts-node src/seeding/catalogs.seed.ts"
+    "seed:catalogs": "NODE_ENV=development ts-node src/database/seeding/catalogs.seed.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.772.0",

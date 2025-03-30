@@ -15,7 +15,7 @@ export class AddCartItemDto {
     format: 'uuid',
   })
   @IsUUID()
-  itemId: string;
+  referenceId: string;
 
   /**
    * Type of the item being added to the cart.
@@ -27,7 +27,7 @@ export class AddCartItemDto {
     description: 'Type of the item: product | series | bundle',
   })
   @IsEnum(ECartItemType)
-  itemType: ECartItemType;
+  type: ECartItemType;
 
   /**
    * Quantity of the item to add. Must be at least 1.

@@ -1,7 +1,8 @@
-import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsString, IsUUID } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { BaseCatalogCreateDto } from '../../core/dto/base-catalog.dto';
 
-export class CreateCategoryDto {
+export class CreateCategoryDto extends BaseCatalogCreateDto {
   @ApiProperty({
     description: 'Name of the category',
     example: 'Science',
@@ -10,19 +11,11 @@ export class CreateCategoryDto {
   @IsString()
   name: string;
 
-  @ApiProperty({
-    description: 'Slug of the category (must be unique)',
-    example: 'science',
-  })
-  @IsNotEmpty()
-  @IsString()
-  slug: string;
-
   @ApiPropertyOptional({
     description: 'Slug of the parent category (for sub-categories)',
     example: 'education',
   })
   @IsOptional()
-  @IsString()
+  @IsUUID()
   parentCategory?: string;
 }

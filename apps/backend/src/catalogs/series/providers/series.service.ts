@@ -3,97 +3,98 @@ import {
   forwardRef,
   Inject,
   Injectable,
-  NotFoundException,
 } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { Series } from '../series.entity';
+import { Series } from '../entities/series.entity';
 import { CreateSeriesDto } from '../dto/create-series.dto';
 import { ProductsService } from '../../products/providers/products.service';
-import { Product } from '../../products/product.entity';
+import { BaseCatalogService } from '../../core/services/base-catalog.service';
+import { UpdateSeriesDto } from '../dto/update-series.dto';
+import { SeriesRepository } from '../repositories/series.repostory';
+import { FilterSeriesDto } from '../dto/filter-series.dto';
+import { CatalogHelperService } from '../../core/services/catalog-helper.service';
 
 @Injectable()
-export class SeriesService {
+export class SeriesService extends BaseCatalogService<
+  Series,
+  CreateSeriesDto,
+  UpdateSeriesDto,
+  FilterSeriesDto,
+  SeriesRepository
+> {
   constructor(
-    @InjectRepository(Series)
-    private readonly seriesRepository: Repository<Series>,
-
+    seriesRepository: SeriesRepository,
+    catalogHelper: CatalogHelperService,
     @Inject(forwardRef(() => ProductsService))
     private readonly productsService: ProductsService,
-  ) {}
-
-  /**
-   * Retrieves a series by its slug.
-   *
-   * @param {string} slug - The unique slug identifier of the series.
-   * @returns {Promise<Series>} - The found series entity.
-   * @throws {NotFoundException} - If no series is found with the given slug.
-   */
-  async findOneBySlug(slug: string): Promise<Series> {
-    const series = await this.seriesRepository.findOne({
-      where: { slug },
-      relations: ['products'], // ✅ include products if needed
-    });
-
-    if (!series) {
-      throw new NotFoundException('No such series');
-    }
-
-    return series;
+  ) {
+    super(seriesRepository, catalogHelper, 'Series');
   }
 
   /**
    * Creates a new series and optionally associates products by slug.
    *
-   * @param {CreateSeriesDto} createSeriesDto - DTO containing series data and product slugs.
+   * @param {CreateSeriesDto} createDto - DTO containing series data and product slugs.
    * @returns {Promise<Series>} - The created series entity.
    * @throws {ConflictException} - If the series with the given slug already exists.
    */
-  async createOne(createSeriesDto: CreateSeriesDto): Promise<Series> {
-    const { slug, products: productSlugs } = createSeriesDto;
+  override async createOne(createDto: CreateSeriesDto): Promise<Series> {
+    const { name, description, products: productIds } = createDto;
 
     // Check if series already exists
-    const existing = await this.seriesRepository.findOneBy({ slug });
-    if (existing) {
-      throw new ConflictException('This series already exists');
+    if (createDto.slug) {
+      const existing = await this.findBySlug(createDto.slug);
+      if (existing) {
+        throw new ConflictException('This series already exists');
+      }
+    }
+
+    let slug = createDto.slug;
+    if (!createDto.slug) {
+      slug = await this.createSlug(name);
     }
 
     // Fetch and validate associated products if provided
-    const products = productSlugs?.length
-      ? await this.productsService.findManyBySlugs(productSlugs)
+    const products = productIds?.length
+      ? await this.productsService.findByIds(productIds)
       : [];
 
-    // Create and save new series
-    const newSeries = this.seriesRepository.create({
-      ...createSeriesDto,
+    return await this.repository.createOne({
+      name,
+      slug,
       products,
+      description,
     });
-
-    return this.seriesRepository.save(newSeries);
   }
 
-  async findOneById(id: string): Promise<Series> {
-    const series = await this.seriesRepository.findOne({
-      where: { id },
-      select: {
-        id: true,
-        slug: true,
-        products: {
-          id: true,
-          title: true,
-          author: { id: true, name: true, slug: true },
-          year: true,
-          price: true,
-          slug: true,
-          categories: { name: true, slug: true, id: true },
-        },
-        name: true,
-      },
-      relations: ['products'],
+  override async updateOne(
+    id: string,
+    updateDto: UpdateSeriesDto,
+  ): Promise<Series> {
+    const series = await this.findById(id);
+
+    const name = updateDto.name ?? series.name;
+
+    if (updateDto.slug) {
+      const existing = await this.repository.findBySlug(updateDto.slug);
+      if (existing) {
+        throw new ConflictException('Category already exists');
+      }
+    }
+
+    let slug = updateDto.slug ?? series.slug;
+    if (updateDto.name && !updateDto.slug) {
+      slug = await this.createSlug(updateDto.name);
+    }
+
+    const products = updateDto.products
+      ? await this.productsService.findByIds(updateDto.products)
+      : series.products;
+
+    return this.repository.update(id, {
+      description: updateDto.description ?? series.description,
+      products,
+      slug,
+      name,
     });
-
-    if (!series) throw new NotFoundException('Product not found');
-
-    return series;
   }
 }

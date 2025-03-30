@@ -2,14 +2,22 @@ import { Module } from '@nestjs/common';
 import { CategoriesController } from './categories.controller';
 import { CategoriesService } from './providers/categories.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Category } from './category.entity';
+import { Category } from './entites/category.entity';
 import { JwtModule } from '@nestjs/jwt';
 import JwtConfig from '../../configs/jwt.config';
 import { UsersModule } from '../../identity/users/users.module';
+import { CategoryRepository } from './repositories/category.repository';
+import { CatalogHelperService } from '../core/services/catalog-helper.service';
+import { PaginationService } from '../../common/services/pagination.service';
 
 @Module({
   controllers: [CategoriesController],
-  providers: [CategoriesService],
+  providers: [
+    CategoriesService,
+    CategoryRepository,
+    CatalogHelperService,
+    PaginationService,
+  ],
   imports: [
     TypeOrmModule.forFeature([Category]),
     JwtModule.registerAsync(JwtConfig.asProvider()),

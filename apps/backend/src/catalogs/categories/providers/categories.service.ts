@@ -1,88 +1,89 @@
-import {
-  BadRequestException,
-  ConflictException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { In, Repository } from 'typeorm';
-import { Category } from '../category.entity';
+import { ConflictException, Injectable } from '@nestjs/common';
+import { Category } from '../entites/category.entity';
 import { CreateCategoryDto } from '../dto/create-category.dto';
+import { CategoryRepository } from '../repositories/category.repository';
+import { CatalogHelperService } from '../../core/services/catalog-helper.service';
+import { UpdateCategoryDto } from '../dto/update-category.dto';
+import { BaseCatalogService } from '../../core/services/base-catalog.service';
+import { FilterCategoryDto } from '../dto/filter-category.dto';
 
 @Injectable()
-export class CategoriesService {
+export class CategoriesService extends BaseCatalogService<
+  Category,
+  CreateCategoryDto,
+  UpdateCategoryDto,
+  FilterCategoryDto,
+  CategoryRepository
+> {
   constructor(
-    @InjectRepository(Category)
-    private readonly categoryRepository: Repository<Category>,
-  ) {}
+    repository: CategoryRepository,
+    catalogHelper: CatalogHelperService,
+  ) {
+    super(repository, catalogHelper, 'Category');
+  }
 
   /**
    * Creates a new category.
    * If `parentCategory` slug is provided, links the category as a sub-category.
-   *
-   * @param {CreateCategoryDto} createCategoryDto - The DTO containing name, slug, and optional parentCategory.
-   * @returns {Promise<Category>} The newly created category.
-   * @throws {ConflictException} If the category slug already exists.
-   * @throws {NotFoundException} If the provided parent category does not exist.
    */
-  async create(createCategoryDto: CreateCategoryDto): Promise<Category> {
-    const { name, slug, parentCategory: parentSlug } = createCategoryDto;
+  override async createOne(createDto: CreateCategoryDto): Promise<Category> {
+    const { name, parentCategory: parentId } = createDto;
 
-    const existing = await this.categoryRepository.findOneBy({ slug });
-    if (existing) {
-      throw new ConflictException('Category already exists');
-    }
-
-    let parent: Category | undefined | null;
-    if (parentSlug) {
-      parent = await this.categoryRepository.findOneBy({ slug: parentSlug });
-      if (!parent) {
-        throw new NotFoundException('Parent category does not exist');
+    if (createDto.slug) {
+      const existing = await this.findBySlug(createDto.slug);
+      if (existing) {
+        throw new ConflictException('Category already exists');
       }
     }
 
-    const newCategory = this.categoryRepository.create({
+    let slug = createDto.slug;
+    if (!createDto.slug) {
+      slug = await this.createSlug(name);
+    }
+
+    let parent: Category | undefined = undefined;
+    if (parentId) {
+      parent = await this.findById(parentId);
+    }
+
+    return await this.repository.createOne({
       name,
       slug,
-      parentCategory: parent ?? undefined,
+      parentCategory: parent,
     });
-
-    return this.categoryRepository.save(newCategory);
   }
 
   /**
-   * Finds a single category by its slug.
-   *
-   * @param {string} slug - The slug of the category.
-   * @returns {Promise<Category>} The found category.
-   * @throws {NotFoundException} If no category is found.
+   * Update category
    */
-  async findOneBySlug(slug: string): Promise<Category> {
-    const category = await this.categoryRepository.findOneBy({ slug });
+  override async updateOne(
+    id: string,
+    updateDto: UpdateCategoryDto,
+  ): Promise<Category> {
+    const category = await this.findById(id);
 
-    if (!category) {
-      throw new NotFoundException('Category not found');
+    const name = updateDto.name ?? category.name;
+
+    if (updateDto.slug) {
+      const existing = await this.repository.findBySlug(updateDto.slug);
+      if (existing) {
+        throw new ConflictException('Category already exists');
+      }
     }
 
-    return category;
-  }
+    let slug = updateDto.slug ?? category.slug;
+    if (updateDto.name && !updateDto.slug) {
+      slug = await this.createSlug(updateDto.name);
+    }
 
-  /**
-   * Finds multiple categories by their slugs.
-   *
-   * @param {string[]} slugs - Array of slugs to search for.
-   * @returns {Promise<Category[]>} The list of matching categories.
-   * @throws {BadRequestException} If any provided slug is invalid.
-   */
-  async findManyBySlugs(slugs: string[]): Promise<Category[]> {
-    const categories = await this.categoryRepository.find({
-      where: { slug: In(slugs) },
+    const parentCategory = updateDto.parentCategory
+      ? await this.findById(updateDto.parentCategory)
+      : category.parentCategory;
+
+    return this.repository.update(id, {
+      slug,
+      name,
+      parentCategory,
     });
-
-    if (categories.length !== slugs.length) {
-      throw new BadRequestException('Invalid categories');
-    }
-
-    return categories;
   }
 }

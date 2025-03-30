@@ -11,25 +11,25 @@ import { CreateTagDto } from '../dto/create-tag.dto';
 @Injectable()
 export class TagsService {
   constructor(
-    @InjectRepository(Tag) private readonly tagRepository: Repository<Tag>,
+    @InjectRepository(Tag) private readonly repository: Repository<Tag>,
   ) {}
 
-  async findManyBySlugs(slugs: string[]) {
-    const tags = await this.tagRepository.find({
+  async findByIds(ids: string[]) {
+    const tags = await this.repository.find({
       where: {
-        slug: In(slugs),
+        slug: In(ids),
       },
     });
 
-    if (tags.length === slugs.length) {
-      throw new NotFoundException('Invalid tag slugs');
+    if (tags.length === ids.length) {
+      throw new NotFoundException('Invalid tag ids');
     }
 
     return tags;
   }
 
   async createOne(createTagDto: CreateTagDto) {
-    const existing = await this.tagRepository.findOneBy({
+    const existing = await this.repository.findOneBy({
       slug: createTagDto.slug,
     });
 
@@ -37,7 +37,7 @@ export class TagsService {
       throw new ConflictException('Tag already exists');
     }
 
-    const tag = this.tagRepository.create(createTagDto);
-    return await this.tagRepository.save(tag);
+    const tag = this.repository.create(createTagDto);
+    return await this.repository.save(tag);
   }
 }
