@@ -12,13 +12,13 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <div className="`max-w-7xl mx-auto px-6">
+      <div className="md:max-w-3xl max-w-sm lg:max-w-5xl xl:max-w-7xl mx-auto px-4 md:px-6">
         <BestSellers />
         <Trending />
-        <div className="py-16">
-          <div className="flex gap-8 items-center justify-center h-[320px]">
-            <div className="basis-2/3 bg-[#D9D9D9] rounded-3xl h-full"></div>
-            <div className="basis-1/3 bg-[#D9D9D9] rounded-3xl h-full"></div>
+        <div className="md:py-16 py-8">
+          <div className="flex md:flex-row flex-col gap-8 items-center justify-center h-full md:h-[320px]">
+            <div className="w-full md:basis-2/3 bg-[#D9D9D9] rounded-xl md:rounded-3xl h-[320px] md:h-full"></div>
+            <div className="w-full md::basis-1/3 bg-[#D9D9D9] rounded-xl md:rounded-3xl h-[320px] md:h-full"></div>
           </div>
         </div>
         <ExclusiveContent />

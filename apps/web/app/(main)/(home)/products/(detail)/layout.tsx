@@ -9,7 +9,7 @@ export default function DetailLayout({
 }>) {
   return (
     <>
-      <main className="flex-1 max-w-7xl mx-auto">{children}</main>
+      <main className="flex-1 md:max-w-3xl max-w-sm lg:max-w-5xl xl:max-w-7xl mx-auto">{children}</main>
     </>
   );
 }

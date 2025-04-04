@@ -69,8 +69,8 @@ function Trending() {
     }
   ];
   return (
-    <div className="py-16">
-      <div className="text-4xl">Ebook{" "}<span className="font-bold">Thịnh hành</span></div>
+    <div className="md:py-16 py-8">
+      <div className="md:text-4xl text-2xl">Ebook{" "}<span className="font-bold">Thịnh hành</span></div>
       <div className="px-4 py-8">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8">
           {books.map(book => (

@@ -28,8 +28,10 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs";
+import { useRouter } from 'next/navigation';
 
 const ReadBook = () => {
+  const router = useRouter();
   const [openDrawer, setOpenDrawer] = React.useState(false);
 
   const handleOpenDrawer = () => {
@@ -39,7 +41,7 @@ const ReadBook = () => {
     return (
         <div>
             <div className="flex items-center justify-between bg-zinc-100 px-6 py-4">
-              <div className="p-2 cursor-pointer">
+              <div className="p-2 cursor-pointer" onClick={() => router.back()}>
                 <ArrowLeft2 color="#27272A" size={24} />
               </div>
               <div className="text-lg font-semibold">Mười năm tuổi hai mươi</div>

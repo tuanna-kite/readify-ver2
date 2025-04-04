@@ -1,21 +1,22 @@
 import React from "react";
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
+import { Bookmark } from 'iconsax-react';
 
 function Testimonials() {
-  return <div className="py-16">
+  return <div className="md:py-16 py-8">
     <div className="flex gap-8">
-      <div className="basis-1/4">
+      <div className="basis-1/4 hidden xl:block">
         <Image className="w-full"
                width={592}
                height={1401}
                src="/images/read-with-readify.png"
                alt="Read with Readify" />
       </div>
-      <div className="basis-3/4 flex flex-col justify-between">
+      <div className="xl:basis-3/4 flex flex-col justify-between">
         <div className="">
-          <div className="flex justify-content-between gap-12">
-            <div className="text-text-primary text-5xl font-semibold">Chúng tôi tin vào sức mạnh <span className="text-primary"> biến đổi</span> của tri thức</div>
+          <div className="flex justify-content-between items-start md:gap-12 flex-col-reverse gap-6 md:flex-row">
+            <div className="text-text-primary md:text-5xl text-3xl font-semibold">Chúng tôi tin vào sức mạnh <span className="text-primary"> biến đổi</span> của tri thức</div>
             <Button variant="secondary" className="flex gap-3 bg-zinc-900 rounded-full hover:bg-primary">
               <div className="text-base text-white">Về chúng tôi</div>
               <div className="bg-white rounded-full p-2">
@@ -32,9 +33,9 @@ function Testimonials() {
             Chúng tôi là nơi lưu giữ nhiều bộ sách trên toàn thế giới để bạn học hỏi và có cơ hội thưởng thức cuộc sống. Nền tảng của chúng tôi là nơi tôn vinh sự đa dạng tri thức, quy tụ những người tác giả nổi tiếng và những người đam mê tìm kiếm tri thức.
           </div>
         </div>
-        <div className="flex items-end gap-8 pt-[76px]">
-          <div className="basis-1/3 bg-zinc-100 p-4 gap-3 rounded-3xl flex-col flex">
-            <div className="flex gap-3 p-4 bg-white rounded-2xl w-full">
+        <div className="flex items-end flex-col md:flex-row gap-8 pt-6 md:pt-[76px]">
+          <div className="basis-1/3 w-full bg-zinc-100 p-4 gap-3 rounded-3xl flex-col flex h-fit">
+            <div className="flex gap-3 p-4 bg-white rounded-2xl w-full items-center">
               <div className="p-3 rounded-full bg-primary-100">
                 <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M17.66 23.3368C17.13 23.3368 16.45 23.1668 15.6 22.6668L12.61 20.8968C12.3 20.7168 11.7 20.7168 11.4 20.8968L8.4 22.6668C6.63 23.7168 5.59 23.2968 5.12 22.9568C4.66 22.6168 3.94 21.7468 4.41 19.7468L5.12 16.6768C5.2 16.3568 5.04 15.8068 4.8 15.5668L2.32 13.0868C1.08 11.8468 1.18 10.7868 1.35 10.2668C1.52 9.74682 2.06 8.82682 3.78 8.53682L6.97 8.00682C7.27 7.95682 7.7 7.63682 7.83 7.36682L9.6 3.83682C10.4 2.22682 11.45 1.98682 12 1.98682C12.55 1.98682 13.6 2.22682 14.4 3.83682L16.16 7.35682C16.3 7.62682 16.73 7.94682 17.03 7.99682L20.22 8.52682C21.95 8.81682 22.49 9.73682 22.65 10.2568C22.81 10.7768 22.91 11.8368 21.68 13.0768L19.2 15.5668C18.96 15.8068 18.81 16.3468 18.88 16.6768L19.59 19.7468C20.05 21.7468 19.34 22.6168 18.88 22.9568C18.63 23.1368 18.23 23.3368 17.66 23.3368ZM12 19.2568C12.49 19.2568 12.98 19.3768 13.37 19.6068L16.36 21.3768C17.23 21.8968 17.78 21.8968 17.99 21.7468C18.2 21.5968 18.35 21.0668 18.13 20.0868L17.42 17.0168C17.23 16.1868 17.54 15.1168 18.14 14.5068L20.62 12.0268C21.11 11.5368 21.33 11.0568 21.23 10.7268C21.12 10.3968 20.66 10.1268 19.98 10.0168L16.79 9.48682C16.02 9.35682 15.18 8.73682 14.83 8.03682L13.07 4.51682C12.75 3.87682 12.35 3.49682 12 3.49682C11.65 3.49682 11.25 3.87682 10.94 4.51682L9.17 8.03682C8.82 8.73682 7.98 9.35682 7.21 9.48682L4.03 10.0168C3.35 10.1268 2.89 10.3968 2.78 10.7268C2.67 11.0568 2.9 11.5468 3.39 12.0268L5.87 14.5068C6.47 15.1068 6.78 16.1868 6.59 17.0168L5.88 20.0868C5.65 21.0768 5.81 21.5968 6.02 21.7468C6.23 21.8968 6.77 21.8868 7.65 21.3768L10.64 19.6068C11.02 19.3768 11.51 19.2568 12 19.2568Z" fill="#D2A96E"/>
@@ -45,7 +46,7 @@ function Testimonials() {
                 <div className="text-sm text-text-secondary">Người dùng đăng ký</div>
               </div>
             </div>
-            <div className="flex gap-3 p-4 bg-white rounded-2xl W-full">
+            <div className="flex gap-3 p-4 bg-white rounded-2xl W-full items-center">
               <div className="p-3 rounded-full bg-primary-100">
                 <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M17.66 23.3368C17.13 23.3368 16.45 23.1668 15.6 22.6668L12.61 20.8968C12.3 20.7168 11.7 20.7168 11.4 20.8968L8.4 22.6668C6.63 23.7168 5.59 23.2968 5.12 22.9568C4.66 22.6168 3.94 21.7468 4.41 19.7468L5.12 16.6768C5.2 16.3568 5.04 15.8068 4.8 15.5668L2.32 13.0868C1.08 11.8468 1.18 10.7868 1.35 10.2668C1.52 9.74682 2.06 8.82682 3.78 8.53682L6.97 8.00682C7.27 7.95682 7.7 7.63682 7.83 7.36682L9.6 3.83682C10.4 2.22682 11.45 1.98682 12 1.98682C12.55 1.98682 13.6 2.22682 14.4 3.83682L16.16 7.35682C16.3 7.62682 16.73 7.94682 17.03 7.99682L20.22 8.52682C21.95 8.81682 22.49 9.73682 22.65 10.2568C22.81 10.7768 22.91 11.8368 21.68 13.0768L19.2 15.5668C18.96 15.8068 18.81 16.3468 18.88 16.6768L19.59 19.7468C20.05 21.7468 19.34 22.6168 18.88 22.9568C18.63 23.1368 18.23 23.3368 17.66 23.3368ZM12 19.2568C12.49 19.2568 12.98 19.3768 13.37 19.6068L16.36 21.3768C17.23 21.8968 17.78 21.8968 17.99 21.7468C18.2 21.5968 18.35 21.0668 18.13 20.0868L17.42 17.0168C17.23 16.1868 17.54 15.1168 18.14 14.5068L20.62 12.0268C21.11 11.5368 21.33 11.0568 21.23 10.7268C21.12 10.3968 20.66 10.1268 19.98 10.0168L16.79 9.48682C16.02 9.35682 15.18 8.73682 14.83 8.03682L13.07 4.51682C12.75 3.87682 12.35 3.49682 12 3.49682C11.65 3.49682 11.25 3.87682 10.94 4.51682L9.17 8.03682C8.82 8.73682 7.98 9.35682 7.21 9.48682L4.03 10.0168C3.35 10.1268 2.89 10.3968 2.78 10.7268C2.67 11.0568 2.9 11.5468 3.39 12.0268L5.87 14.5068C6.47 15.1068 6.78 16.1868 6.59 17.0168L5.88 20.0868C5.65 21.0768 5.81 21.5968 6.02 21.7468C6.23 21.8968 6.77 21.8868 7.65 21.3768L10.64 19.6068C11.02 19.3768 11.51 19.2568 12 19.2568Z" fill="#D2A96E"/>
@@ -56,7 +57,7 @@ function Testimonials() {
                 <div className="text-sm text-text-secondary">Tác giả & Nhà xuất bản</div>
               </div>
             </div>
-            <div className="flex gap-3 p-4 bg-white rounded-2xl W-full">
+            <div className="flex gap-3 p-4 bg-white rounded-2xl W-full items-center">
               <div className="p-3 rounded-full bg-primary-100">
                 <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M17.66 23.3368C17.13 23.3368 16.45 23.1668 15.6 22.6668L12.61 20.8968C12.3 20.7168 11.7 20.7168 11.4 20.8968L8.4 22.6668C6.63 23.7168 5.59 23.2968 5.12 22.9568C4.66 22.6168 3.94 21.7468 4.41 19.7468L5.12 16.6768C5.2 16.3568 5.04 15.8068 4.8 15.5668L2.32 13.0868C1.08 11.8468 1.18 10.7868 1.35 10.2668C1.52 9.74682 2.06 8.82682 3.78 8.53682L6.97 8.00682C7.27 7.95682 7.7 7.63682 7.83 7.36682L9.6 3.83682C10.4 2.22682 11.45 1.98682 12 1.98682C12.55 1.98682 13.6 2.22682 14.4 3.83682L16.16 7.35682C16.3 7.62682 16.73 7.94682 17.03 7.99682L20.22 8.52682C21.95 8.81682 22.49 9.73682 22.65 10.2568C22.81 10.7768 22.91 11.8368 21.68 13.0768L19.2 15.5668C18.96 15.8068 18.81 16.3468 18.88 16.6768L19.59 19.7468C20.05 21.7468 19.34 22.6168 18.88 22.9568C18.63 23.1368 18.23 23.3368 17.66 23.3368ZM12 19.2568C12.49 19.2568 12.98 19.3768 13.37 19.6068L16.36 21.3768C17.23 21.8968 17.78 21.8968 17.99 21.7468C18.2 21.5968 18.35 21.0668 18.13 20.0868L17.42 17.0168C17.23 16.1868 17.54 15.1168 18.14 14.5068L20.62 12.0268C21.11 11.5368 21.33 11.0568 21.23 10.7268C21.12 10.3968 20.66 10.1268 19.98 10.0168L16.79 9.48682C16.02 9.35682 15.18 8.73682 14.83 8.03682L13.07 4.51682C12.75 3.87682 12.35 3.49682 12 3.49682C11.65 3.49682 11.25 3.87682 10.94 4.51682L9.17 8.03682C8.82 8.73682 7.98 9.35682 7.21 9.48682L4.03 10.0168C3.35 10.1268 2.89 10.3968 2.78 10.7268C2.67 11.0568 2.9 11.5468 3.39 12.0268L5.87 14.5068C6.47 15.1068 6.78 16.1868 6.59 17.0168L5.88 20.0868C5.65 21.0768 5.81 21.5968 6.02 21.7468C6.23 21.8968 6.77 21.8868 7.65 21.3768L10.64 19.6068C11.02 19.3768 11.51 19.2568 12 19.2568Z" fill="#D2A96E"/>
@@ -67,7 +68,7 @@ function Testimonials() {
                 <div className="text-sm text-text-secondary">Người dùng hài lòng</div>
               </div>
             </div>
-            <div className="flex gap-3 p-4 bg-white rounded-2xl W-full">
+            <div className="flex gap-3 p-4 bg-white rounded-2xl W-full items-center">
               <div className="p-3 rounded-full bg-primary-100">
                 <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M17.66 23.3368C17.13 23.3368 16.45 23.1668 15.6 22.6668L12.61 20.8968C12.3 20.7168 11.7 20.7168 11.4 20.8968L8.4 22.6668C6.63 23.7168 5.59 23.2968 5.12 22.9568C4.66 22.6168 3.94 21.7468 4.41 19.7468L5.12 16.6768C5.2 16.3568 5.04 15.8068 4.8 15.5668L2.32 13.0868C1.08 11.8468 1.18 10.7868 1.35 10.2668C1.52 9.74682 2.06 8.82682 3.78 8.53682L6.97 8.00682C7.27 7.95682 7.7 7.63682 7.83 7.36682L9.6 3.83682C10.4 2.22682 11.45 1.98682 12 1.98682C12.55 1.98682 13.6 2.22682 14.4 3.83682L16.16 7.35682C16.3 7.62682 16.73 7.94682 17.03 7.99682L20.22 8.52682C21.95 8.81682 22.49 9.73682 22.65 10.2568C22.81 10.7768 22.91 11.8368 21.68 13.0768L19.2 15.5668C18.96 15.8068 18.81 16.3468 18.88 16.6768L19.59 19.7468C20.05 21.7468 19.34 22.6168 18.88 22.9568C18.63 23.1368 18.23 23.3368 17.66 23.3368ZM12 19.2568C12.49 19.2568 12.98 19.3768 13.37 19.6068L16.36 21.3768C17.23 21.8968 17.78 21.8968 17.99 21.7468C18.2 21.5968 18.35 21.0668 18.13 20.0868L17.42 17.0168C17.23 16.1868 17.54 15.1168 18.14 14.5068L20.62 12.0268C21.11 11.5368 21.33 11.0568 21.23 10.7268C21.12 10.3968 20.66 10.1268 19.98 10.0168L16.79 9.48682C16.02 9.35682 15.18 8.73682 14.83 8.03682L13.07 4.51682C12.75 3.87682 12.35 3.49682 12 3.49682C11.65 3.49682 11.25 3.87682 10.94 4.51682L9.17 8.03682C8.82 8.73682 7.98 9.35682 7.21 9.48682L4.03 10.0168C3.35 10.1268 2.89 10.3968 2.78 10.7268C2.67 11.0568 2.9 11.5468 3.39 12.0268L5.87 14.5068C6.47 15.1068 6.78 16.1868 6.59 17.0168L5.88 20.0868C5.65 21.0768 5.81 21.5968 6.02 21.7468C6.23 21.8968 6.77 21.8868 7.65 21.3768L10.64 19.6068C11.02 19.3768 11.51 19.2568 12 19.2568Z" fill="#D2A96E"/>
@@ -100,10 +101,21 @@ function Testimonials() {
               </div>
             </div>
           </div>
-          <div className="basis-1/3">
-            <Image src="/images/testimonials-1.png" alt="testimonials-1" width={560} height={864}
-              className="h-[400px]"
+          <div className="basis-1/3 relative">
+            <Image src="/images/testimonials-3.png" alt="testimonials-1" width={560} height={864}
+              className="h-[400px] rounded-3xl"
             />
+            <div className="absolute top-6 right-6 rounded-full bg-zinc-900  px-4.5 py-3 text-sm text-white">
+              #1 bước
+            </div>
+            <div className="flex items-center gap-2 absolute bottom-6 right-6 left-6 rounded-full bg-white  px-4.5 py-3 text-sm">
+              <div className="shrink-0 h-8 w-8 rounded-full bg-primary-100 flex items-center justify-center">
+                <Bookmark color="#D2A96E" size={16}/>
+              </div>
+              <div>
+                Dễ dàng tiếp cận tri thức
+              </div>
+            </div>
           </div>
         </div>
       </div>

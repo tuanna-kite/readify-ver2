@@ -13,6 +13,8 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
+import { isMobile } from '@/ultils';
+import Image from 'next/image';
 
 function Authors() {
   const [api, setApi] = React.useState<CarouselApi>();
@@ -65,9 +67,9 @@ function Authors() {
   ];
 
   return (
-    <div className="py-16">
+    <div className="md:py-16 py-8">
       <div className="flex justify-between items-center text-4xl">
-        <div className="text-4xl">
+        <div className="md:text-4xl text-2xl">
           <label className="font-bold">Tác giả</label>
         </div>
         <Button variant="outline" className="flex items-center gap-1">
@@ -83,20 +85,49 @@ function Authors() {
           }}
           className="w-full"
         >
-          <CarouselContent>
-            {profiles.map((profile, index) => (
-              <CarouselItem key={index} className="sm:basis-1/2 lg:basis-1/4 xl:basis-1/6">
-                <div className="flex flex-col items-center">
-                  <img
-                    src={profile.image}
-                    alt={profile.name}
-                    className="w-[176px] h-[176px] object-cover rounded-3xl shadow-md"
-                  />
-                  <p className="mt-4 font-semibold text-base">{profile.name}</p>
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
+          {
+            !isMobile() && (
+              <CarouselContent className="">
+                {profiles.map((profile, index) => (
+                  <CarouselItem key={index} className="sm:basis-1/2 md:basis-1/4 lg:basis-1/6">
+                    <div className="flex flex-col items-center">
+                      <img
+                        src={profile.image}
+                        alt={profile.name}
+                        className="w-full  aspect-square object-cover rounded-3xl shadow-md"
+                      />
+                      <p className="mt-4 font-semibold text-base">{profile.name}</p>
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+            )
+          }
+          {
+            isMobile() && (
+              <CarouselContent className="flex md:hidden">
+                {Array.from({ length: Math.ceil(profiles.length / 4) }).map((_, rowIndex) => {
+                  const currentProfiles = profiles.slice(rowIndex * 4, Math.min((rowIndex + 1) * 4, profiles.length));
+                  return (
+                    <CarouselItem key={rowIndex} className="basis-full">
+                      <div className="grid grid-cols-2 gap-4">
+                        {currentProfiles.map((profile, index) => (
+                          <div className="flex flex-col items-center">
+                            <img
+                              src={profile.image}
+                              alt={profile.name}
+                              className="w-full  aspect-square object-cover rounded-3xl shadow-md"
+                            />
+                            <p className="mt-4 font-semibold text-base">{profile.name}</p>
+                          </div>                        ))}
+                      </div>
+                    </CarouselItem>
+                  );
+                })}
+              </CarouselContent>
+
+            )
+          }
           <CarouselPrevious className=" rounded-lg left-[calc(50%-4rem)] border-0 top-[calc(100%+28px)]" />
           <CarouselNext
             className="rounded-lg right-[calc(50%-4rem)] border-0 top-[calc(100%+28px)]" />

@@ -208,8 +208,8 @@ const CarouselPrevious = React.forwardRef<
       className={cn(
         "cursor-pointer absolute  h-8 w-8 rounded-full",
         orientation === "horizontal"
-          ? "-left-12 top-1/2 -translate-y-1/2"
-          : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
+          ? " top-1/2 -translate-y-1/2"
+          : " left-1/2 -translate-x-1/2 rotate-90",
         className
       )}
       disabled={!canScrollPrev}

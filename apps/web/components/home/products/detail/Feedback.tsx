@@ -8,12 +8,12 @@ import Image from 'next/image';
 const Feedback = () => {
   return (
     <div className="flex flex-col gap-4">
-      <div className="text-2xl font-semibold">Đánh giá & nhận xét</div>
+      <div className="text-xl md:text-2xl font-semibold">Đánh giá & nhận xét</div>
       <div className="bg-zinc-100 rounded-2xl p-6">
         <div className="flex justify-between items-start">
           <div className="flex gap-2 items-end">
-            <div className="text-6xl font-semibold">4.8</div>
-            <div className="text-sm text-text-secondary pb-2">1238 đánh giá</div>
+            <div className="md:text-6xl font-semibold text-4xl">4.8</div>
+            <div className="text-sx shrink-0 md:text-sm text-text-secondary pb-2">1238 đánh giá</div>
           </div>
           <Button className="flex py-2.5 px-4" size="lg" variant="outline">
             <Edit size="20" color="#27272A"/>
