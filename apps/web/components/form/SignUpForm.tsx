@@ -6,18 +6,24 @@ import { SubmitHandler, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAuth } from '@/hooks/useAuth';
 import { z } from 'zod';
+import { ISignUpData } from '@/lib/apis/interfaces/auth';
+import toast from 'react-hot-toast';
+import { useMutation } from '@tanstack/react-query';
+import { POST } from '@/app/api/auth/sign-up/route';
 
 const SignUpSchema = z.object({
   email: z.string().email({ message: "Email không hợp lệ" }),
-  password: z.string().min(6, { message: "Mật khẩu phải có ít nhất 6 ký tự" }),
-  confirmPassword: z.string().min(6, { message: "Mật khẩu phải có ít nhất 6 ký tự" }),
+  password: z.string().min(8, { message: "Mật khẩu phải có ít nhất 8 ký tự" }),
+  passwordConfirmation: z.string().min(8, { message: "Mật khẩu phải có ít nhất 8 ký tự" }),
+  firstName: z.string().min(0, { message: "Họ không được để trống" }),
+  lastName: z.string().min(0, { message: "Tên không được để trống" }),
 }).refine(
   (values) => {
-    return values.password === values.confirmPassword;
+    return values.password === values.passwordConfirmation;
   },
   {
     message: "Mật khẩu không trùng nhau!",
-    path: ["confirmPassword"],
+    path: ["passwordConfirmation"],
   }
 );;
 
@@ -32,30 +38,60 @@ function SignUpForm({submit}: {submit: () => void}) {
     defaultValues: {
       email: "",
       password: "",
-      confirmPassword: "",
+      passwordConfirmation: "",
+      firstName: '',
+      lastName: ''
     },
     resolver: zodResolver(SignUpSchema),
   });
 
-  const { signInMutation } = useAuth();
+  const { signUpMutation } = useAuth();
 
-  const onSubmit: SubmitHandler<FormFields> = (data) => {
-    signInMutation.mutate(data);
-    submit();
+  const onSubmit: SubmitHandler<FormFields> = (data: ISignUpData) => {
+    signUpMutation.mutate(data);
+    // submit();
   };
 
   return (
     <div>
       <form className="space-y-5" onSubmit={handleSubmit(onSubmit)}>
         <div className="space-y-2">
+          <Label htmlFor="firstName" className="font-semibold">
+            Họ và tên đệm
+          </Label>
+          <Input
+            {...register("firstName")}
+            name="firstName"
+            id="firstName"
+            placeholder="Nhập họ và tên đệm"
+          />
+          {errors.firstName && (
+            <div className="text-red-500">{errors.firstName.message}</div>
+          )}
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="lastName" className="font-semibold">
+            Tên
+          </Label>
+          <Input
+            {...register("lastName")}
+            name="lastName"
+            id="lastName"
+            placeholder="Nhập tên"
+          />
+          {errors.lastName && (
+            <div className="text-red-500">{errors.lastName.message}</div>
+          )}
+        </div>
+        <div className="space-y-2">
           <Label htmlFor="email" className="font-semibold">
-            Email/Tên đăng nhập
+            Email
           </Label>
           <Input
             {...register("email")}
             name="email"
             id="email"
-            placeholder="Nhập Email/ Tên đăng nhập"
+            placeholder="Nhập Email"
           />
           {errors.email && (
             <div className="text-red-500">{errors.email.message}</div>
@@ -71,26 +107,26 @@ function SignUpForm({submit}: {submit: () => void}) {
             id="password"
             type="password"
             placeholder="Nhập mật khẩu"
-            helperText="Mật khẩu bao gồm ít nhất 6 ký tự"
+            helperText="Mật khẩu bao gồm ít nhất 8 ký tự"
           />
           {errors.password && (
             <div className="text-red-500">{errors.password.message}</div>
           )}
         </div>
         <div className="space-y-2">
-          <Label htmlFor="confirmPassword" className="font-semibold">
+          <Label htmlFor="passwordConfirmation" className="font-semibold">
             Nhập lại mật khẩu
           </Label>
           <Input
-            {...register("confirmPassword")}
-            name="confirmPassword"
-            id="confirmPassword"
+            {...register("passwordConfirmation")}
+            name="passwordConfirmation"
+            id="passwordConfirmation"
             type="password"
             placeholder="Nhập lại mật khẩu"
-            helperText="Mật khẩu bao gồm ít nhất 6 ký tự"
+            helperText="Mật khẩu bao gồm ít nhất 8 ký tự"
           />
-          {errors.confirmPassword && (
-            <div className="text-red-500">{errors.confirmPassword.message}</div>
+          {errors.passwordConfirmation && (
+            <div className="text-red-500">{errors.passwordConfirmation.message}</div>
           )}
         </div>
         <div>

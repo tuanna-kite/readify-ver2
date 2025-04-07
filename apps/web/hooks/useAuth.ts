@@ -5,6 +5,9 @@ import { useRouter } from "next/navigation";
 import { Routes } from "@/lib/routes/routes";
 import { ApiRoutes } from "@/lib/routes/ApiRoutes";
 import { queryClient } from "@/context/QueryBuilder";
+import { ISignUpData } from '@/lib/apis/interfaces/auth';
+import toast from 'react-hot-toast';
+import { AxiosError } from "axios";
 
 export function useAuth() {
   const { setUser, signOut } = useAuthStore();
@@ -69,5 +72,47 @@ export function useAuth() {
     },
   });
 
-  return { signInMutation, signOutMutation, userQuery };
+  const sendEmailVerificationMutation = useMutation({
+    mutationFn: async () => {
+      await API_CLIENT.post(ApiRoutes.auth.sendEmailVerification);
+    },
+    onSuccess: async () => {
+      alert("Email verification sent");
+    },
+    onError: () => {
+      alert("Error sending email verification");
+    },
+  });
+
+  // ✅ Mutation for sign up
+  const signUpMutation = useMutation({
+    mutationFn: async (body: ISignUpData) => {
+       await API_CLIENT.post(ApiRoutes.auth.signUp, body);
+    },
+    onSuccess: async (res) => {
+      toast.success("Please check your email to verify your account");
+    },
+    onError: (error: AxiosError<{message: string}>) => {
+      toast.error(error.response?.data?.message || "Sign up failed");
+    },
+  });
+
+  const verificationEmail = useMutation({
+    mutationFn: async (token: string) => {
+      const response = await API_CLIENT.post(ApiRoutes.auth.verification, {
+        token: token
+      });
+      return response.data;
+    },
+    onSuccess: async (res) => {
+      toast.success("Verification successful");
+      await queryClient.invalidateQueries({ queryKey: ["user"] });
+      router.push(Routes.home); // ✅ Redirect after login
+    },
+    onError: (error: AxiosError<{message: string}>) => {
+      toast.error(error.response?.data?.message || "Sign up failed");
+    },
+  });
+
+  return { signInMutation, signOutMutation, userQuery, signUpMutation, verificationEmail };
 }

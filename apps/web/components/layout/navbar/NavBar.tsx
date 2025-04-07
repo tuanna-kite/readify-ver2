@@ -1,27 +1,23 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Routes } from "@/lib/routes/routes";
 import SignInPopup from "@/components/layout/navbar/SignInPopup";
 import SignUpPopup from "@/components/layout/navbar/SignUpPopup";
 import SearchPopup from "@/components/layout/navbar/SearchPopup";
-import NavLink from "@/components/layout/navbar/NavLink";
-import { useAuthStore } from "@/store/useAuthStore";
 import { useAuthContext } from "@/context/AuthProvider";
 import { Button } from "@/components/ui/button";
-import Image from 'next/image';
-import { ArrowDown2, CloseCircle, Flash } from 'iconsax-react';
-import { usePathname, useRouter } from 'next/navigation';
+import Image from "next/image";
+import { ArrowDown2, CloseCircle } from "iconsax-react";
+import { usePathname, useRouter } from "next/navigation";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown";
-import { DropdownMenuItem } from '@/components/ui/menu';
-import { isLaptop, isTablet } from '@/ultils';
+import { DropdownMenuItem } from "@/components/ui/menu";
+import { isLaptop } from "@/ultils";
 
 const NavbarRoutes: { name: string; path: string }[] = [
   { name: "Phổ biến nhất", path: Routes.product },
@@ -32,13 +28,13 @@ const NavbarRoutes: { name: string; path: string }[] = [
   { name: "Tiểu thuyết", path: Routes.product },
   { name: "Tôn giáo", path: Routes.product },
   { name: "Chữa lành", path: Routes.product },
-  { name: "Thể thao", path: Routes.product }
+  { name: "Thể thao", path: Routes.product },
 ];
 
 function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
-  const [scrolled, setScrolled] = useState(false)
+  const [scrolled, setScrolled] = useState(false);
   const { user, isAuthenticated, signOut } = useAuthContext();
   const [timeLeft, setTimeLeft] = useState(3300);
   const [isFlashSale, setIsFlashSale] = useState(pathname === Routes.home);
@@ -65,11 +61,11 @@ function Navbar() {
 
   const navigateToFlashSale = () => {
     router.push(Routes.flashSale);
-  }
+  };
 
   const handleNavigateToHome = () => {
     router.push(Routes.home);
-  }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -89,72 +85,105 @@ function Navbar() {
       return 64;
     }
     return 80;
-
-  }, [])
+  }, []);
 
   return (
     <div className="">
-      {
-        isFlashSale && (
-
-          <motion.div
-            className='bg-zinc-950 relative'>
-            <div onClick={() => setIsFlashSale(false)} className="cursor-pointer p-2 absolute right-2 lg:top-[50%] lg:translate-y-[-50%] top-2">
-              <CloseCircle size="20" color="#FFFFFF"/>
+      {isFlashSale && (
+        <motion.div className="bg-zinc-950 relative">
+          <div
+            onClick={() => setIsFlashSale(false)}
+            className="cursor-pointer p-2 absolute right-2 lg:top-[50%] lg:translate-y-[-50%] top-2"
+          >
+            <CloseCircle size="20" color="#FFFFFF" />
+          </div>
+          <div className="md:max-w-3xl max-w-sm lg:max-w-5xl xl:max-w-7xl mx-auto items-start lg:flex-row flex-col flex lg:items-center justify-between px-6 py-4.5">
+            <div
+              onClick={navigateToFlashSale}
+              className="cursor-pointer flex-col lg:flex-row flex gap-1"
+            >
+              <svg
+                className="hidden lg:block"
+                width="28"
+                height="28"
+                viewBox="0 0 28 28"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M20.895 12.5067H17.29V4.10667C17.29 2.14667 16.2283 1.75 14.9333 3.22L14 4.28167L6.10166 13.265C5.01666 14.49 5.47166 15.4933 7.105 15.4933H10.71V23.8933C10.71 25.8533 11.7717 26.25 13.0667 24.78L14 23.7183L21.8983 14.735C22.9833 13.51 22.5283 12.5067 20.895 12.5067Z"
+                  fill="#D2A96E"
+                />
+              </svg>
+              <span className="text-primary lg:text-lg text-base font-semibold">
+                FLASH SALE!
+              </span>
+              <span className="lg:text-lg text-white text-xs">
+                Mua ngay để nhận được ưu đãi trong thời gian có hạn
+              </span>
             </div>
-            <div className="md:max-w-3xl max-w-sm lg:max-w-5xl xl:max-w-7xl mx-auto items-start lg:flex-row flex-col flex lg:items-center justify-between px-6 py-4.5">
-              <div onClick={navigateToFlashSale} className="cursor-pointer flex-col lg:flex-row flex gap-1">
-                <svg className="hidden lg:block" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M20.895 12.5067H17.29V4.10667C17.29 2.14667 16.2283 1.75 14.9333 3.22L14 4.28167L6.10166 13.265C5.01666 14.49 5.47166 15.4933 7.105 15.4933H10.71V23.8933C10.71 25.8533 11.7717 26.25 13.0667 24.78L14 23.7183L21.8983 14.735C22.9833 13.51 22.5283 12.5067 20.895 12.5067Z" fill="#D2A96E"/>
-                </svg>
-                <span className="text-primary lg:text-lg text-base font-semibold">FLASH SALE!</span>
-                <span className="lg:text-lg text-white text-xs">Mua ngay để nhận được ưu đãi trong thời gian có hạn</span>
+            <div className="flex gap-2 items-center">
+              <span className="text-sm font-semibold text-white">
+                KẾT THÚC TRONG
+              </span>
+              <div className="h-8 w-10 flex items-center justify-center bg-zinc-800 rounded-lg p-1.5 text-xl text-primary font-semibold">
+                {String(hours).padStart(2, "0")}
               </div>
-              <div className="flex gap-2 items-center">
-                <span className="text-sm font-semibold text-white">KẾT THÚC TRONG</span>
-                <div className="h-8 w-10 flex items-center justify-center bg-zinc-800 rounded-lg p-1.5 text-xl text-primary font-semibold">
-                  {String(hours).padStart(2, "0")}
-                </div>
-                <div className="h-8 w-10 flex items-center justify-center bg-zinc-800 rounded-lg p-1.5 text-xl text-primary font-semibold">
-                  {String(minutes).padStart(2, "0")}
-                </div>
-                <div className="h-8 w-10 flex items-center justify-center bg-zinc-800 rounded-lg p-1.5 text-xl text-primary font-semibold">
-                  {String(seconds).padStart(2, "0")}
-                </div>
+              <div className="h-8 w-10 flex items-center justify-center bg-zinc-800 rounded-lg p-1.5 text-xl text-primary font-semibold">
+                {String(minutes).padStart(2, "0")}
+              </div>
+              <div className="h-8 w-10 flex items-center justify-center bg-zinc-800 rounded-lg p-1.5 text-xl text-primary font-semibold">
+                {String(seconds).padStart(2, "0")}
               </div>
             </div>
-          </motion.div>
-        )
-      }
+          </div>
+        </motion.div>
+      )}
       <motion.nav
         initial={{ y: -50, opacity: 0 }}
-        animate={{ y: (scrolled || !isFlashSale) ? 0 : renderHeightHeader(), opacity: 1 }}
+        animate={{
+          y: scrolled || !isFlashSale ? 0 : renderHeightHeader(),
+          opacity: 1,
+        }}
         transition={{ duration: 0.2 }}
         className={`fixed left-0 w-full z-50 transition-all duration-100 ease-in-out ${
-          scrolled ? "bg-white/85 backdrop-blur-sm top-0" : "bg-transparent top-8"
+          scrolled
+            ? "bg-white/85 backdrop-blur-sm top-0"
+            : "bg-transparent top-8"
         }`}
       >
         <div className="w-full py-2">
           <div className="flex justify-between items-center mx-auto md:max-w-3xl max-w-sm lg:max-w-5xl xl:max-w-7xl">
             {/* Nav Routes */}
             <div className="flex items-center space-x-8">
-              <Image src="/images/logo.png" alt="Logo" width={182} height={48} onClick={handleNavigateToHome} className="cursor-pointer"/>
+              <Image
+                src="/images/logo.png"
+                alt="Logo"
+                width={182}
+                height={48}
+                onClick={handleNavigateToHome}
+                className="cursor-pointer"
+              />
 
               <DropdownMenu>
                 <DropdownMenuTrigger className="hidden lg:block focus-visible:outline-none">
                   <div className="flex gap-2 items-center cursor-pointer">
                     <div>Sách điện tử</div>
-                    <ArrowDown2 size={16} color="#27272A"/>
+                    <ArrowDown2 size={16} color="#27272A" />
                   </div>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
                   align="start"
                   sideOffset={20}
                   alignOffset={-10}
-                  className="grid grid-cols-3 grid-rows-3 bg-white border-none">
+                  className="grid grid-cols-3 grid-rows-3 bg-white border-none"
+                >
                   {NavbarRoutes.map((route, index) => (
                     <DropdownMenuItem className="block">
-                      <Button variant="ghost" className="block w-full text-left text-normal text-text-primary font-normal hover:text-text-primary">
+                      <Button
+                        variant="ghost"
+                        className="block w-full text-left text-normal text-text-primary font-normal hover:text-text-primary"
+                      >
                         {route.name}
                       </Button>
                     </DropdownMenuItem>
@@ -174,7 +203,7 @@ function Navbar() {
                 <>
                   <SearchPopup />
                   <SignUpPopup />
-                  <SignInPopup asChild/>
+                  <SignInPopup asChild />
                 </>
               )}
             </div>

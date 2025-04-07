@@ -7,17 +7,16 @@ import {
   handleSuccessResponse,
 } from "@/lib/apis/utils/api-response.util";
 import { Env, EnvironmentType } from "@/config/environment";
+import { ApiRoutes } from '@/lib/routes/ApiRoutes';
 
 export async function POST(
   req: Request,
 ): Promise<NextResponse<INextApiResponse>> {
   try {
     const body = await req.json();
-
     // ✅ Send login request to backend (NestJS)
     const API = await getServerAxios();
-    const res = await API.post("/auth/sign-in", body);
-
+    const res = await API.post(ApiRoutes.auth.signIn, body);
     // ✅ Store tokens securely in HttpOnly cookies
     (await cookies()).set("accessToken", res.data.accessToken, {
       httpOnly: true,

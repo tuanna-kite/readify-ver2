@@ -11,14 +11,16 @@ import { Button } from "@/components/ui/button";
 import SignUpForm from "@/components/form/SignUpForm";
 import GoogleIcon from "@/components/icons/GoogleIcon";
 import OtpPopup from "@/components/layout/navbar/OtpPopup";
-import SignInPopup from '@/components/layout/navbar/SignInPopup';
+import { useAuth } from '@/hooks/useAuth';
 
 function SignUpPopup() {
   const [openOtp, setOpenOtp] = React.useState(false);
   const [open, setOpen] = useState(false);
   const [openSignIn, setOpenSignIn] = useState(false);
+
+
   const handleOpenOtp = () => {
-    setOpenOtp(true);
+    // setOpenOtp(true);
     setOpen(false);
   };
 
@@ -33,7 +35,7 @@ function SignUpPopup() {
         <DialogTrigger asChild>
           <Button variant="ghost">Đăng ký</Button>
         </DialogTrigger>
-        <DialogContent className="w-[440px]">
+        <DialogContent className="w-[440px] max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Đăng ký tài khoản</DialogTitle>
             <DialogDescription>
