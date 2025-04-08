@@ -94,6 +94,14 @@ export class VerificationsService {
     // Update user's email verification status
     await this.usersService.verifyEmail(user.id, user.email);
 
+    // Send welcome/verification email
+    await this.emailQueueService.addEmailToQueue(
+      user.email,
+      'Verify Your Email',
+      'welcome',
+      { email: user.email },
+    );
+
     return { message: 'Email successfully verified' };
   }
 }

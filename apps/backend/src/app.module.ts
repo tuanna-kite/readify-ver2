@@ -18,6 +18,7 @@ import { VerificationsModule } from './identity/verifications/verifications.modu
 import { OrdersModule } from './checkouts/orders/orders.module';
 import AppConfig from './configs/app.config';
 import DatabaseConfig from './configs/database.config';
+import RedisConfig from './configs/redis.config';
 import environmentValidation from './configs/environment.validation';
 import { LoggerModule } from './common/modules/logger/pino-logger.module';
 import { PromotionsModule } from './promotions/promotions.module';
@@ -31,7 +32,7 @@ const ENV = process.env.NODE_ENV;
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: ENV ? `.env.${ENV}` : '.env',
-      load: [AppConfig, DatabaseConfig],
+      load: [AppConfig, DatabaseConfig, RedisConfig],
       validationSchema: environmentValidation,
     }),
     TypeOrmModule.forRootAsync({

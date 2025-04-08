@@ -29,4 +29,15 @@ export type EnvironmentConfig = NodeJS.ProcessEnv & {
   AWS_CLOUDFRONT_URL: string;
   AWS_S3_ACCESS_KEY: string;
   AWS_S3_SECRET_KEY: string;
+
+  // Email Config
+  EMAIL_HOST: string;
+  EMAIL_PORT: string;
+  EMAIL_USERNAME: string;
+  EMAIL_PASSWORD: string;
+
+  // Redis Config
+  REDIS_HOST: string;
+  REDIS_PORT: string;
+  REDIS_PASSWORD?: string;
 };
