@@ -90,17 +90,7 @@ export class UsersService {
     });
 
     try {
-      const savedUser = await this.usersRepository.save(newUser);
-
-      // Send welcome/verification email
-      await this.emailQueueService.addEmailToQueue(
-        savedUser.email,
-        'Verify Your Email',
-        'welcome',
-        { email: savedUser.email },
-      );
-
-      return savedUser;
+      return await this.usersRepository.save(newUser);
     } catch (err) {
       throw new RequestTimeoutException(err);
     }

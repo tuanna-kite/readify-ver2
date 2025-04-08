@@ -44,6 +44,7 @@ const environmentValidation = Joi.object({
   // Redis Config
   REDIS_HOST: Joi.string().required(),
   REDIS_PORT: Joi.string().required(),
+  REDIS_PASSWORD: Joi.string().optional(),
 });
 
 export default environmentValidation;

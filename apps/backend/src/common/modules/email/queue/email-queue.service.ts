@@ -10,7 +10,8 @@ import AppConfig from '../../../../configs/app.config';
 @Injectable()
 export class EmailQueueService {
   constructor(
-    @InjectQueue('email-queue') private readonly emailQueue: Queue,
+    @InjectQueue('email-queue')
+    private readonly emailQueue: Queue,
     private readonly jwtService: JwtService,
     @Inject(JwtConfig.KEY)
     private readonly jwtConfig: ConfigType<typeof JwtConfig>,
