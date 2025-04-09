@@ -1,4 +1,13 @@
-import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpStatus,
+  Param,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { AuthorsService } from './providers/authors.service';
 import { CreateAuthorDto } from './dto/create-author.dto';
 import { Author } from './entities/author.entity';
@@ -9,8 +18,12 @@ import {
   ApiParam,
   ApiBody,
   ApiBearerAuth,
+  ApiQuery,
 } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../../identity/auth/guards/jwt-auth.guard';
+import { PaginationOptionsDto } from '../../common/dto/pagination-options.dto';
+import { IPaginationResult } from '../../common/interfaces/pagination-result.interface';
+import { FilterAuthorDto } from './dto/filter-author.dto';
 
 @ApiTags('Authors')
 @Controller('authors')
@@ -55,31 +68,54 @@ export class AuthorsController {
   }
 
   /**
-   * Get all authors (with optional filtering in the future)
+   * Retrieves a paginated list of authors
+   *
+   * @param paginationDto - Pagination parameters
+   * @param filterDto - Filter criteria
+   * @returns Paginated result containing authors and metadata
    */
-  @Get()
-  @ApiOperation({ summary: 'Get all authors' })
+  @Get('paginate')
+  @ApiOperation({
+    summary: 'Get paginated authors',
+    description:
+      'Retrieves a paginated list of authors with filtering options.',
+  })
+  @ApiQuery({
+    name: 'page',
+    required: false,
+    description: 'Page number (starts from 1)',
+    type: Number,
+  })
+  @ApiQuery({
+    name: 'limit',
+    required: false,
+    description: 'Items per page',
+    type: Number,
+  })
   @ApiResponse({
-    status: 200,
-    description: 'List of authors',
+    status: HttpStatus.OK,
+    description: 'Paginated list of authors',
     schema: {
-      example: {
-        status: 'success',
-        message: 'Authors retrieved successfully',
-        data: [
-          {
-            id: 'uuid',
-            name: 'George Orwell',
-            slug: 'george-orwell',
-            introduction: 'Author of 1984 and Animal Farm',
-          },
-        ],
+      properties: {
+        items: {
+          type: 'array',
+          items: { $ref: '#/components/schemas/Author' },
+        },
+        total: { type: 'number' },
+        page: { type: 'number' },
+        limit: { type: 'number' },
+        totalPages: { type: 'number' },
+        hasNextPage: { type: 'boolean' },
+        hasPreviousPage: { type: 'boolean' },
       },
     },
   })
-  async getAll(): Promise<Author[]> {
-    // TODO: Future enhancement: add filters, pagination, etc.
-    return this.authorsService.findAll(); // Placeholder or call service when ready
+  async paginate(
+    @Query() paginationDto: PaginationOptionsDto,
+    @Query() filterDto: FilterAuthorDto,
+  ): Promise<IPaginationResult<Author>> {
+    const { page = 1, limit = 10 } = paginationDto;
+    return this.authorsService.paginate({ page, limit }, filterDto);
   }
 
   /**
