@@ -47,8 +47,6 @@ export class SignInProvider {
     }
 
     if (!user.emailVerified) {
-      await this.emailVerificationProvider.sendEmailVerification(user);
-
       throw new ForbiddenException(
         'Email not verified. A verification email has been resent.',
       );

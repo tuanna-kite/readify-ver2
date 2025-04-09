@@ -3,4 +3,6 @@ export enum EProductLabel {
   NEW = 'new',
   TRENDING = 'trending',
   EXCLUSIVE = 'exclusive',
+  BEST_SELLER = 'best_seller',
+  POPULAR = 'popular',
 }

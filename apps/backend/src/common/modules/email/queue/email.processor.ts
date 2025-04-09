@@ -1,10 +1,14 @@
 import { Process, Processor } from '@nestjs/bull';
 import { Job } from 'bull';
 import { EmailService } from '../providers/email.service';
+import { PinoLoggerService } from '../../logger/pino-logger.service';
 
 @Processor('email-queue')
 export class EmailProcessor {
-  constructor(private readonly emailService: EmailService) {}
+  constructor(
+    private readonly logger: PinoLoggerService,
+    private readonly emailService: EmailService,
+  ) {}
 
   @Process('send-email')
   async handleEmailJob(
@@ -16,6 +20,12 @@ export class EmailProcessor {
     }>,
   ) {
     const { to, subject, template, context } = job.data;
-    await this.emailService.sendEmail(to, subject, template, context);
+    const res = await this.emailService.sendEmail(
+      to,
+      subject,
+      template,
+      context,
+    );
+    this.logger.debug(JSON.stringify(res))
   }
 }

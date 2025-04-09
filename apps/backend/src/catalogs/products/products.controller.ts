@@ -29,6 +29,8 @@ import { FilterProductDto } from './dto/filter-product.dto';
 import { PaginationOptionsDto } from '../../common/dto/pagination-options.dto';
 import { IPaginationResult } from '../../common/interfaces/pagination-result.interface';
 import { UpdateProductDto } from './dto/update-product.dto';
+import { EProductLabel } from './enums/product-label.enum';
+import { ESortOrder } from '../../common/enums/sort-order.enum';
 
 /**
  * Controller responsible for handling product-related endpoints
@@ -233,6 +235,136 @@ export class ProductsController {
     @Query() paginationDto: PaginationOptionsDto,
     @Query() filterDto: FilterProductDto,
   ): Promise<IPaginationResult<Product>> {
+    const { page = 1, limit = 10 } = paginationDto;
+    return this.productsService.paginate({ page, limit }, filterDto);
+  }
+
+  /**
+   * Retrieves trending products
+   *
+   * @returns Array of trending products
+   */
+  @Get('trending')
+  @ApiOperation({
+    summary: 'Get trending products',
+    description:
+      'Retrieves a list of trending products based on current popularity.',
+  })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    description: 'List of trending products',
+    type: [Product],
+  })
+  async getTrending(
+    @Query() paginationDto: PaginationOptionsDto,
+    @Query() filterDto: FilterProductDto,
+  ): Promise<IPaginationResult<Product>> {
+    // TODO: productsService.getTrending
+    filterDto.label = EProductLabel.TRENDING;
+    const { page = 1, limit = 10 } = paginationDto;
+    return this.productsService.paginate({ page, limit }, filterDto);
+  }
+
+  /**
+   * Retrieves best-selling products
+   *
+   * @returns Array of best-selling products
+   */
+  @Get('best-sellers')
+  @ApiOperation({
+    summary: 'Get best-selling products',
+    description:
+      'Retrieves a list of best-selling products based on sales data.',
+  })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    description: 'List of best-selling products',
+    type: [Product],
+  })
+  async getBestSellers(
+    @Query() paginationDto: PaginationOptionsDto,
+    @Query() filterDto: FilterProductDto,
+  ): Promise<IPaginationResult<Product>> {
+    // TODO: productsService.getBestSellers
+    filterDto.label = EProductLabel.BEST_SELLER;
+    const { page = 1, limit = 10 } = paginationDto;
+    return this.productsService.paginate({ page, limit }, filterDto);
+  }
+
+  /**
+   * Retrieves newly released products
+   *
+   * @returns Array of new release products
+   */
+  @Get('new-releases')
+  @ApiOperation({
+    summary: 'Get newly released products',
+    description:
+      'Retrieves a list of newly released products sorted by publication date.',
+  })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    description: 'List of new release products',
+    type: [Product],
+  })
+  async getNewReleases(
+    @Query() paginationDto: PaginationOptionsDto,
+    @Query() filterDto: FilterProductDto,
+  ): Promise<IPaginationResult<Product>> {
+    // TODO: productsService.getNewReleases
+    filterDto.sortBy ='createdAt';
+    filterDto.sortOrder = ESortOrder.DESC;
+    const { page = 1, limit = 10 } = paginationDto;
+    return this.productsService.paginate({ page, limit }, filterDto);
+  }
+
+  /**
+   *  Retrieves popularity of products
+   *
+   *  @returns Array of products sorted by popularity
+   */
+  @Get('popular')
+  @ApiOperation({
+    summary: 'Get popular products',
+    description:
+      'Retrieves a list of popular products based on user interactions.',
+  })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    description: 'List of popular products',
+    type: [Product],
+  })
+  async getPopular(
+    @Query() paginationDto: PaginationOptionsDto,
+    @Query() filterDto: FilterProductDto,
+  ): Promise<IPaginationResult<Product>> {
+    // TODO: productsService.getNewReleases()
+    filterDto.label = EProductLabel.POPULAR;
+    const { page = 1, limit = 10 } = paginationDto;
+    return this.productsService.paginate({ page, limit }, filterDto);
+  }
+
+  /**
+   * Retrieves recommended products for a user
+   *
+   * @returns Array of recommended products
+   */
+  @Get('recommended')
+  @ApiOperation({
+    summary: 'Get recommended products',
+    description:
+      'Retrieves a list of recommended products based on user preferences.',
+  })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    description: 'List of recommended products',
+    type: [Product],
+  })
+  async getRecommended(
+    @Query() paginationDto: PaginationOptionsDto,
+    @Query() filterDto: FilterProductDto,
+  ): Promise<IPaginationResult<Product>> {
+    // TODO: productsService.getRecommended()
     const { page = 1, limit = 10 } = paginationDto;
     return this.productsService.paginate({ page, limit }, filterDto);
   }
@@ -559,69 +691,6 @@ export class ProductsController {
   })
   async findByTag(@Param('tagId') tagId: string): Promise<Product[]> {
     return this.productsService.findByTag(tagId);
-  }
-
-  /**
-   * Retrieves trending products
-   *
-   * @returns Array of trending products
-   */
-  @Get('trending')
-  @ApiOperation({
-    summary: 'Get trending products',
-    description:
-      'Retrieves a list of trending products based on current popularity.',
-  })
-  @ApiResponse({
-    status: HttpStatus.OK,
-    description: 'List of trending products',
-    type: [Product],
-  })
-  async getTrending(): Promise<Product[]> {
-    // TODO: productsService.getTrending
-    return this.productsService.findAll();
-  }
-
-  /**
-   * Retrieves best-selling products
-   *
-   * @returns Array of best-selling products
-   */
-  @Get('best-sellers')
-  @ApiOperation({
-    summary: 'Get best-selling products',
-    description:
-      'Retrieves a list of best-selling products based on sales data.',
-  })
-  @ApiResponse({
-    status: HttpStatus.OK,
-    description: 'List of best-selling products',
-    type: [Product],
-  })
-  async getBestSellers(): Promise<Product[]> {
-    // TODO: productsService.getBestSellers
-    return this.productsService.findAll();
-  }
-
-  /**
-   * Retrieves newly released products
-   *
-   * @returns Array of new release products
-   */
-  @Get('new-releases')
-  @ApiOperation({
-    summary: 'Get newly released products',
-    description:
-      'Retrieves a list of newly released products sorted by publication date.',
-  })
-  @ApiResponse({
-    status: HttpStatus.OK,
-    description: 'List of new release products',
-    type: [Product],
-  })
-  async getNewReleases(): Promise<Product[]> {
-    // TODO: productsService.getNewReleases()
-    return this.productsService.findAll();
   }
 
   /**

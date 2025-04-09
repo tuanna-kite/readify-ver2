@@ -10,8 +10,8 @@ export class EmailService {
     subject: string,
     template: string,
     context: Record<string, any>,
-  ): Promise<void> {
-    await this.mailerService.sendMail({
+  ): Promise<any> {
+    return await this.mailerService.sendMail({
       to,
       subject,
       template,
