@@ -3,6 +3,8 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
+import { useVerification } from "@/hooks/useVerification"
+import { useSearchParams } from "next/navigation"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -16,14 +18,25 @@ import {
 } from "@/components/ui/form"
 import React from 'react';
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input';
+import { useRouter } from "next/navigation";
+import { Routes } from "@/lib/routes/routes";
 
 const OtpSchema = z.object({
   pin: z.string().min(6, {
-    message: "Your one-time password must be 6 characters.",
+    message: "Mã OTP phải có 6 ký tự.",
   }),
 })
 
-export function OtpForm() {
+type IOtpFormProps = {
+  email: string;
+  onOpenChange: (open: boolean) => void;
+}
+
+export function OtpForm({email, onOpenChange}: IOtpFormProps) {
+  const router = useRouter();
+
+  const { verifyOtpMutation, sendOtpMutation } = useVerification();
+  
   const form = useForm<z.infer<typeof OtpSchema>>({
     resolver: zodResolver(OtpSchema),
     defaultValues: {
@@ -31,16 +44,22 @@ export function OtpForm() {
     },
   })
 
-  function onSubmit(data: z.infer<typeof OtpSchema>) {
-    // toast({
-    //   title: "You submitted the following values:",
-    //   description: (
-    //     <pre className="mt-2 w-[340px] rounded-md bg-slate-950 p-4">
-    //       <code className="text-white">{JSON.stringify(data, null, 2)}</code>
-    //     </pre>
-    //   ),
-    // })
+  const handleResendOtp = () => {
+    sendOtpMutation.mutate(email);
   }
+
+  function onSubmit(data: z.infer<typeof OtpSchema>) {
+    verifyOtpMutation.mutate(
+      { email, otp: data.pin },
+      {
+        onSuccess: () => {
+          onOpenChange(false);
+        }
+      }
+    );
+  }
+
+
 
   return (
     <Form {...form}>
@@ -67,11 +86,13 @@ export function OtpForm() {
           )}
         />
         <div>
-          <Button className="w-full" type="submit">Tiếp tục</Button>
+          <Button className="w-full" type="submit" disabled={verifyOtpMutation.isPending}>
+            {verifyOtpMutation.isPending ? "Đang xử lý..." : "Tiếp tục"}
+          </Button>
         </div>
         <p className="text-sm text-text-secondary text-center font-light">
           Nếu bạn gặp sự cố hoặc không nhận được mã, vui lòng{" "}
-          <a className="underline">gửi lại mã</a>
+          <a onClick={handleResendOtp} className="underline cursor-pointer">gửi lại mã</a>
         </p>
       </form>
     </Form>

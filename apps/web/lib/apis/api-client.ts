@@ -33,7 +33,6 @@ const API_CLIENT = axios.create({
 // ✅ Automatically handle errors
 API_CLIENT.interceptors.response.use(
   (response) => {
-    console.log("response.data---", response)
     return response.data;
   },
   (error) => {

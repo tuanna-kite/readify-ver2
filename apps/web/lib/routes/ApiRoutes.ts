@@ -8,6 +8,11 @@ export class ApiRoutes {
     refresh: "/auth/refresh-token",
   };
 
+  static verification = {
+    sendOtp: "/verification/send-otp",
+    verifyOtp: "/verification/verify-otp",
+  }
+
   static products = {
     products: "/products",
     bestSellers: "/products/best-sellers",

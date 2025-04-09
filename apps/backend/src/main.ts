@@ -31,7 +31,11 @@ async function bootstrap() {
     }),
   );
 
-  app.enableCors();
+  app.enableCors({
+    origin: ['http://localhost:3000', 'http://127.0.0.1:3000'], // Cho phép cả localhost và 127.0.0.1
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+    credentials: true, // Nếu dùng cookie, JWT trong header
+  });
 
   // ✅ Setup Swagger
   const port = parseInt(process.env.PORT ?? '3001', 10);

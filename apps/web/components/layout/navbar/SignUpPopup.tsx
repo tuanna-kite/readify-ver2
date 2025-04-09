@@ -17,11 +17,13 @@ function SignUpPopup() {
   const [openOtp, setOpenOtp] = React.useState(false);
   const [open, setOpen] = useState(false);
   const [openSignIn, setOpenSignIn] = useState(false);
+  const [email, setEmail] = useState("");
 
 
-  const handleOpenOtp = () => {
-    // setOpenOtp(true);
+  const handleOpenOtp = (mail: string) => {
+    setOpenOtp(true);
     setOpen(false);
+    setEmail(mail);
   };
 
   const handleOpenSignIn = () => {
@@ -43,7 +45,7 @@ function SignUpPopup() {
             </DialogDescription>
           </DialogHeader>
 
-          <SignUpForm submit={handleOpenOtp} />
+          <SignUpForm submit={(email) => handleOpenOtp(email)} />
 
           <div className="text-disabled text-sm text-center">Hoặc</div>
 
@@ -52,7 +54,7 @@ function SignUpPopup() {
           </Button>
 
           <p className="text-sm text-text-secondary text-center font-light">
-            Bằng việc nhấn “Đăng ký”, bạn đã đọc và đồng ý với{" "}
+            Bằng việc nhấn "Đăng ký", bạn đã đọc và đồng ý với{" "}
             <strong className="font-bold">điều kiện</strong> và{" "}
             <strong className="font-bold">điều khoản</strong> của Readify
           </p>
@@ -64,7 +66,7 @@ function SignUpPopup() {
         </DialogContent>
       </Dialog>
 
-      <OtpPopup open={openOtp} onOpenChange={setOpenOtp} />
+      <OtpPopup open={openOtp} onOpenChange={setOpenOtp} email={email}/>
       {/*<SignInPopup open={openSignIn} onOpenChange={setOpenSignIn} asChild={false}/>*/}
     </>
   );

@@ -6,10 +6,12 @@ import { SubmitHandler, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAuth } from '@/hooks/useAuth';
 import { z } from 'zod';
-import { ISignUpData } from '@/lib/apis/interfaces/auth';
+import { ISignUpData, ISignUpResponse } from '@/lib/apis/interfaces/auth';
 import toast from 'react-hot-toast';
 import { useMutation } from '@tanstack/react-query';
 import { POST } from '@/app/api/auth/sign-up/route';
+import { useVerification } from '@/hooks/useVerification';
+import { data } from 'autoprefixer';
 
 const SignUpSchema = z.object({
   email: z.string().email({ message: "Email không hợp lệ" }),
@@ -29,7 +31,7 @@ const SignUpSchema = z.object({
 
 type FormFields = z.infer<typeof SignUpSchema>;
 
-function SignUpForm({submit}: {submit: () => void}) {
+function SignUpForm({submit}: {submit: (email: string) => void}) {
   const {
     register,
     handleSubmit,
@@ -46,10 +48,17 @@ function SignUpForm({submit}: {submit: () => void}) {
   });
 
   const { signUpMutation } = useAuth();
+  const { sendOtpMutation } = useVerification();
 
   const onSubmit: SubmitHandler<FormFields> = (data: ISignUpData) => {
-    signUpMutation.mutate(data);
-    // submit();
+    signUpMutation.mutate(data, {
+      onSuccess: (res) => {
+        // Send OTP
+        sendOtpMutation.mutate(res.email);
+        // Chuyển đến trang OTP với email
+        submit(res.email);
+      }
+    });
   };
 
   return (
