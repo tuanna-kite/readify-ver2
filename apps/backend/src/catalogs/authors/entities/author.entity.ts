@@ -7,6 +7,9 @@ export class Author extends BaseCatalogEntity {
   @Column({ type: 'varchar', nullable: false, length: 512 })
   name: string;
 
+  @Column({ type: 'varchar', nullable: true, length: 512 })
+  image?: string;
+
   @OneToMany(() => Product, (product) => product.author, {
     onDelete: 'SET NULL',
   })

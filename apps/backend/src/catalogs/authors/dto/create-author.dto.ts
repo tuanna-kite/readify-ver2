@@ -22,6 +22,16 @@ export class CreateAuthorDto extends BaseCatalogCreateDto {
   @IsString()
   @IsNotEmpty()
   name: string;
+  /**
+   * Optional URL of the author's image.
+   */
+  @ApiPropertyOptional({
+    description: 'URL of the author’s image (optional)',
+    example: 'https://example.com/image.jpg',
+  })
+  @IsOptional()
+  @IsUrl()
+  image?: string;
 
   /**
    * Short introduction or biography of the author.

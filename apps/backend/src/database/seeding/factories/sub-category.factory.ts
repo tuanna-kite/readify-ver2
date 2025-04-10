@@ -18,6 +18,6 @@ export const subCategoryFactory = async (
 
   category.name = faker.commerce.department();
   category.slug = await generateUniqueSlug(category.name, categoryRepository);
-  category.parentCategory = parent;
+  category.parent = parent;
   return category;
 };

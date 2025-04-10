@@ -50,6 +50,7 @@ export class AuthorsController {
         data: {
           id: 'uuid',
           name: 'J.K. Rowling',
+          image: 'https://example.com/image.jpg',
           slug: 'jk-rowling',
           introduction: 'Author of the Harry Potter series',
           email: 'jk@example.com',
@@ -136,6 +137,7 @@ export class AuthorsController {
         data: {
           id: 'uuid',
           name: 'J.R.R. Tolkien',
+          image: 'https://example.com/image.jpg',
           slug: 'jrr-tolkien',
           introduction: 'Author of The Lord of the Rings',
         },
