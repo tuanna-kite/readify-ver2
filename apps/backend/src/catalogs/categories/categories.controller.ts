@@ -1,15 +1,19 @@
-import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, HttpStatus, Param, Post, Query, UseGuards } from '@nestjs/common';
 import {
   ApiTags,
   ApiOperation,
   ApiResponse,
   ApiBody,
   ApiParam,
-  ApiBearerAuth,
+  ApiBearerAuth, ApiQuery,
 } from '@nestjs/swagger';
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { CategoriesService } from './providers/categories.service';
 import { JwtAuthGuard } from '../../identity/auth/guards/jwt-auth.guard';
+import { PaginationOptionsDto } from '../../common/dto/pagination-options.dto';
+import { IPaginationResult } from '../../common/interfaces/pagination-result.interface';
+import { FilterCategoryDto } from './dto/filter-category.dto';
+import { Category } from './entites/category.entity';
 
 @ApiTags('Categories')
 @Controller('categories')
@@ -43,6 +47,57 @@ export class CategoriesController {
   @ApiResponse({ status: 409, description: 'Category already exists' })
   create(@Body() createCategoryDto: CreateCategoryDto) {
     return this.categoriesService.createOne(createCategoryDto);
+  }
+
+  /**
+   * Retrieves a paginated list of categories
+   *
+   * @param paginationDto - Pagination parameters
+   * @param filterDto - Filter criteria
+   * @returns Paginated result containing categories and metadata
+   */
+  @Get('paginate')
+  @ApiOperation({
+    summary: 'Get paginated categories',
+    description:
+      'Retrieves a paginated list of categories with filtering options.',
+  })
+  @ApiQuery({
+    name: 'page',
+    required: false,
+    description: 'Page number (starts from 1)',
+    type: Number,
+  })
+  @ApiQuery({
+    name: 'limit',
+    required: false,
+    description: 'Items per page',
+    type: Number,
+  })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    description: 'Paginated list of categories',
+    schema: {
+      properties: {
+        items: {
+          type: 'array',
+          items: { $ref: '#/components/schemas/Categories' },
+        },
+        total: { type: 'number' },
+        page: { type: 'number' },
+        limit: { type: 'number' },
+        totalPages: { type: 'number' },
+        hasNextPage: { type: 'boolean' },
+        hasPreviousPage: { type: 'boolean' },
+      },
+    },
+  })
+  async paginate(
+    @Query() paginationDto: PaginationOptionsDto,
+    @Query() filterDto: FilterCategoryDto,
+  ): Promise<IPaginationResult<Category>> {
+    const { page = 1, limit = 10 } = paginationDto;
+    return this.categoriesService.paginate({ page, limit }, filterDto);
   }
 
   /**
