@@ -10,6 +10,10 @@ export function setupSwagger(app: INestApplication, port: number = 3001): void {
     // .setContact('Readify Team', 'https://readify.com', 'support@readify.com') // ✅ Contact info
     .setLicense('MIT', 'https://opensource.org/licenses/MIT') // ✅ License info
     .addServer(`http://localhost:${port}`, 'Local Development') // ✅ Server definition
+    .addServer(
+      `${process.env.DOMAIN ? process.env.DOMAIN : `http://localhost:${port}`}`,
+      'Development API',
+    ) // ✅ Development API URL
     // .addServer('https://api.readify.com', 'Production API') // ✅ Production API URL
     .build();
 
@@ -21,5 +25,5 @@ export function setupSwagger(app: INestApplication, port: number = 3001): void {
     customSiteTitle: 'Readify API Documentation',
   });
 
-  console.log('📄 Swagger Docs available at http://localhost:3001/api/docs');
+  console.log(`📄 Swagger Docs available at http://localhost:${port}/docs`);
 }
