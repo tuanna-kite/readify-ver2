@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, MoveRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -13,14 +13,48 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import { isMobile } from '@/ultils';
+import { isMobile, isTablet } from '@/ultils';
 import Image from 'next/image';
+import { useAuthors } from '@/hooks/useAuthors';
+import { IRequestParams } from '@/lib/apis/interfaces/auth';
 
 function Authors() {
   const [api, setApi] = React.useState<CarouselApi>();
   const [current, setCurrent] = React.useState(0);
   const [count, setCount] = React.useState(0);
+  const [itemsPerPage, setItemsPerPage] = useState(6);
+  const [currentPage, setCurrentPage] = useState(1);
 
+
+  const params: IRequestParams = {
+    page: currentPage,
+    limit: itemsPerPage
+  };
+
+  const { data: authorsData, isLoading } = useAuthors().getAuthors(params);
+
+  const profiles = authorsData?.items || [];
+
+
+  useEffect(() => {
+    const handleResize = () => {
+      // Điều chỉnh số lượng item dựa trên kích thước màn hình
+      if (isMobile() || isTablet()) {
+        setItemsPerPage(4);
+      } else {
+        setItemsPerPage(6);
+      }
+    };
+
+    // Khởi tạo ban đầu
+    handleResize();
+
+    // Thêm event listener
+    window.addEventListener('resize', handleResize);
+
+    // Cleanup
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   React.useEffect(() => {
     if (!api) {
@@ -30,41 +64,9 @@ function Authors() {
     setCurrent(api.selectedScrollSnap() + 1);
     api.on("select", () => {
       setCurrent(api.selectedScrollSnap() + 1);
+      setCurrentPage(api.selectedScrollSnap() + 1);
     });
   }, [api]);
-
-  const profiles = [
-    {
-      id: 1,
-      name: "Jocelyn Vetrovs",
-      image: "/images/books/book1.jpeg", // Replace with your images
-    },
-    {
-      id: 2,
-      name: "Cristofer Gouse",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 3,
-      name: "Adison Saris",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 4,
-      name: "Kaylynn Lipshutz",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 5,
-      name: "Hanna Baptista",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 6,
-      name: "Jaylon Baptista",
-      image: "/images/books/book1.jpeg",
-    },
-  ];
 
   return (
     <div className="md:py-16 py-8">

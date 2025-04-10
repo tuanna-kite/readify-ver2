@@ -18,5 +18,10 @@ export class ApiRoutes {
     bestSellers: "/products/best-sellers",
   }
 
+  static author = {
+    authors: "/authors",
+    authorsPaginate: '/authors/paginate',
+  }
+
   // Dynamic routes using methods
 }

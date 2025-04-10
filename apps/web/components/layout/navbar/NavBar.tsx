@@ -9,7 +9,7 @@ import SearchPopup from "@/components/layout/navbar/SearchPopup";
 import { useAuthContext } from "@/context/AuthProvider";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { ArrowDown2, CloseCircle } from "iconsax-react";
+import { ArrowDown2, CloseCircle, Heart } from "iconsax-react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   DropdownMenu,
@@ -196,8 +196,18 @@ function Navbar() {
             <div className="flex space-x-6 items-center">
               {isAuthenticated ? (
                 <div className="flex items-center space-x-4">
-                  <p>{user.email}</p>
-                  <Button onClick={signOut}>Logout</Button>
+                  <SearchPopup />
+                  {/*<Heart*/}
+                  {/*  size="32"*/}
+                  {/*  color="#FF8A65"*/}
+                  {/*/>*/}
+                  <Image
+                    src={user.avatarUrl || "/images/avatar-author.png"} // Đường dẫn đến avatar
+                    alt="Avatar"
+                    width={40}
+                    height={40}
+                    className="rounded-full"
+                  />
                 </div>
               ) : (
                 <>

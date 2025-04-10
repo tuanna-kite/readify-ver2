@@ -18,3 +18,27 @@ export interface ISignUpResponse {
   emailVerified: boolean
   role: string
 }
+
+export interface IDataWithPagination<T> {
+  meta: IPaginationMeta;
+  items: T;
+}
+
+export interface IPaginationMeta {
+  limit: number
+  total: number
+  page: number
+  totalPages: number
+  hasNextPage: boolean
+  hasPreviousPage: boolean
+}
+
+export interface IRequestParams {
+  page: number;
+  limit: number;
+  sortBy?: string;
+  sortOrder?: 'DESC' | 'ASC';
+  search?: string;
+  slug?: string;
+}
+

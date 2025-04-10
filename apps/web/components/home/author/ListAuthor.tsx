@@ -9,12 +9,22 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { isMobile, isTablet } from '@/ultils';
+import { useAuthors } from '@/hooks/useAuthors';
+import { IRequestParams } from '@/lib/apis/interfaces/auth';
 
 interface IListAuthorProps {}
 
 function ListAuthor({}: IListAuthorProps) {
   const [value, setValue] = useState("1");
   const [itemsPerPage, setItemsPerPage] = useState(12);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const params: IRequestParams = {
+    page: currentPage,
+    limit: itemsPerPage
+  };
+
+  const { data: authorsData, isLoading } = useAuthors().getAuthors(params);
 
   useEffect(() => {
     const handleResize = () => {
@@ -36,121 +46,6 @@ function ListAuthor({}: IListAuthorProps) {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const profiles = [
-    {
-      id: 1,
-      name: "Jocelyn Vetrovs",
-      image: "/images/books/book1.jpeg", // Replace with your images
-    },
-    {
-      id: 2,
-      name: "Cristofer Gouse",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 3,
-      name: "Adison Saris",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 4,
-      name: "Kaylynn Lipshutz",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 5,
-      name: "Hanna Baptista",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 6,
-      name: "Jaylon Baptista",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 1,
-      name: "Jocelyn Vetrovs",
-      image: "/images/books/book1.jpeg", // Replace with your images
-    },
-    {
-      id: 2,
-      name: "Cristofer Gouse",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 3,
-      name: "Adison Saris",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 4,
-      name: "Kaylynn Lipshutz",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 5,
-      name: "Hanna Baptista",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 6,
-      name: "Jaylon Baptista",
-      image: "/images/books/book1.jpeg",
-    },
-
-    {
-      id: 2,
-      name: "Cristofer Gouse",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 3,
-      name: "Adison Saris",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 4,
-      name: "Kaylynn Lipshutz",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 5,
-      name: "Hanna Baptista",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 6,
-      name: "Jaylon Baptista",
-      image: "/images/books/book1.jpeg",
-    },
-
-    {
-      id: 2,
-      name: "Cristofer Gouse",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 3,
-      name: "Adison Saris",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 4,
-      name: "Kaylynn Lipshutz",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 5,
-      name: "Hanna Baptista",
-      image: "/images/books/book1.jpeg",
-    },
-    {
-      id: 6,
-      name: "Jaylon Baptista",
-      image: "/images/books/book1.jpeg",
-    },
-  ];
-
   const [api, setApi] = React.useState<CarouselApi>();
   const [current, setCurrent] = React.useState(0);
   const [count, setCount] = React.useState(0);
@@ -163,8 +58,15 @@ function ListAuthor({}: IListAuthorProps) {
     setCurrent(api.selectedScrollSnap() + 1);
     api.on("select", () => {
       setCurrent(api.selectedScrollSnap() + 1);
+      setCurrentPage(api.selectedScrollSnap() + 1);
     });
   }, [api]);
+
+  if (isLoading) {
+    return <div>Đang tải...</div>;
+  }
+
+  const profiles = authorsData?.items || [];
 
   return (
     <div className="w-full">
@@ -186,11 +88,11 @@ function ListAuthor({}: IListAuthorProps) {
                 <CarouselItem key={rowIndex} className="basis-full">
                   <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
                     {currentProfiles.map((profile, index) => (
-                      <div className="flex flex-col items-center">
+                      <div key={profile.id} className="flex flex-col items-center">
                         <img
-                          src={profile.image}
+                          src={profile.image || "/images/books/book1.jpeg"}
                           alt={profile.name}
-                          className="w-full  aspect-square object-cover rounded-3xl shadow-md"
+                          className="w-full aspect-square object-cover rounded-3xl shadow-md"
                         />
                         <p className="mt-4 font-semibold text-base">
                           {profile.name}
@@ -204,7 +106,7 @@ function ListAuthor({}: IListAuthorProps) {
           )}
         </CarouselContent>
 
-        <CarouselPrevious className=" rounded-lg left-[calc(50%-4rem)] border-0 top-[calc(100%+28px)]" />
+        <CarouselPrevious className="rounded-lg left-[calc(50%-4rem)] border-0 top-[calc(100%+28px)]" />
         <CarouselNext className="rounded-lg right-[calc(50%-4rem)] border-0 top-[calc(100%+28px)]" />
       </Carousel>
       <div className="mt-4 text-center text-base">
