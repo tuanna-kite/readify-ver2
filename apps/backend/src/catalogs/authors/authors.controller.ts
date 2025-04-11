@@ -124,7 +124,7 @@ export class AuthorsController {
    * @param slug - Unique slug identifier
    * @returns The Author entity
    */
-  @Get(':slug')
+  @Get('slug/:slug')
   @ApiOperation({ summary: 'Get author by slug' })
   @ApiParam({ name: 'slug', description: 'Author slug' })
   @ApiResponse({

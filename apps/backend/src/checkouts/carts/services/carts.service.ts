@@ -13,7 +13,7 @@ import { ProductsService } from '../../../catalogs/products/providers/products.s
 import { SeriesService } from '../../../catalogs/series/providers/series.service';
 import { BundlesService } from '../../../catalogs/bundles/providers/bundles.service';
 import { Product } from '../../../catalogs/products/entities/product.entity';
-import { Bundle } from '../../../catalogs/bundles/entites/bundle.entity';
+import { Bundle } from '../../../catalogs/bundles/entities/bundle.entity';
 import { Series } from '../../../catalogs/series/entities/series.entity';
 import { CartRepository } from '../repositories/cart.repository';
 import { UpdateCartItemDto } from '../dto/update-cart-item.dto';

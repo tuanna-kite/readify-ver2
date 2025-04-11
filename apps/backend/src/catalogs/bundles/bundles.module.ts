@@ -1,7 +1,7 @@
 import { forwardRef, Module } from '@nestjs/common';
 import { BundlesService } from './providers/bundles.service';
 import { BundlesController } from './bundles.controller';
-import { Bundle } from './entites/bundle.entity';
+import { Bundle } from './entities/bundle.entity';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ProductsModule } from '../products/products.module';
 import { JwtModule } from '@nestjs/jwt';

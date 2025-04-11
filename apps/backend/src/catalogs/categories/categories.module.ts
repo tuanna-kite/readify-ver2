@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { CategoriesController } from './categories.controller';
 import { CategoriesService } from './providers/categories.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Category } from './entites/category.entity';
+import { Category } from './entities/category.entity';
 import { JwtModule } from '@nestjs/jwt';
 import JwtConfig from '../../configs/jwt.config';
 import { UsersModule } from '../../identity/users/users.module';

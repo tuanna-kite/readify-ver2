@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { ReviewRepository } from '../repositoties/review.repositoty';
+import { ReviewRepository } from '../repositories/review.repositoty';
 import { Review } from '../entities/review.entity';
 import { BaseEntityService } from '../../../common/services/base-entity.service';
 import { FindManyOptions, FindOptionsWhere, Like } from 'typeorm';

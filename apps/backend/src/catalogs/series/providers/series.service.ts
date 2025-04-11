@@ -97,4 +97,8 @@ export class SeriesService extends BaseCatalogService<
       name,
     });
   }
+
+  protected getRelations(): string[] {
+    return ['products'];
+  }
 }

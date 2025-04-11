@@ -1,4 +1,4 @@
-import { Column, Entity, ManyToOne } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 import { EntityWithTimestamp } from '../../../common/entities/entity-with-timestamp.entity';
 import { Product } from '../../products/entities/product.entity';
 import User from '../../../identity/users/user.entity';
@@ -11,7 +11,10 @@ export class Review extends EntityWithTimestamp {
   @Column()
   userId: string;
 
-  @ManyToOne(() => Product, (product) => product.reviews)
+  @ManyToOne(() => Product, (product) => product.reviews, {
+    onDelete: 'CASCADE',
+  })
+  @JoinColumn()
   product?: Product;
 
   @ManyToOne(()=>User , (user) => user.reviews)

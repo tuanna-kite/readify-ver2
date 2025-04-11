@@ -1,5 +1,5 @@
 import { ConflictException, Injectable } from '@nestjs/common';
-import { Category } from '../entites/category.entity';
+import { Category } from '../entities/category.entity';
 import { CreateCategoryDto } from '../dto/create-category.dto';
 import { CategoryRepository } from '../repositories/category.repository';
 import { CatalogHelperService } from '../../core/services/catalog-helper.service';

@@ -10,7 +10,7 @@ import { EPromotionType } from '../enums/promotion-type.enum';
 import { EntityWithTimestamp } from '../../common/entities/entity-with-timestamp.entity';
 import { EPromotionStatus } from '../enums/promotion-status.enum';
 import { Product } from '../../catalogs/products/entities/product.entity';
-import { Category } from '../../catalogs/categories/entites/category.entity';
+import { Category } from '../../catalogs/categories/entities/category.entity';
 import { PromotionRule } from './promotion-rule.entity';
 import { PromotionUsageLog } from './promotion-usage-log.entity';
 

@@ -2,6 +2,7 @@ import {
   Column,
   Entity,
   Index,
+  JoinTable,
   ManyToMany,
   ManyToOne,
   OneToMany,
@@ -24,5 +25,6 @@ export class Category extends BaseCatalogEntity {
   children?: Category[];
 
   @ManyToMany(() => Product, (product) => product.categories)
+  @JoinTable()
   products?: Product[];
 }

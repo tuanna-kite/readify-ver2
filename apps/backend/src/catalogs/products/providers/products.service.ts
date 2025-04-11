@@ -13,8 +13,8 @@ import { Tag } from '../../tags/tag.entity';
 import { Series } from '../../series/entities/series.entity';
 import { UpdateProductDto } from '../dto/update-product.dto';
 import { Author } from '../../authors/entities/author.entity';
-import { Category } from '../../categories/entites/category.entity';
-import { Bundle } from '../../bundles/entites/bundle.entity';
+import { Category } from '../../categories/entities/category.entity';
+import { Bundle } from '../../bundles/entities/bundle.entity';
 import { CatalogHelperService } from '../../core/services/catalog-helper.service';
 import { BaseCatalogService } from '../../core/services/base-catalog.service';
 
@@ -106,7 +106,7 @@ export class ProductsService extends BaseCatalogService<
     return this.repository.createOne({
       name: createDto.name,
       slug,
-      shortDescription: createDto.shortDescription,
+      summary: createDto.summary,
       description: createDto.description,
       price: createDto.price,
       year: createDto.year,
@@ -146,8 +146,8 @@ export class ProductsService extends BaseCatalogService<
 
     const name = updateDto.name ?? product.name;
     const description = updateDto.description ?? product.description;
-    const shortDescription =
-      updateDto.shortDescription ?? product.shortDescription;
+    const summary =
+      updateDto.summary ?? product.summary;
     const price = updateDto.price ?? product.price;
     const year = updateDto.year ?? product.year;
     const label = updateDto.label ?? product.label;
@@ -161,7 +161,7 @@ export class ProductsService extends BaseCatalogService<
       name,
       slug,
       description,
-      shortDescription,
+      summary,
       price,
       year,
       label,
