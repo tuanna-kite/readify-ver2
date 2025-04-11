@@ -18,6 +18,9 @@ import {
 } from "@/components/ui/dropdown";
 import { DropdownMenuItem } from "@/components/ui/menu";
 import { isLaptop } from "@/ultils";
+import { IRequestParams } from '@/lib/apis/interfaces/auth';
+import { useAuthors } from '@/hooks/useAuthors';
+import { useCategory } from '@/hooks/useCategory';
 
 const NavbarRoutes: { name: string; path: string }[] = [
   { name: "Phổ biến nhất", path: Routes.product },
@@ -38,6 +41,16 @@ function Navbar() {
   const { user, isAuthenticated, signOut } = useAuthContext();
   const [timeLeft, setTimeLeft] = useState(3300);
   const [isFlashSale, setIsFlashSale] = useState(pathname === Routes.home);
+  const params: IRequestParams = {
+    page: 1,
+    limit: 9
+  };
+
+  const { data: categoriesData, isLoading } = useCategory().getCategories(params);
+
+  const categoriesList = categoriesData?.items || [];
+
+
   useEffect(() => {
     setIsFlashSale(pathname === Routes.home);
   }, [pathname]);
@@ -66,6 +79,10 @@ function Navbar() {
   const handleNavigateToHome = () => {
     router.push(Routes.home);
   };
+
+  const handleNavigateToProduct = (slug: string) => {
+    router.push(`${Routes.product}?category=${slug}`);
+  }
 
   useEffect(() => {
     const handleScroll = () => {
@@ -178,11 +195,12 @@ function Navbar() {
                   alignOffset={-10}
                   className="grid grid-cols-3 grid-rows-3 bg-white border-none"
                 >
-                  {NavbarRoutes.map((route, index) => (
+                  {categoriesList.map((route, index) => (
                     <DropdownMenuItem className="block">
                       <Button
                         variant="ghost"
                         className="block w-full text-left text-normal text-text-primary font-normal hover:text-text-primary"
+                        onClick={() => handleNavigateToProduct(route.slug)}
                       >
                         {route.name}
                       </Button>

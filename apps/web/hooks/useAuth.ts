@@ -5,9 +5,9 @@ import { useRouter } from "next/navigation";
 import { Routes } from "@/lib/routes/routes";
 import { ApiRoutes } from "@/lib/routes/ApiRoutes";
 import { queryClient } from "@/context/QueryBuilder";
-import { ISignUpData, ISignUpResponse } from '@/lib/apis/interfaces/auth';
-import toast from 'react-hot-toast';
-import { AxiosError } from "axios";
+import { ISignUpData, ISignUpResponse } from "@/lib/apis/interfaces/auth";
+import toast from "react-hot-toast";
+import { USER_QUERY_KEY } from "@/lib/apis/utils/query-key";
 
 export function useAuth() {
   const { setUser, signOut } = useAuthStore();
@@ -33,7 +33,7 @@ export function useAuth() {
       return getUserRes.data;
     },
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["user"] });
+      await queryClient.invalidateQueries({ queryKey: [USER_QUERY_KEY.user] });
       // ✅ Store user in Zustand
       router.push(Routes.home); // ✅ Redirect after login
     },
@@ -44,7 +44,7 @@ export function useAuth() {
 
   // ✅ Fetch authenticated user
   const userQuery = useQuery({
-    queryKey: ["user"],
+    queryKey: [USER_QUERY_KEY.user],
     queryFn: async () => {
       try {
         const res = await API_CLIENT.get(ApiRoutes.auth.me);
@@ -65,7 +65,7 @@ export function useAuth() {
       await API_CLIENT.post("/auth/sign-out"); // ✅ Call logout API
     },
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["user"] }); // ✅ Clear React Query cache
+      await queryClient.invalidateQueries({ queryKey: [USER_QUERY_KEY.user] }); // ✅ Clear React Query cache
       signOut(); // ✅ Clear Zustand store
       router.push(Routes.home); // ✅ Redirect to login page
       toast.success("Đăng xuất thành công");
@@ -88,16 +88,19 @@ export function useAuth() {
   // ✅ Mutation for sign up
   const signUpMutation = useMutation<ISignUpResponse, Error, ISignUpData>({
     mutationFn: async (data) => {
-      const response = await API_CLIENT.post<ISignUpResponse>(ApiRoutes.auth.signUp, data);
+      const response = await API_CLIENT.post<ISignUpResponse>(
+        ApiRoutes.auth.signUp,
+        data,
+      );
       return response.data;
-    }
+    },
   });
 
-  return { 
-    signInMutation, 
-    signOutMutation, 
-    userQuery, 
+  return {
+    signInMutation,
+    signOutMutation,
+    userQuery,
     signUpMutation,
-    sendEmailVerificationMutation
+    sendEmailVerificationMutation,
   };
 }

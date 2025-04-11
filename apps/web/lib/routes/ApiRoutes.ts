@@ -22,6 +22,11 @@ export class ApiRoutes {
     authors: "/authors",
     authorsPaginate: '/authors/paginate',
   }
+  
+  static categories = {
+    categories: "/categories",
+    categoriesPaginate: "/categories/paginate",
+  }
 
   // Dynamic routes using methods
 }

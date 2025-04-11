@@ -3,6 +3,7 @@ import API_CLIENT from "@/lib/apis/api-client";
 import { ApiRoutes } from "@/lib/routes/ApiRoutes";
 import toast from 'react-hot-toast';
 import { IDataWithPagination, IRequestParams } from '@/lib/apis/interfaces/auth';
+import { AUTHOR_QUERY_KEY } from '@/lib/apis/utils/query-key';
 
 export interface IAuthor {
   id?: string;
@@ -17,7 +18,7 @@ export interface IAuthor {
 
 export function useAuthors() {
   const getAuthors = (params: IRequestParams) => useQuery({
-    queryKey: ['authors', params],
+    queryKey: [AUTHOR_QUERY_KEY.authors, params],
     queryFn: async () => {
       const response = await API_CLIENT.get<IDataWithPagination<IAuthor[]>>(ApiRoutes.author.authorsPaginate, {
         params: params
