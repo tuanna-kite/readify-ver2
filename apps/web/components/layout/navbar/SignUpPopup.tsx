@@ -11,15 +11,19 @@ import { Button } from "@/components/ui/button";
 import SignUpForm from "@/components/form/SignUpForm";
 import GoogleIcon from "@/components/icons/GoogleIcon";
 import OtpPopup from "@/components/layout/navbar/OtpPopup";
-import SignInPopup from '@/components/layout/navbar/SignInPopup';
+import { useAuth } from '@/hooks/useAuth';
 
 function SignUpPopup() {
   const [openOtp, setOpenOtp] = React.useState(false);
   const [open, setOpen] = useState(false);
   const [openSignIn, setOpenSignIn] = useState(false);
-  const handleOpenOtp = () => {
+  const [email, setEmail] = useState("");
+
+
+  const handleOpenOtp = (mail: string) => {
     setOpenOtp(true);
     setOpen(false);
+    setEmail(mail);
   };
 
   const handleOpenSignIn = () => {
@@ -33,7 +37,7 @@ function SignUpPopup() {
         <DialogTrigger asChild>
           <Button variant="ghost">Đăng ký</Button>
         </DialogTrigger>
-        <DialogContent className="w-[440px]">
+        <DialogContent className="w-[440px] max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Đăng ký tài khoản</DialogTitle>
             <DialogDescription>
@@ -41,7 +45,7 @@ function SignUpPopup() {
             </DialogDescription>
           </DialogHeader>
 
-          <SignUpForm submit={handleOpenOtp} />
+          <SignUpForm submit={(email) => handleOpenOtp(email)} />
 
           <div className="text-disabled text-sm text-center">Hoặc</div>
 
@@ -50,7 +54,7 @@ function SignUpPopup() {
           </Button>
 
           <p className="text-sm text-text-secondary text-center font-light">
-            Bằng việc nhấn “Đăng ký”, bạn đã đọc và đồng ý với{" "}
+            Bằng việc nhấn "Đăng ký", bạn đã đọc và đồng ý với{" "}
             <strong className="font-bold">điều kiện</strong> và{" "}
             <strong className="font-bold">điều khoản</strong> của Readify
           </p>
@@ -62,7 +66,7 @@ function SignUpPopup() {
         </DialogContent>
       </Dialog>
 
-      <OtpPopup open={openOtp} onOpenChange={setOpenOtp} />
+      <OtpPopup open={openOtp} onOpenChange={setOpenOtp} email={email}/>
       {/*<SignInPopup open={openSignIn} onOpenChange={setOpenSignIn} asChild={false}/>*/}
     </>
   );

@@ -4,6 +4,7 @@ import {
   INextApiResponse,
   ResponseStatus,
 } from "@/lib/apis/interfaces/api-response.interface";
+import toast from 'react-hot-toast';
 
 // ✅ Function to Handle Errors with Proper Typing
 export function handleApiError(
@@ -13,7 +14,7 @@ export function handleApiError(
     return NextResponse.json<INextApiResponse>(
       {
         status: ResponseStatus.Failure,
-        message: error.message || "Request failed. Please try again.",
+        message: error?.response?.data.message || error.message || "Request failed. Please try again.",
       },
       { status: error.response?.status || 500 },
     );

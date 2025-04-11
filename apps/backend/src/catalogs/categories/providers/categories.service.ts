@@ -6,6 +6,7 @@ import { CatalogHelperService } from '../../core/services/catalog-helper.service
 import { UpdateCategoryDto } from '../dto/update-category.dto';
 import { BaseCatalogService } from '../../core/services/base-catalog.service';
 import { FilterCategoryDto } from '../dto/filter-category.dto';
+import { FindManyOptions, IsNull } from 'typeorm';
 
 @Injectable()
 export class CategoriesService extends BaseCatalogService<
@@ -27,10 +28,10 @@ export class CategoriesService extends BaseCatalogService<
    * If `parentCategory` slug is provided, links the category as a sub-category.
    */
   override async createOne(createDto: CreateCategoryDto): Promise<Category> {
-    const { name, parentCategory: parentId } = createDto;
+    const { name, parentId } = createDto;
 
     if (createDto.slug) {
-      const existing = await this.findBySlug(createDto.slug);
+      const existing = await this.repository.findBySlug(createDto.slug)
       if (existing) {
         throw new ConflictException('Category already exists');
       }
@@ -49,7 +50,7 @@ export class CategoriesService extends BaseCatalogService<
     return await this.repository.createOne({
       name,
       slug,
-      parentCategory: parent,
+      parent,
     });
   }
 
@@ -60,7 +61,9 @@ export class CategoriesService extends BaseCatalogService<
     id: string,
     updateDto: UpdateCategoryDto,
   ): Promise<Category> {
-    const category = await this.findById(id);
+    const category = await this.findById(id, {
+      relations: ['parent'],
+    });
 
     const name = updateDto.name ?? category.name;
 
@@ -76,14 +79,33 @@ export class CategoriesService extends BaseCatalogService<
       slug = await this.createSlug(updateDto.name);
     }
 
-    const parentCategory = updateDto.parentCategory
-      ? await this.findById(updateDto.parentCategory)
-      : category.parentCategory;
+    const parent = updateDto.parentId
+      ? await this.findById(updateDto.parentId)
+      : category.parent;
 
     return this.repository.update(id, {
       slug,
       name,
-      parentCategory,
+      parent,
     });
+  }
+
+  protected customizeFilterOptions(
+    options: FindManyOptions<Category>,
+    filterDto: FilterCategoryDto,
+  ): FindManyOptions<Category> {
+    console.log(filterDto);
+    if (filterDto.isParent) {
+      options.where = {
+        ...options.where,
+        parentId: IsNull(),
+      };
+    } else if (filterDto.parentId) {
+      options.where = {
+        ...options.where,
+        parentId: filterDto.parentId,
+      };
+    }
+    return options;
   }
 }

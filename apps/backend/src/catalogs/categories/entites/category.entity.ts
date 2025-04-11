@@ -1,18 +1,27 @@
-import { Entity, Index, ManyToMany, ManyToOne, OneToMany } from 'typeorm';
+import {
+  Column,
+  Entity,
+  Index,
+  ManyToMany,
+  ManyToOne,
+  OneToMany,
+} from 'typeorm';
 import { Product } from '../../products/entities/product.entity';
 import { BaseCatalogEntity } from '../../core/entities/base-catalog.entity';
 
 @Entity('categories')
 export class Category extends BaseCatalogEntity {
-  @ManyToOne(() => Category, (category) => category.subCategories, {
+  @Column({ nullable: true })
+  parentId?: string;
+
+  @ManyToOne(() => Category, (category) => category.children, {
     onDelete: 'CASCADE',
     nullable: true,
   })
-  @Index()
-  parentCategory?: Category;
+  parent?: Category;
 
-  @OneToMany(() => Category, (category) => category.parentCategory)
-  subCategories?: Category[];
+  @OneToMany(() => Category, (category) => category.parent)
+  children?: Category[];
 
   @ManyToMany(() => Product, (product) => product.categories)
   products?: Product[];

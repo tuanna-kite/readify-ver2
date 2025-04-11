@@ -17,5 +17,5 @@ export class CreateCategoryDto extends BaseCatalogCreateDto {
   })
   @IsOptional()
   @IsUUID()
-  parentCategory?: string;
+  parentId?: string;
 }
