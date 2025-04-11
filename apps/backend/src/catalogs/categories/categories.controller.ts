@@ -81,7 +81,7 @@ export class CategoriesController {
       properties: {
         items: {
           type: 'array',
-          items: { $ref: '#/components/schemas/Categories' },
+          items: { $ref: '#/components/schemas/Category' },
         },
         total: { type: 'number' },
         page: { type: 'number' },
