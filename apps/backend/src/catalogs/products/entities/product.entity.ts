@@ -4,7 +4,7 @@ import {
   ManyToOne,
   ManyToMany,
   JoinTable,
-  Index,
+  Index, OneToMany,
 } from 'typeorm';
 import { Series } from '../../series/entities/series.entity';
 import { Bundle } from '../../bundles/entites/bundle.entity';
@@ -13,6 +13,7 @@ import { Category } from '../../categories/entites/category.entity';
 import { Tag } from '../../tags/tag.entity';
 import { EProductLabel } from '../enums/product-label.enum';
 import { BaseCatalogEntity } from '../../core/entities/base-catalog.entity';
+import { Review } from '../../reviews/entities/review.entity';
 
 @Entity('products')
 export class Product extends BaseCatalogEntity {
@@ -62,4 +63,7 @@ export class Product extends BaseCatalogEntity {
     nullable: true,
   })
   label?: EProductLabel;
+
+  @OneToMany(() => Review , (review) => review.product)
+  reviews?: Review[];
 }

@@ -4,6 +4,7 @@ import { ERole } from '../auth/enums/role.enum';
 import { Group } from '../groups/group.entity';
 import { EntityWithTimestamp } from '../../common/entities/entity-with-timestamp.entity';
 import { VerificationCode } from '../verifications/verification-code.entity';
+import { Review } from '../../catalogs/reviews/entities/review.entity';
 
 @Entity('users')
 class User extends EntityWithTimestamp {
@@ -45,6 +46,9 @@ class User extends EntityWithTimestamp {
     (verificationCode) => verificationCode.user,
   )
   verificationCodes: VerificationCode[];
+
+  @OneToMany(()=> Review, (review) => review.user)
+  reviews: Review[];
 }
 
 export default User;

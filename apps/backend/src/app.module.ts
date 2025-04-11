@@ -24,6 +24,7 @@ import { LoggerModule } from './common/modules/logger/pino-logger.module';
 import { PromotionsModule } from './promotions/promotions.module';
 import { CatalogsModule } from './catalogs/catalogs.module';
 import { CheckoutsModule } from './checkouts/checkouts.module';
+import { EntityExistValidator } from './common/validators/entity-exist.validator';
 
 const ENV = process.env.NODE_ENV;
 
@@ -68,7 +69,7 @@ const ENV = process.env.NODE_ENV;
     PromotionsModule,
     CheckoutsModule,
   ],
-  providers: [AppService, PinoLoggerService],
+  providers: [AppService, PinoLoggerService, EntityExistValidator],
   exports: [PinoLoggerService],
 })
 export class AppModule {}

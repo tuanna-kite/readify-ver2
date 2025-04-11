@@ -6,6 +6,7 @@ import { PinoLoggerService } from './common/modules/logger/pino-logger.service';
 import { PinoLoggerInterceptor } from './common/interceptors/pino-logger.interceptor';
 import { ApiDataResponseInterceptor } from './common/interceptors/api-data-response.interceptor';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
+import { useContainer } from 'class-validator';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -36,6 +37,8 @@ async function bootstrap() {
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true, // Nếu dùng cookie, JWT trong header
   });
+
+  useContainer(app.select(AppModule), { fallbackOnErrors: true });
 
   // ✅ Setup Swagger
   const port = parseInt(process.env.PORT ?? '3001', 10);
