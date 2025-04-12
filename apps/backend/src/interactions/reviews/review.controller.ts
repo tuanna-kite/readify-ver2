@@ -11,7 +11,9 @@ import {
   Get,
   HttpStatus,
   Param,
-  Post, Req,
+  Post,
+  Query,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import { ReviewService } from './services/review.service';
@@ -22,6 +24,7 @@ import { FilterReviewDto } from './dtos/filter-review.dto';
 import { IPaginationResult } from '../../common/interfaces/pagination-result.interface';
 import { Review } from './entities/review.entity';
 import { IRequestWithUser } from '../../identity/auth/interfaces/request-with-user.interface';
+import { EReviewType } from './enums/review.type.enum';
 
 @ApiTags('Reviews')
 @Controller('reviews')
@@ -56,8 +59,11 @@ export class ReviewController {
       },
     },
   })
-  async createReview(@Body() createReviewDto: CreateReviewDto, @Req() req: IRequestWithUser) {
-    createReviewDto.userId = req.user.id
+  async createReview(
+    @Body() createReviewDto: CreateReviewDto,
+    @Req() req: IRequestWithUser,
+  ) {
+    createReviewDto.userId = req.user.id;
     return await this.reviewService.createOne(createReviewDto);
   }
 
@@ -102,14 +108,15 @@ export class ReviewController {
   /**
    * Retrieves the aggregated review statistics for a specific product
    *
-   * @param productId - The ID of the product
+   * @param referenceId - The ID of the reference (e.g., product, bundle, series)
+   * @param type - The type of the reference (e.g., product, bundle, series)
    * @returns The aggregated review statistics
    */
-  @Get('aggregate/:productId')
+  @Get('aggregate/:referenceId')
   @ApiOperation({
     summary: 'Get aggregated review statistics',
     description:
-      'Retrieve aggregated review statistics for a specific product.',
+      'Retrieve aggregated review statistics for a specific reference (e.g., product, bundle, series).',
   })
   @ApiResponse({
     status: HttpStatus.OK,
@@ -126,7 +133,10 @@ export class ReviewController {
       },
     },
   })
-  async aggregateReview(@Param('productId') productId: string): Promise<{
+  async aggregateReview(
+    @Param('referenceId') referenceId: string,
+    @Query('type') type: EReviewType,
+  ): Promise<{
     1: number;
     2: number;
     3: number;
@@ -135,6 +145,6 @@ export class ReviewController {
     average: number;
     total: number;
   }> {
-    return this.reviewService.aggregateReview(productId);
+    return this.reviewService.aggregateReview(referenceId, type);
   }
 }
