@@ -25,6 +25,7 @@ import { PromotionsModule } from './promotions/promotions.module';
 import { CatalogsModule } from './catalogs/catalogs.module';
 import { CheckoutsModule } from './checkouts/checkouts.module';
 import { EntityExistValidator } from './common/validators/entity-exist.validator';
+import { InteractionModule } from './interactions/interaction.module';
 
 const ENV = process.env.NODE_ENV;
 
@@ -56,6 +57,7 @@ const ENV = process.env.NODE_ENV;
     VerificationsModule,
     UsersModule,
     CatalogsModule,
+    InteractionModule,
     OrdersModule,
     PaymentsModule,
     AdminsModule,

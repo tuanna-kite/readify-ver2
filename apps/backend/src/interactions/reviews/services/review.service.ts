@@ -1,12 +1,12 @@
 import { Injectable } from '@nestjs/common';
-import { ReviewRepository } from '../repositories/review.repositoty';
+import { ReviewRepository } from '../repositories/review.repository';
 import { Review } from '../entities/review.entity';
 import { BaseEntityService } from '../../../common/services/base-entity.service';
 import { FindManyOptions, FindOptionsWhere, Like } from 'typeorm';
 import { CreateReviewDto } from '../dtos/create-review.dto';
 import { UpdateReviewDto } from '../dtos/update-review.dto';
 import { FilterReviewDto } from '../dtos/filter-review.dto';
-import { Promotion } from '../../../promotions/entities/promotion.entity';
+import { EReviewType } from '../enums/review.type.enum';
 
 @Injectable()
 export class ReviewService extends BaseEntityService<
@@ -28,7 +28,7 @@ export class ReviewService extends BaseEntityService<
     return this.repository.update(id, data);
   }
 
-  async aggregateReview(productId: string): Promise<{
+  async aggregateReview(referenceId: string, type: EReviewType): Promise<{
     1: number;
     2: number;
     3: number;
@@ -37,7 +37,7 @@ export class ReviewService extends BaseEntityService<
     average: number;
     total: number;
   }> {
-    return this.repository.aggregateReview(productId);
+    return this.repository.aggregateReview(referenceId, type);
   }
 
   protected createSearchOptions(searchTerm: string): FindManyOptions<Review> {
@@ -45,7 +45,7 @@ export class ReviewService extends BaseEntityService<
       relations: this.getRelations(),
       where: {
         content: Like(`%${searchTerm}%`),
-      } as FindOptionsWhere<Promotion>,
+      } as FindOptionsWhere<Review>,
     };
   }
 }

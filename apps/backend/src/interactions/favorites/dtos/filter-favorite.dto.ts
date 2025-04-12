@@ -1,11 +1,11 @@
 import { BaseEntityFilterDto } from '../../../common/dto/base-filter-entity.dto';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEntity } from '../../../common/validators/is.entity';
-import { Product } from '../../products/entities/product.entity';
+import { Product } from '../../../catalogs/products/entities/product.entity';
 import { IsOptional, IsString } from 'class-validator';
 import User from '../../../identity/users/user.entity';
 
-export class FilterReviewDto extends BaseEntityFilterDto {
+export class FilterFavoriteDto extends BaseEntityFilterDto {
   /**
    * ID of the product being reviewed.
    */

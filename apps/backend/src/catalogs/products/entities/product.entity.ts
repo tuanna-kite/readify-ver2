@@ -1,13 +1,4 @@
-import {
-  Entity,
-  Column,
-  ManyToOne,
-  ManyToMany,
-  JoinTable,
-  Index,
-  OneToMany,
-  JoinColumn,
-} from 'typeorm';
+import { Entity, Column, ManyToOne, ManyToMany, JoinColumn } from 'typeorm';
 import { Series } from '../../series/entities/series.entity';
 import { Bundle } from '../../bundles/entities/bundle.entity';
 import { Author } from '../../authors/entities/author.entity';
@@ -15,7 +6,6 @@ import { Category } from '../../categories/entities/category.entity';
 import { Tag } from '../../tags/tag.entity';
 import { EProductLabel } from '../enums/product-label.enum';
 import { BaseCatalogEntity } from '../../core/entities/base-catalog.entity';
-import { Review } from '../../reviews/entities/review.entity';
 
 @Entity('products')
 export class Product extends BaseCatalogEntity {
@@ -58,9 +48,6 @@ export class Product extends BaseCatalogEntity {
   @ManyToOne(() => Author, (author) => author.products)
   @JoinColumn()
   author: Author;
-
-  @OneToMany(() => Review, (review) => review.product)
-  reviews?: Review[];
 
   @ManyToMany(() => Bundle, (bundle) => bundle.products, {
     nullable: true,

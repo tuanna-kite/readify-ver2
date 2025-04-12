@@ -3,6 +3,7 @@ import { Repository } from 'typeorm';
 import { PaginationService } from '../../../common/services/pagination.service';
 import { Review } from '../entities/review.entity';
 import { BaseRepository } from '../../../common/repositories/base.repository';
+import { EReviewType } from '../enums/review.type.enum';
 
 export class ReviewRepository extends BaseRepository<Review> {
   constructor(
@@ -13,7 +14,7 @@ export class ReviewRepository extends BaseRepository<Review> {
     super(repository, paginationService, 'Review');
   }
 
-  async aggregateReview(productId: string): Promise<{
+  async aggregateReview(referenceId: string, type: EReviewType): Promise<{
     1: number;
     2: number;
     3: number;
@@ -27,14 +28,16 @@ export class ReviewRepository extends BaseRepository<Review> {
         .createQueryBuilder('review')
         .select('review.rating', 'rating')
         .addSelect('COUNT(*)', 'count')
-        .where('review.productId = :productId', { productId })
+        .where('review.referenceId = :referenceId', { referenceId })
+        .andWhere('review.type = :type', { type })
         .groupBy('review.rating')
         .getRawMany(),
 
       this.repository
         .createQueryBuilder('review')
         .select('AVG(review.rating)', 'avg')
-        .where('review.productId = :productId', { productId })
+        .where('review.referenceId = :referenceId', { referenceId })
+        .andWhere('review.type = :type', { type })
         .getRawOne(),
     ]);
     const stats = { total: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };

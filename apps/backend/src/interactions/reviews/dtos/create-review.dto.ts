@@ -1,7 +1,14 @@
 import { ApiHideProperty, ApiProperty } from '@nestjs/swagger';
-import { IsInt, IsNotEmpty, IsOptional, IsString, Max, Min, Validate } from 'class-validator';
-import { Product } from '../../products/entities/product.entity';
-import { IsEntity } from '../../../common/validators/is.entity';
+import {
+  IsEnum,
+  IsInt,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  Max,
+  Min,
+} from 'class-validator';
+import { EReviewType } from '../enums/review.type.enum';
 
 /**
  * DTO for creating a new review.
@@ -15,12 +22,22 @@ export class CreateReviewDto {
     example: '1234567890abcdef',
     required: true,
   })
-  @IsEntity({
-    entity: Product
-  })
   @IsString()
   @IsNotEmpty()
-  productId: string;
+  referenceId: string;
+
+  /**
+   * Type of the review (e.g., product, bundle, series).
+   */
+  @ApiProperty({
+    description: 'Type of the review (e.g., product, bundle, series)',
+    example: EReviewType.PRODUCT,
+    enum: EReviewType,
+    required: true,
+  })
+  @IsEnum(EReviewType)
+  @IsNotEmpty()
+  type: EReviewType;
 
   /**
    * ID of the user writing the review.
