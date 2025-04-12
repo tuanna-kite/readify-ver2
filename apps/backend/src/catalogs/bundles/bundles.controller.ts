@@ -1,7 +1,7 @@
 import { Body, Controller, Post, UseGuards } from '@nestjs/common';
 import { BundlesService } from './providers/bundles.service';
 import { CreateBundleDto } from './dto/create-bundle.dto';
-import { Bundle } from './entites/bundle.entity';
+import { Bundle } from './entities/bundle.entity';
 import {
   ApiTags,
   ApiOperation,

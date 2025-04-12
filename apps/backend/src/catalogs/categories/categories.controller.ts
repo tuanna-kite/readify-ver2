@@ -13,7 +13,7 @@ import { JwtAuthGuard } from '../../identity/auth/guards/jwt-auth.guard';
 import { PaginationOptionsDto } from '../../common/dto/pagination-options.dto';
 import { IPaginationResult } from '../../common/interfaces/pagination-result.interface';
 import { FilterCategoryDto } from './dto/filter-category.dto';
-import { Category } from './entites/category.entity';
+import { Category } from './entities/category.entity';
 
 @ApiTags('Categories')
 @Controller('categories')

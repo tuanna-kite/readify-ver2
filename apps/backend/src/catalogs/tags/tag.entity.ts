@@ -1,4 +1,4 @@
-import { Column, Entity, ManyToMany } from 'typeorm';
+import { Column, Entity, JoinTable, ManyToMany } from 'typeorm';
 import { Product } from '../products/entities/product.entity';
 import { BaseCatalogEntity } from '../core/entities/base-catalog.entity';
 
@@ -8,5 +8,6 @@ export class Tag extends BaseCatalogEntity {
   slug: string;
 
   @ManyToMany(() => Product, (product) => product.tags)
+  @JoinTable()
   products?: Product[];
 }

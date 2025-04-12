@@ -7,7 +7,7 @@ import { PaginationService } from '../../common/services/pagination.service';
 import { Review } from './entities/review.entity';
 import { ReviewController } from './review.controller';
 import { ReviewService } from './services/review.service';
-import { ReviewRepository } from './repositoties/review.repositoty';
+import { ReviewRepository } from './repositories/review.repositoty';
 
 @Module({
   imports: [

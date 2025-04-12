@@ -26,7 +26,7 @@ import { PromotionUsageLog } from '../entities/promotion-usage-log.entity';
 import { BaseEntityService } from '../../common/services/base-entity.service';
 import { EPromotionStatus } from '../enums/promotion-status.enum';
 import { Product } from '../../catalogs/products/entities/product.entity';
-import { Category } from '../../catalogs/categories/entites/category.entity';
+import { Category } from '../../catalogs/categories/entities/category.entity';
 import { PromotionRule } from '../entities/promotion-rule.entity';
 import { EPromotionType } from '../enums/promotion-type.enum';
 

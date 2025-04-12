@@ -1,5 +1,5 @@
 import { faker } from '@faker-js/faker';
-import { Category } from '../../../catalogs/categories/entites/category.entity';
+import { Category } from '../../../catalogs/categories/entities/category.entity';
 import { Repository } from 'typeorm';
 import { generateUniqueSlug } from '../../../common/utils/generate-unique-slug.util';
 

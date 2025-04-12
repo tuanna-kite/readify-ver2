@@ -2,7 +2,7 @@ import { faker } from '@faker-js/faker';
 import { Repository } from 'typeorm';
 import { Product } from '../../../catalogs/products/entities/product.entity';
 import { Author } from '../../../catalogs/authors/entities/author.entity';
-import { Category } from '../../../catalogs/categories/entites/category.entity';
+import { Category } from '../../../catalogs/categories/entities/category.entity';
 import { Tag } from '../../../catalogs/tags/tag.entity';
 import { EProductLabel } from '../../../catalogs/products/enums/product-label.enum';
 
@@ -38,7 +38,7 @@ export const productFactory = async (
   return {
     name,
     slug,
-    shortDescription: faker.commerce.productDescription(),
+    summary: faker.commerce.productDescription(),
     description: faker.lorem.paragraphs({ min: 2, max: 5 }),
     price: parseInt(faker.commerce.price({ min: 50, max: 500 })) * 1000, // Price in smallest currency unit
     year: faker.date

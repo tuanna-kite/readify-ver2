@@ -4,7 +4,7 @@ import {
   Inject,
   Injectable,
 } from '@nestjs/common';
-import { Bundle } from '../entites/bundle.entity';
+import { Bundle } from '../entities/bundle.entity';
 import { CreateBundleDto } from '../dto/create-bundle.dto';
 import { ProductsService } from '../../products/providers/products.service';
 import { BundleRepository } from '../repositories/bundle.repository';

@@ -19,7 +19,7 @@ export class CreateProductDto extends BaseCatalogCreateDto {
 
   @IsString()
   @IsNotEmpty()
-  shortDescription: string;
+  summary: string;
 
   @IsString()
   @MinLength(3)

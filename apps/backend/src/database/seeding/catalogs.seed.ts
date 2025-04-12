@@ -5,10 +5,10 @@ import { DataSource, EntityManager } from 'typeorm';
 import { AppModule } from '../../app.module';
 
 import { Logger } from '@nestjs/common';
-import { Category } from '../../catalogs/categories/entites/category.entity';
+import { Category } from '../../catalogs/categories/entities/category.entity';
 import { Product } from '../../catalogs/products/entities/product.entity';
 import { Author } from '../../catalogs/authors/entities/author.entity';
-import { Bundle } from '../../catalogs/bundles/entites/bundle.entity';
+import { Bundle } from '../../catalogs/bundles/entities/bundle.entity';
 import { Series } from '../../catalogs/series/entities/series.entity';
 import { Tag } from '../../catalogs/tags/tag.entity';
 import { categoryFactory } from './factories/category.factory';
