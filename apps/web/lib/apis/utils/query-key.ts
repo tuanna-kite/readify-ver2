@@ -11,6 +11,10 @@ export const PRODUCT_QUERY_KEY = {
   recommended: "recommended",
 };
 
+export const REVIEW_QUERY_KEY = {
+  reviews: "reviews",
+}
+
 export const USER_QUERY_KEY = {
   user: 'user'
 }

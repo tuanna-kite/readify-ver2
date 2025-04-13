@@ -4,16 +4,21 @@ import { ArrowDown, ArrowDown2, Edit } from 'iconsax-react';
 import { Progress } from "@/components/ui/progress";
 import { Rating } from 'react-simple-star-rating';
 import Image from 'next/image';
+import { IReview } from '@/hooks/useReview';
 
-const Feedback = () => {
+interface IFeedbackProps {
+  review?: IReview;
+}
+
+const Feedback = ({review}: IFeedbackProps) => {
   return (
     <div className="flex flex-col gap-4">
       <div className="text-xl md:text-2xl font-semibold">Đánh giá & nhận xét</div>
       <div className="bg-zinc-100 rounded-2xl p-6">
         <div className="flex justify-between items-start">
           <div className="flex gap-2 items-end">
-            <div className="md:text-6xl font-semibold text-4xl">4.8</div>
-            <div className="text-sx shrink-0 md:text-sm text-text-secondary pb-2">1238 đánh giá</div>
+            <div className="md:text-6xl font-semibold text-4xl">{review?.average}</div>
+            <div className="text-sx shrink-0 md:text-sm text-text-secondary pb-2">{review?.total} đánh giá</div>
           </div>
           <Button className="flex py-2.5 px-4" size="lg" variant="outline">
             <Edit size="20" color="#27272A"/>
@@ -34,7 +39,7 @@ const Feedback = () => {
             fillStyle={{ display: "-webkit-inline-box" }}
           />
           <div className="flex-1">
-            <Progress value={33} className="bg-white"/>
+            <Progress value={review?.['5']} className="bg-white"/>
           </div>
         </div>
         <div className="flex items-center gap-4 pt-3">
@@ -51,7 +56,7 @@ const Feedback = () => {
             fillStyle={{ display: "-webkit-inline-box" }}
           />
           <div className="flex-1">
-            <Progress value={33} className="bg-white"/>
+            <Progress value={review?.['4']} className="bg-white"/>
           </div>
         </div>
         <div className="flex items-center gap-4 pt-3">
@@ -68,7 +73,7 @@ const Feedback = () => {
             fillStyle={{ display: "-webkit-inline-box" }}
           />
           <div className="flex-1">
-            <Progress value={33} className="bg-white"/>
+            <Progress value={review?.['3']} className="bg-white"/>
           </div>
         </div>
         <div className="flex items-center gap-4 pt-3">
@@ -85,7 +90,7 @@ const Feedback = () => {
             fillStyle={{ display: "-webkit-inline-box" }}
           />
           <div className="flex-1">
-            <Progress value={33} className="bg-white"/>
+            <Progress value={review?.['2']} className="bg-white"/>
           </div>
         </div>
         <div className="flex items-center gap-4 pt-3">
@@ -102,7 +107,7 @@ const Feedback = () => {
             fillStyle={{ display: "-webkit-inline-box" }}
           />
           <div className="flex-1">
-            <Progress value={33} className="bg-white"/>
+            <Progress value={review?.['1']} className="bg-white"/>
           </div>
         </div>
       </div>

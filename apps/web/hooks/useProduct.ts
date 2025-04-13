@@ -66,8 +66,18 @@ export function useProducts() {
     ...options
   });
 
+  const getProductBySlug = (slug: string, options?: Omit<UseQueryOptions<IProduct, Error>, 'queryKey' | 'queryFn'>) => useQuery({
+    queryKey: [PRODUCT_QUERY_KEY.products, slug],
+    queryFn: async () => {
+      const response = await API_CLIENT.get<IProduct>(ApiRoutes.products.productBySlug(slug));
+      return response.data;
+    },
+    ...options
+  })
+
   return {
     getProducts,
-    getRecommended
+    getRecommended,
+    getProductBySlug
   };
 }

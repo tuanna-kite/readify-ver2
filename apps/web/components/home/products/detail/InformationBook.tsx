@@ -1,21 +1,39 @@
-import React from 'react';
+import React, { useMemo } from 'react';
+import { IProduct } from '@/hooks/useProduct';
+import _ from "lodash";
 
-export const InformationBook = () => {
-  const information = [
-    { label: "Tác giả", value: "Cao Mai Vân" },
-    { label: "Thể loại", value: "Thơ - Tản văn" },
-    { label: "Nhà xuất bản", value: "NXB Văn học" },
-    { label: "Số tập", value: "24 tập" },
-  ];
+interface IInformationProps {
+  content?: IProduct
+}
+
+export const InformationBook = ({content}: IInformationProps) => {
+  const information = useMemo<{label: string; value?: string}[]>(() => [
+    { 
+      label: "Tác giả", 
+      value: _.get(content, 'author.name') 
+    },
+    { 
+      label: "Thể loại", 
+      value: _.get(content, 'categories.name') 
+    },
+    { 
+      label: "Nhà xuất bản", 
+      value: _.get(content, 'publisher') 
+    },
+    { 
+      label: "Số tập", 
+      value: _.get(content, 'volumes') 
+    },
+  ], [content]);
 
   return (
     <div className="pb-4 border-b border-zinc-200 grid grid-cols-2 gap-4 lg:grid-cols-4">
-      {information.map((item) => (
-        <div className="">
+      {information.map((item, index) => (
+        <div key={index}>
           <div className="text-base text-text-secondary">
             {item.label}
           </div>
-          <div className="text-base">{item.value}</div>
+          <div className="text-base">{item.value || 'Đang cập nhật'}</div>
         </div>
       ))}
     </div>

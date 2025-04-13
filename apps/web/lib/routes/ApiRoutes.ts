@@ -16,6 +16,13 @@ export class ApiRoutes {
   static products = {
     productsPaginate: "/products/paginate",
     recommended: "/products/recommended",
+    productBySlug: (slug: string) => `/products/slug/${slug}`,
+  }
+
+  static reviews = {
+    reviews: "/reviews",
+    reviewsPaginate: "/reviews/paginate",
+    reviewById: (id?: string) => `/reviews/aggregate/${id}`,
   }
 
   static author = {

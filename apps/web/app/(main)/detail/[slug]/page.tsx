@@ -1,21 +1,33 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
-import About from "@/components/home/products/detail/About";
-import Feedback from "@/components/home/products/detail/Feedback";
-import Favorite from "@/components/home/products/detail/Favorite";
 import { Connect } from "@/components/home/Connect";
-import Details from "@/components/home/products/detail/Details";
-import { useParams } from 'next/navigation';
+import { useParams } from "next/navigation";
+import { useProducts } from '@/hooks/useProduct';
+import Details from '@/components/home/products/detail/Details';
+import { useReview } from '@/hooks/useReview';
+import About from '@/components/home/products/detail/About';
+import Feedback from '@/components/home/products/detail/Feedback';
+import Favorite from '@/components/home/products/detail/Favorite';
 
 function DetailProduct() {
-
   const params = useParams();
+  const slug = params?.slug as string;
 
-  console.log("params----", params);
+  if (!slug) {
+    return <div>Không tìm thấy sản phẩm</div>;
+  }
 
-  const slug = params?.slug as string
+  const {data: detail} = useProducts().getProductBySlug(slug);
+
+  const {data: reviewData} = useReview().getReviewById(detail?.id, {
+    enabled: !!detail
+  })
+
+  if (!detail) {
+    return <div>Đang tải...</div>;
+  }
 
   return (
     <div className="py-[156px] md:px-6">
@@ -26,23 +38,26 @@ function DetailProduct() {
               className="rounded-3xl"
               width={714}
               height="1080"
-              src="/images/books/book1.jpeg"
-              alt="book"
+              src={detail?.thumbnail}
+              alt={detail?.name}
             />
-            <div style={{
-              background: 'linear-gradient(90deg, rgba(2, 0, 36, 0.16) 0%, rgba(0, 0, 0, 0.2) 1.8%, rgba(255, 255, 255, 0.144) 3.2%, rgba(0, 0, 0, 0.132) 5%, rgba(247, 254, 255, 0.112) 10%, rgba(255, 255, 255, 0) 50%)'
-            }} className="rounded-3xl absolute w-full h-full top-0 bottom-0 left-0 right-0"></div>
-
+            <div
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(2, 0, 36, 0.16) 0%, rgba(0, 0, 0, 0.2) 1.8%, rgba(255, 255, 255, 0.144) 3.2%, rgba(0, 0, 0, 0.132) 5%, rgba(247, 254, 255, 0.112) 10%, rgba(255, 255, 255, 0) 50%)",
+              }}
+              className="rounded-3xl absolute w-full h-full top-0 bottom-0 left-0 right-0"
+            ></div>
           </div>
         </div>
         <div className="basis-2/3 flex flex-col gap-12">
-          {/*<Details />*/}
-          {/*<About />*/}
-          {/*<Feedback />*/}
+          <Details content={detail} reviewData={reviewData}/>
+          <About content={detail}/>
+          <Feedback review={reviewData}/>
         </div>
       </div>
 
-      {/*<Favorite />*/}
+      <Favorite />
       <Connect />
     </div>
   );
