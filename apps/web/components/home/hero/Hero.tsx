@@ -36,7 +36,7 @@ function Hero() {
 
         {/* Book Carousel */}
         <BookCarousel
-          images={[...imagesBooksCarousel,...imagesBooksCarousel]}
+          content={[...booksData,...booksData]}
         />
       </div>
 
