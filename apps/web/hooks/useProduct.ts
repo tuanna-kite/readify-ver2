@@ -29,7 +29,7 @@ export interface IProduct {
   price: number
   originalPrice: number
   year: number
-  label: string
+  label: ELabel
   seriesId: string
   authorId: string
   categories: any[]
@@ -55,10 +55,65 @@ export function useProducts() {
     ...options
   });
 
+  const getTrending = (params: IRequestProduct, options?: Omit<UseQueryOptions<IDataWithPagination<IProduct[]>, Error>, 'queryKey' | 'queryFn'>) => useQuery({
+    queryKey: [PRODUCT_QUERY_KEY.trending, params],
+    queryFn: async () => {
+      const response = await API_CLIENT.get<IDataWithPagination<IProduct[]>>(ApiRoutes.products.trending, {
+        params: params
+      });
+      return response.data;
+    },
+    ...options
+  });
+
+  const getBestSeller = (params: IRequestProduct, options?: Omit<UseQueryOptions<IDataWithPagination<IProduct[]>, Error>, 'queryKey' | 'queryFn'>) => useQuery({
+    queryKey: [PRODUCT_QUERY_KEY.bestSeller, params],
+    queryFn: async () => {
+      const response = await API_CLIENT.get<IDataWithPagination<IProduct[]>>(ApiRoutes.products.bestSeller, {
+        params: params
+      });
+      return response.data;
+    },
+    ...options
+  });
+
+  const getNewRelease = (params: IRequestProduct, options?: Omit<UseQueryOptions<IDataWithPagination<IProduct[]>, Error>, 'queryKey' | 'queryFn'>) => useQuery({
+    queryKey: [PRODUCT_QUERY_KEY.newRelease, params],
+    queryFn: async () => {
+      const response = await API_CLIENT.get<IDataWithPagination<IProduct[]>>(ApiRoutes.products.newRelease, {
+        params: params
+      });
+      return response.data;
+    },
+    ...options
+  });
+
+  const getPopular = (params: IRequestProduct, options?: Omit<UseQueryOptions<IDataWithPagination<IProduct[]>, Error>, 'queryKey' | 'queryFn'>) => useQuery({
+    queryKey: [PRODUCT_QUERY_KEY.popular, params],
+    queryFn: async () => {
+      const response = await API_CLIENT.get<IDataWithPagination<IProduct[]>>(ApiRoutes.products.popular, {
+        params: params
+      });
+      return response.data;
+    },
+    ...options
+  });
+
   const getRecommended = (params: IRequestProduct, options?: Omit<UseQueryOptions<IDataWithPagination<IProduct[]>, Error>, 'queryKey' | 'queryFn'>) => useQuery({
     queryKey: [PRODUCT_QUERY_KEY.recommended, params],
     queryFn: async () => {
       const response = await API_CLIENT.get<IDataWithPagination<IProduct[]>>(ApiRoutes.products.recommended, {
+        params: params
+      });
+      return response.data;
+    },
+    ...options
+  });
+
+  const getExclusive = (params: IRequestProduct, options?: Omit<UseQueryOptions<IDataWithPagination<IProduct[]>, Error>, 'queryKey' | 'queryFn'>) => useQuery({
+    queryKey: [PRODUCT_QUERY_KEY.exclusive, params],
+    queryFn: async () => {
+      const response = await API_CLIENT.get<IDataWithPagination<IProduct[]>>(ApiRoutes.products.exclusive, {
         params: params
       });
       return response.data;
@@ -78,6 +133,11 @@ export function useProducts() {
   return {
     getProducts,
     getRecommended,
+    getTrending,
+    getBestSeller,
+    getNewRelease,
+    getPopular,
+    getExclusive,
     getProductBySlug
   };
 }

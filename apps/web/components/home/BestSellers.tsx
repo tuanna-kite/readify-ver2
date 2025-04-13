@@ -33,15 +33,14 @@ const BestSellers = () => {
 
   const params: IRequestProduct = {
     page: 1,
-    limit: 10,
-    label: ELabel.bestSeller
+    limit: 10
   };
 
-  const { data: bestSellerData, isLoading } = useProducts().getProducts(params);
+  const { data: bestSellerData, isLoading } = useProducts().getBestSeller(params);
   const books = bestSellerData?.items || [];
 
   const handleNavigateToProductDetail = () => {
-    router.push(`${Routes.product}/1`);
+    router.push(Routes.detailSlug('1'));
   }
 
   React.useEffect(() => {

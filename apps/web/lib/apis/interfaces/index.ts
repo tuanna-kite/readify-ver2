@@ -50,5 +50,6 @@ export enum ELabel {
   exclusive = 'exclusive',
   popular = 'popular',
   recommended = 'recommended',
+  sales = 'sales',
 }
 

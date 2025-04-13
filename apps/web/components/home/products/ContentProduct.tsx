@@ -23,12 +23,18 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import BookCard from "@/components/common/BookItem";
-import { IRequestProduct, useProducts } from "@/hooks/useProduct";
+import { IRequestProduct, useProducts, IProduct } from "@/hooks/useProduct";
 import { useSearchParams } from "next/navigation";
-import { ELabel } from "@/lib/apis/interfaces";
+import { ELabel, IDataWithPagination } from "@/lib/apis/interfaces";
 
 interface ContentProductProps {
   title?: string;
+}
+
+interface ApiConfig {
+  data: IDataWithPagination<IProduct[]> | null;
+  isLoading: boolean;
+  refetch: (() => Promise<any>) | null;
 }
 
 function ContentProduct({ title }: ContentProductProps) {
@@ -54,51 +60,133 @@ function ContentProduct({ title }: ContentProductProps) {
   const label = params.get("label") as ELabel | undefined;
   const request: IRequestProduct = {
     page: 1,
-    limit: 12,
-    label: label,
+    limit: 12
   };
 
-  const {
-    data: productsData,
-    isLoading: isLoadingProducts,
-    refetch: refetchProducts,
-  } = useProducts().getProducts(request, {
-    enabled: !!label && label !== ELabel.recommended,
+  // Tạo một object để quản lý tất cả các API và data
+  const apiConfig: Partial<Record<ELabel | 'default', ApiConfig>> = {
+    [ELabel.trending]: {
+      data: null,
+      isLoading: false,
+      refetch: null
+    },
+    [ELabel.bestSeller]: {
+      data: null,
+      isLoading: false,
+      refetch: null
+    },
+    [ELabel.recommended]: {
+      data: null,
+      isLoading: false,
+      refetch: null
+    },
+    [ELabel.exclusive]: {
+      data: null,
+      isLoading: false,
+      refetch: null
+    },
+    [ELabel.new]: {
+      data: null,
+      isLoading: false,
+      refetch: null
+    },
+    [ELabel.popular]: {
+      data: null,
+      isLoading: false,
+      refetch: null
+    },
+    default: {
+      data: null,
+      isLoading: false,
+      refetch: null
+    }
+  };
+
+  // Khởi tạo các hook và lưu vào apiConfig
+  const trendingHook = useProducts().getTrending(request, { 
+    enabled: label === ELabel.trending 
+  });
+  const bestSellerHook = useProducts().getBestSeller(request, { 
+    enabled: label === ELabel.bestSeller 
+  });
+  const recommendedHook = useProducts().getRecommended(request, { 
+    enabled: label === ELabel.recommended 
+  });
+  const exclusiveHook = useProducts().getExclusive(request, { 
+    enabled: label === ELabel.exclusive 
+  });
+  const newReleasesHook = useProducts().getNewRelease(request, { 
+    enabled: label === ELabel.new 
+  });
+  const popularHook = useProducts().getPopular(request, { 
+    enabled: label === ELabel.popular 
+  });
+  const defaultHook = useProducts().getProducts(request, { 
+    enabled: !label 
   });
 
-  const {
-    data: recommendedData,
-    isLoading: isLoadingRecommended,
-    refetch: refetchRecommended,
-  } = useProducts().getRecommended(
-    {
-      ...request,
-      label: undefined,
-    },
-    {
-      enabled: label === ELabel.recommended,
-    },
-  );
+  // Cập nhật data cho từng config
+  if (apiConfig[ELabel.trending]) {
+    apiConfig[ELabel.trending] = {
+      data: trendingHook.data || null,
+      isLoading: trendingHook.isLoading,
+      refetch: trendingHook.refetch
+    };
+  }
 
-  const booksData =
-    label === ELabel.recommended
-      ? recommendedData?.items || []
-      : productsData?.items || [];
-  const metaData =
-    label === ELabel.recommended ? recommendedData?.meta : productsData?.meta;
-  const isLoading =
-    label === ELabel.recommended ? isLoadingRecommended : isLoadingProducts;
+  if (apiConfig[ELabel.bestSeller]) {
+    apiConfig[ELabel.bestSeller] = {
+      data: bestSellerHook.data || null,
+      isLoading: bestSellerHook.isLoading,
+      refetch: bestSellerHook.refetch
+    };
+  }
 
-  // Gọi API khi label thay đổi
-  useEffect(() => {
-    if (label) {
-      if (label === ELabel.recommended) {
-        refetchRecommended();
-      } else {
-        refetchProducts();
-      }
-    }
-  }, [label, refetchProducts, refetchRecommended]);
+  if (apiConfig[ELabel.recommended]) {
+    apiConfig[ELabel.recommended] = {
+      data: recommendedHook.data || null,
+      isLoading: recommendedHook.isLoading,
+      refetch: recommendedHook.refetch
+    };
+  }
+
+  if (apiConfig[ELabel.exclusive]) {
+    apiConfig[ELabel.exclusive] = {
+      data: exclusiveHook.data || null,
+      isLoading: exclusiveHook.isLoading,
+      refetch: exclusiveHook.refetch
+    };
+  }
+
+  if (apiConfig[ELabel.new]) {
+    apiConfig[ELabel.new] = {
+      data: newReleasesHook.data || null,
+      isLoading: newReleasesHook.isLoading,
+      refetch: newReleasesHook.refetch
+    };
+  }
+
+  if (apiConfig[ELabel.popular]) {
+    apiConfig[ELabel.popular] = {
+      data: popularHook.data || null,
+      isLoading: popularHook.isLoading,
+      refetch: popularHook.refetch
+    };
+  }
+
+  if (apiConfig.default) {
+    apiConfig.default = {
+      data: defaultHook.data || null,
+      isLoading: defaultHook.isLoading,
+      refetch: defaultHook.refetch
+    };
+  }
+
+  // Lấy data và loading state dựa trên label hiện tại
+  const currentConfig = label && apiConfig[label] ? apiConfig[label] : apiConfig.default;
+  const booksData = currentConfig?.data?.items || [];
+  const metaData = currentConfig?.data?.meta;
+  const isLoading = currentConfig?.isLoading || false;
 
   React.useEffect(() => {
     if (!api) {

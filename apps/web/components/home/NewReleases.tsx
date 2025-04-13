@@ -12,11 +12,10 @@ function NewReleases() {
   const router = useRouter();
   const params: IRequestProduct = {
     page: 1,
-    limit: 10,
-    label: ELabel.new,
+    limit: 10
   };
 
-  const { data, isLoading } = useProducts().getProducts(params);
+  const { data, isLoading } = useProducts().getNewRelease(params);
   const booksData = data?.items || [];
 
   const handleNavigateToList = () => {

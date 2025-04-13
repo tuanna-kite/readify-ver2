@@ -9,6 +9,11 @@ export const AUTHOR_QUERY_KEY = {
 export const PRODUCT_QUERY_KEY = {
   products: "products",
   recommended: "recommended",
+  trending: "trending",
+  bestSeller: "best-sellers",
+  newRelease: "newRelease",
+  popular: "popular",
+  exclusive: "exclusive"
 };
 
 export const REVIEW_QUERY_KEY = {

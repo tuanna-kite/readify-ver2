@@ -21,11 +21,10 @@ function ExclusiveContent() {
 
   const params: IRequestProduct = {
     page: 1,
-    limit: 10,
-    label: ELabel.exclusive
+    limit: 10
   };
 
-  const { data, isLoading } = useProducts().getProducts(params);
+  const { data, isLoading } = useProducts().getExclusive(params);
   const booksData = data?.items || [];
 
 const handleNavigateToList = () => {
