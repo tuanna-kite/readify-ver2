@@ -13,7 +13,7 @@ export default function Custom404() {
   }
   return (
     <div className="py-10 px-6 flex-1 flex flex-col">
-      <Image src="/images/logo.png" alt="Logo" width={182} height={48} />
+      <Image className="cursor-pointer" onClick={handleGoBack} src="/images/logo.png" alt="Logo" width={182} height={48} />
       <div className="flex flex-col items-center justify-center gap-16 flex-1">
         <div className="">
           <div className="text-3xl font-bold">Xin lỗi, không tìm thấy trang!</div>

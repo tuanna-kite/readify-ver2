@@ -212,8 +212,8 @@ const CarouselPrevious = React.forwardRef<
           : " left-1/2 -translate-x-1/2 rotate-90",
         className
       )}
-      disabled={!canScrollPrev}
-      onClick={scrollPrev}
+      disabled={props?.disabled || !canScrollPrev}
+      onClick={props?.onClick || scrollPrev}
       {...props}
     >
       <ChevronLeft className="h-4 w-4"/>
@@ -241,8 +241,8 @@ const CarouselNext = React.forwardRef<
           : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
         className
       )}
-      disabled={!canScrollNext}
-      onClick={scrollNext}
+      disabled={props?.disabled || !canScrollNext}
+      onClick={props?.onClick || scrollNext}
       {...props}
     >
       <ChevronRight className="h-4 w-4" />

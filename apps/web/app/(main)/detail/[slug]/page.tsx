@@ -7,8 +7,16 @@ import Feedback from "@/components/home/products/detail/Feedback";
 import Favorite from "@/components/home/products/detail/Favorite";
 import { Connect } from "@/components/home/Connect";
 import Details from "@/components/home/products/detail/Details";
+import { useParams } from 'next/navigation';
 
 function DetailProduct() {
+
+  const params = useParams();
+
+  console.log("params----", params);
+
+  const slug = params?.slug as string
+
   return (
     <div className="py-[156px] md:px-6">
       <div className="flex md:gap-16 gap-6 md:flex-row flex-col">
@@ -28,13 +36,13 @@ function DetailProduct() {
           </div>
         </div>
         <div className="basis-2/3 flex flex-col gap-12">
-          <Details />
-          <About />
-          <Feedback />
+          {/*<Details />*/}
+          {/*<About />*/}
+          {/*<Feedback />*/}
         </div>
       </div>
 
-      <Favorite />
+      {/*<Favorite />*/}
       <Connect />
     </div>
   );

@@ -8,41 +8,32 @@ import { FreeMode } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Toggle } from "@/components/ui/toggle";
 import BookCard from "@/components/common/BookItem";
-import { bookDatas } from "@/ultils/dataBook";
+import { useQueryClient } from '@tanstack/react-query';
+import { CATEGORY_QUERY_KEY } from '@/lib/apis/utils/query-key';
+import { IRequestProduct, useProducts } from '@/hooks/useProduct';
+import { ELabel } from '@/lib/apis/interfaces';
+import { useRouter } from 'next/navigation';
 
-
-const datClick = [
-  {
-    id: 1,
-    title: "Tài chính",
-  },
-  {
-    id: 2,
-    title: "Tâm lý",
-  },
-  {
-    id: 3,
-    title: "Ngôn tình",
-  },
-  {
-    id: 4,
-    title: "Trinh thám",
-  },
-  {
-    id: 5,
-    title: "Sách thiếu nhi",
-  },
-  {
-    id: 6,
-    title: "Sức khoẻ",
-  },
-  {
-    id: 7,
-    title: "Làm đẹp",
-  }
-]
 
 function ExclusiveContent() {
+  const queryClient = useQueryClient()
+  const router = useRouter()
+
+  const params: IRequestProduct = {
+    page: 1,
+    limit: 10,
+    label: ELabel.exclusive
+  };
+
+  const { data, isLoading } = useProducts().getProducts(params);
+  const booksData = data?.items || [];
+
+const handleNavigateToList = () => {
+  router.push(`/list?label=${ELabel.exclusive}`)
+}
+
+  const datClick = queryClient.getQueryData([CATEGORY_QUERY_KEY.categories])
+
   // @ts-ignore
   return (
     <div className="md:py-16 my-6">
@@ -74,34 +65,29 @@ function ExclusiveContent() {
             modules={[FreeMode]}
             className="mySwiper"
           >
-            {
-              datClick.map((item) => (
-                <SwiperSlide key={item.id}>
-                  <Toggle className="w-full rounded-full flex items-center justify-center px-6 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50">
-                    {item.title}
-                  </Toggle>
-                </SwiperSlide>
-              ))
-            }
+            {/*{*/}
+            {/*  dataC.map((item) => (*/}
+            {/*    <SwiperSlide key={item.id}>*/}
+            {/*      <Toggle className="w-full rounded-full flex items-center justify-center px-6 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50">*/}
+            {/*        {item.title}*/}
+            {/*      </Toggle>*/}
+            {/*    </SwiperSlide>*/}
+            {/*  ))*/}
+            {/*}*/}
           </Swiper>
         </div>
       </div>
       <div className="md:py-12 py-8">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8">
-          {bookDatas.map((book) => (
+          {booksData.map((book) => (
             <BookCard
               key={book.id}
-              title={book.title}
-              author={book.author}
-              coverImage={book.coverImage}
-              originalPrice={book.originalPrice}
-              salePrice={book.salePrice}
-              label="HOT"
+              data={book}
             />
           ))}
         </div>
         <div className="flex justify-center mt-8">
-          <button className="flex items-center justify-center px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+          <button onClick={handleNavigateToList} className="flex items-center justify-center px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
             Xem thêm
             <svg
               className="w-4 h-4 ml-2"

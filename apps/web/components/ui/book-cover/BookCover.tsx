@@ -23,7 +23,7 @@ export const BookCover = ({ imageUrl, active }: Props) => {
           <img
             src={imageUrl}
             alt={imageUrl}
-            className="w-full aspect-[3/4]"
+            className="w-full aspect-[3/4] "
           />
           <div style={{
             background: 'linear-gradient(90deg, rgba(2, 0, 36, 0.16) 0%, rgba(0, 0, 0, 0.2) 1.8%, rgba(255, 255, 255, 0.144) 3.2%, rgba(0, 0, 0, 0.132) 5%, rgba(247, 254, 255, 0.112) 10%, rgba(255, 255, 255, 0) 50%)'

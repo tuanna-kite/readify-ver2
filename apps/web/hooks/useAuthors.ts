@@ -2,7 +2,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import API_CLIENT from "@/lib/apis/api-client";
 import { ApiRoutes } from "@/lib/routes/ApiRoutes";
 import toast from 'react-hot-toast';
-import { IDataWithPagination, IRequestParams } from '@/lib/apis/interfaces/auth';
+import { IDataWithPagination, IRequestParams } from '@/lib/apis/interfaces';
 import { AUTHOR_QUERY_KEY } from '@/lib/apis/utils/query-key';
 
 export interface IAuthor {

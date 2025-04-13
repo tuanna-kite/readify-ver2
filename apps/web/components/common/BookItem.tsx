@@ -1,22 +1,19 @@
 "use client";
 
 import { useRouter } from 'next/navigation';
+import { formatCurrency } from '@/ultils';
 import { Routes } from '@/lib/routes/routes';
+import { IProduct } from '@/hooks/useProduct';
 
 interface PropsBook {
-  title: string;
-  author: string;
-  coverImage: string;
-  originalPrice: string;
-  salePrice: string;
-  label: string;
+  data: IProduct
 }
 
-const BookCard = (data: PropsBook) => {
+const BookCard = ({ data }: PropsBook) => {
   const router = useRouter();
 
   const handleNavigateToProductDetail = () => {
-    router.push(`${Routes.product}/1`);
+    router.push(Routes.detailSlug(data.slug));
   }
 
   return (
@@ -25,8 +22,8 @@ const BookCard = (data: PropsBook) => {
       <div className="relative mb-2">
         <div className="rounded-3xl overflow-hidden shadow-md">
           <img
-            src={data.coverImage}
-            alt={data.title}
+            src={data.thumbnail}
+            alt={data.name}
             className="w-full aspect-[3/4] object-cover"
           />
         </div>
@@ -41,13 +38,13 @@ const BookCard = (data: PropsBook) => {
       </div>
 
       {/* Book info */}
-      <div className="text-lg font-medium truncate mt-5">{data.title}</div>
-      <div className="text-gray-500 text-sm">{data.author}</div>
+      <div className="text-lg font-medium truncate mt-5">{data.name}</div>
+      <div className="text-gray-500 text-sm">{data.author.name}</div>
 
       {/* Price info */}
       <div className="flex items-center">
-        <span className="text-amber-500 font-bold text-xl">{data.salePrice}</span>
-        <span className="text-gray-400 line-through text-sm ml-2">{data.originalPrice}</span>
+        <span className="text-amber-500 font-bold text-xl">{formatCurrency(data.price)}</span>
+        <span className="text-gray-400 line-through text-sm ml-2">{formatCurrency(data.originalPrice)}</span>
       </div>
     </div>
   );

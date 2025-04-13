@@ -9,7 +9,7 @@ import SearchPopup from "@/components/layout/navbar/SearchPopup";
 import { useAuthContext } from "@/context/AuthProvider";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { ArrowDown2, CloseCircle, Heart } from "iconsax-react";
+import { ArrowDown2, CloseCircle } from "iconsax-react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   DropdownMenu,
@@ -18,21 +18,8 @@ import {
 } from "@/components/ui/dropdown";
 import { DropdownMenuItem } from "@/components/ui/menu";
 import { isLaptop } from "@/ultils";
-import { IRequestParams } from '@/lib/apis/interfaces/auth';
-import { useAuthors } from '@/hooks/useAuthors';
-import { useCategory } from '@/hooks/useCategory';
-
-const NavbarRoutes: { name: string; path: string }[] = [
-  { name: "Phổ biến nhất", path: Routes.product },
-  { name: "Tâm lý học tội phạm", path: Routes.product },
-  { name: "Lịch sử - Địa lý", path: Routes.product },
-  { name: "Thơ - Tản văn", path: Routes.product },
-  { name: "Sức khoẻ", path: Routes.product },
-  { name: "Tiểu thuyết", path: Routes.product },
-  { name: "Tôn giáo", path: Routes.product },
-  { name: "Chữa lành", path: Routes.product },
-  { name: "Thể thao", path: Routes.product },
-];
+import { IRequestParams } from "@/lib/apis/interfaces";
+import { useCategory } from "@/hooks/useCategory";
 
 function Navbar() {
   const pathname = usePathname();
@@ -43,13 +30,13 @@ function Navbar() {
   const [isFlashSale, setIsFlashSale] = useState(pathname === Routes.home);
   const params: IRequestParams = {
     page: 1,
-    limit: 9
+    limit: 9,
   };
 
-  const { data: categoriesData, isLoading } = useCategory().getCategories(params);
+  const { data: categoriesData, isLoading } =
+    useCategory().getCategories(params);
 
   const categoriesList = categoriesData?.items || [];
-
 
   useEffect(() => {
     setIsFlashSale(pathname === Routes.home);
@@ -81,8 +68,8 @@ function Navbar() {
   };
 
   const handleNavigateToProduct = (slug: string) => {
-    router.push(`${Routes.product}?category=${slug}`);
-  }
+    router.push(Routes.listByCategory(slug));
+  };
 
   useEffect(() => {
     const handleScroll = () => {

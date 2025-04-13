@@ -6,7 +6,7 @@ import { SubmitHandler, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAuth } from '@/hooks/useAuth';
 import { z } from 'zod';
-import { ISignUpData, ISignUpResponse } from '@/lib/apis/interfaces/auth';
+import { ISignUpData, ISignUpResponse } from '@/lib/apis/interfaces';
 import toast from 'react-hot-toast';
 import { useMutation } from '@tanstack/react-query';
 import { POST } from '@/app/api/auth/sign-up/route';

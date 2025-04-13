@@ -1,21 +1,73 @@
+import { useMutation, useQuery, UseQueryOptions } from "@tanstack/react-query";
+import API_CLIENT from "@/lib/apis/api-client";
 import { ApiRoutes } from "@/lib/routes/ApiRoutes";
-import { useQuery } from '@tanstack/react-query';
+import toast from 'react-hot-toast';
+import { ELabel, IDataWithPagination, IRequestParams } from '@/lib/apis/interfaces';
+import { CATEGORY_QUERY_KEY, PRODUCT_QUERY_KEY } from '@/lib/apis/utils/query-key';
+import { IAuthor } from '@/hooks/useAuthors';
 
-export function useProduct() {
-  // const bestSellersQuery = useQuery({
-  //   queryKey: ["BestSellers"],
-  //   queryFn: async () => {
-  //     try {
-  //       const res = await API_CLIENT.get(ApiRoutes.products.bestSellers);
-  //       return res.data || null;
-  //     } catch (error) {
-  //       console.error("Error fetching user:", error);
-  //       return null;
-  //     }
-  //   },
-  //   staleTime: 1000 * 60 * 5, // Cache for 5 minutes
-  //   retry: false,
-  // });
-  //
-  // return {bestSellersQuery}
+export interface ISeries {
+  id: string
+  createdAt: string
+  updatedAt: string
+  deletedAt: any
+  name: string
+  slug: string
+  description: any
+}
+
+export interface IProduct {
+  id: string
+  createdAt: string
+  updatedAt: string
+  deletedAt: any
+  slug: string
+  name: string
+  thumbnail: string
+  summary: string
+  description: string
+  price: number
+  originalPrice: number
+  year: number
+  label: string
+  seriesId: string
+  authorId: string
+  categories: any[]
+  author: IAuthor
+  tags: any[]
+  series: ISeries
+}
+
+export interface IRequestProduct extends IRequestParams {
+  label?: ELabel
+  search?: string
+}
+
+export function useProducts() {
+  const getProducts = (params: IRequestProduct, options?: Omit<UseQueryOptions<IDataWithPagination<IProduct[]>, Error>, 'queryKey' | 'queryFn'>) => useQuery({
+    queryKey: [PRODUCT_QUERY_KEY.products, params],
+    queryFn: async () => {
+      const response = await API_CLIENT.get<IDataWithPagination<IProduct[]>>(ApiRoutes.products.productsPaginate, {
+        params: params
+      });
+      return response.data;
+    },
+    ...options
+  });
+
+  const getRecommended = (params: IRequestProduct, options?: Omit<UseQueryOptions<IDataWithPagination<IProduct[]>, Error>, 'queryKey' | 'queryFn'>) => useQuery({
+    queryKey: [PRODUCT_QUERY_KEY.recommended, params],
+    queryFn: async () => {
+      const response = await API_CLIENT.get<IDataWithPagination<IProduct[]>>(ApiRoutes.products.recommended, {
+        params: params
+      });
+      return response.data;
+    },
+    ...options
+  });
+
+  return {
+    getProducts,
+    getRecommended
+  };
 }

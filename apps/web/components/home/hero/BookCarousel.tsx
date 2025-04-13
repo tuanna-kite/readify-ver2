@@ -38,7 +38,7 @@ function BookCarousel({ images }: { images: string[] }) {
   }
 
   return (
-    <div className="w-full md:w-1/2">
+    <div className="w-full md:w-1/2 xl:w-3/5">
       <Carousel
         setApi={setApi}
         className="w-full z-20"

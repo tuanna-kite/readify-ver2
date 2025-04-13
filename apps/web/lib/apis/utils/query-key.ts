@@ -8,7 +8,7 @@ export const AUTHOR_QUERY_KEY = {
 
 export const PRODUCT_QUERY_KEY = {
   products: "products",
-  bestSellers: "bestSellers",
+  recommended: "recommended",
 };
 
 export const USER_QUERY_KEY = {

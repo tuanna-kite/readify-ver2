@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/carousel";
 import { isMobile, isTablet } from '@/ultils';
 import { useAuthors } from '@/hooks/useAuthors';
-import { IRequestParams } from '@/lib/apis/interfaces/auth';
+import { IRequestParams } from '@/lib/apis/interfaces';
 
 interface IListAuthorProps {}
 
