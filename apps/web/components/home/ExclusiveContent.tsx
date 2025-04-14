@@ -11,14 +11,15 @@ import { useQueryClient } from "@tanstack/react-query";
 import { CATEGORY_QUERY_KEY } from "@/lib/apis/utils/query-key";
 import { IRequestProduct, useProducts } from "@/hooks/useProduct";
 import { ELabel } from "@/lib/apis/interfaces";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useCategory } from "@/hooks/useCategory";
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 
 function ExclusiveContent() {
   const queryClient = useQueryClient();
   const router = useRouter();
-  const [categoryId, setCategoryId] = React.useState<string | undefined>();
+  const searchParams = useSearchParams();
+  const [categoryId, setCategoryId] = React.useState<string | undefined>(searchParams.get('category') || undefined);
 
   const params: IRequestProduct = {
     page: 1,
@@ -38,6 +39,13 @@ function ExclusiveContent() {
 
   const handleToggleCategories = (id: string) => {
     setCategoryId(id);
+    const newSearchParams = new URLSearchParams(searchParams.toString());
+    if (id) {
+      newSearchParams.set('category', id);
+    } else {
+      newSearchParams.delete('category');
+    }
+    router.push(`?${newSearchParams.toString()}`);
   };
 
   const handleNavigateToList = () => {
@@ -62,7 +70,7 @@ function ExclusiveContent() {
               <ToggleGroup
                 type="single"
                 value={categoryId}
-                onValueChange={setCategoryId}
+                onValueChange={handleToggleCategories}
                 variant="outline"
                 className="flex gap-4"
               >

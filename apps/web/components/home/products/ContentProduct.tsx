@@ -24,7 +24,7 @@ import {
 } from "@/components/ui/carousel";
 import BookCard from "@/components/common/BookItem";
 import { IProduct, IRequestProduct, useProducts } from "@/hooks/useProduct";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from 'next/navigation';
 import { ELabel, IDataWithPagination } from "@/lib/apis/interfaces";
 import { useCategory } from '@/hooks/useCategory';
 
@@ -44,7 +44,9 @@ function ContentProduct({ title }: ContentProductProps) {
   const [current, setCurrent] = React.useState(0);
   const [count, setCount] = React.useState(0);
   const params = useSearchParams();
+  const router = useRouter();
   const label = params.get("label") as ELabel | undefined;
+  const category = params.get("category");
   const request: IRequestProduct = {
     page: 1,
     limit: 12,
@@ -196,13 +198,25 @@ function ContentProduct({ title }: ContentProductProps) {
     });
   }, [api]);
 
+const handleToggleCategories = (id: string) => {
+    setCategoryId(id);
+    const categoryItem = listFilter.find((item) => item.id === id);
+    const newSearchParams = new URLSearchParams(params.toString());
+    if (categoryItem) {
+      newSearchParams.set('category', categoryItem.name);
+    } else {
+      newSearchParams.delete('category');
+    }
+    router.push(`?${newSearchParams.toString()}`);
+  };
+
   return (
     <>
       {title && (
         <div className="flex justify-between md:flex-row gap-4 flex-col">
-          <div className="text-2xl md:text-4xl font-bold">{title}</div>
+          <div className="text-2xl md:text-4xl font-bold">{category || title}</div>
           <div className="flex gap-3">
-            <Select value={categoryId} onValueChange={setCategoryId}>
+            <Select value={categoryId} onValueChange={handleToggleCategories}>
               <SelectTrigger className="h-12 rounded-lg border-zinc-400 px-[14px] py-[5px]">
                 <SelectValue placeholder="Select Filter" />
               </SelectTrigger>
