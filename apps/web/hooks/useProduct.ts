@@ -41,6 +41,7 @@ export interface IProduct {
 export interface IRequestProduct extends IRequestParams {
   label?: ELabel
   search?: string
+  categoryId?: string
 }
 
 export function useProducts() {

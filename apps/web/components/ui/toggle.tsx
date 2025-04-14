@@ -14,7 +14,7 @@ const toggleVariants = cva(
         default: "bg-transparent",
         "custom-outline": "border border-zinc-300 bg-transparent shadow-sm hover:bg-zinc-100 hover:text-accent-foreground data-[state=on]:bg-green-100 data-[state=on]:text-green-500 data-[state=on]:border-green-500",
         outline:
-          "border border-zinc-300 border-input bg-transparent shadow-sm hover:bg-accent hover:text-accent-foreground data-[state=on]:bg-green-200 data-[state=on]:text-green-500 data-[state=on]:border-green-500",
+          "border bg-red-500 border-zinc-300 border-input bg-transparent shadow-sm hover:bg-accent hover:text-accent-foreground data-[state=on]:bg-green-200 data-[state=on]:text-green-500 data-[state=on]:border-green-500",
       },
       size: {
         default: "h-9 min-w-9",

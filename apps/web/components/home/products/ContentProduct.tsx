@@ -26,6 +26,7 @@ import BookCard from "@/components/common/BookItem";
 import { IProduct, IRequestProduct, useProducts } from "@/hooks/useProduct";
 import { useSearchParams } from "next/navigation";
 import { ELabel, IDataWithPagination } from "@/lib/apis/interfaces";
+import { useCategory } from '@/hooks/useCategory';
 
 interface ContentProductProps {
   title?: string;
@@ -38,21 +39,7 @@ interface ApiConfig {
 }
 
 function ContentProduct({ title }: ContentProductProps) {
-  const [value, setValue] = useState("1");
-
-  const listFilter = [
-    { label: "Phổ biến nhất", value: "1" },
-    { label: "Thơ - Tản văn", value: "2" },
-    { label: "Tôn Giáo", value: "3" },
-    { label: "Tâm lý học tội phạm", value: "4" },
-    { label: "Sức khoẻ", value: "5" },
-    { label: "Chữa lành", value: "6" },
-    { label: "Lịch sử - Địa lý", value: "7" },
-    { label: "Tiểu thuyết", value: "8" },
-    { label: "Thể thao", value: "9" },
-    { label: "Pháp luật", value: "10" },
-  ];
-
+  const [categoryId, setCategoryId] = useState<string | undefined>();
   const [api, setApi] = React.useState<CarouselApi>();
   const [current, setCurrent] = React.useState(0);
   const [count, setCount] = React.useState(0);
@@ -61,8 +48,11 @@ function ContentProduct({ title }: ContentProductProps) {
   const request: IRequestProduct = {
     page: 1,
     limit: 12,
+    categoryId: categoryId
   };
 
+  const {data: categoriesData} = useCategory().getCategories({page: 1, limit: 10})
+  const listFilter = categoriesData?.items || [];
   // Tạo một object để quản lý tất cả các API và data
   const apiConfig: Partial<Record<ELabel | "default", ApiConfig>> = {
     [ELabel.trending]: {
@@ -212,14 +202,14 @@ function ContentProduct({ title }: ContentProductProps) {
         <div className="flex justify-between md:flex-row gap-4 flex-col">
           <div className="text-2xl md:text-4xl font-bold">{title}</div>
           <div className="flex gap-3">
-            <Select value={value} onValueChange={setValue}>
+            <Select value={categoryId} onValueChange={setCategoryId}>
               <SelectTrigger className="h-12 rounded-lg border-zinc-400 px-[14px] py-[5px]">
-                <SelectValue placeholder="Select a fruit" />
+                <SelectValue placeholder="Select Filter" />
               </SelectTrigger>
               <SelectContent className="bg-white">
                 <SelectGroup>
                   {listFilter.map((item) => (
-                    <SelectItem value={item.value}>{item.label}</SelectItem>
+                    <SelectItem value={item.id}>{item.name}</SelectItem>
                   ))}
                 </SelectGroup>
               </SelectContent>
