@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import {
   Select,
   SelectContent,
@@ -23,7 +23,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import BookCard from "@/components/common/BookItem";
-import { IRequestProduct, useProducts, IProduct } from "@/hooks/useProduct";
+import { IProduct, IRequestProduct, useProducts } from "@/hooks/useProduct";
 import { useSearchParams } from "next/navigation";
 import { ELabel, IDataWithPagination } from "@/lib/apis/interfaces";
 
@@ -60,69 +60,75 @@ function ContentProduct({ title }: ContentProductProps) {
   const label = params.get("label") as ELabel | undefined;
   const request: IRequestProduct = {
     page: 1,
-    limit: 12
+    limit: 12,
   };
 
   // Tạo một object để quản lý tất cả các API và data
-  const apiConfig: Partial<Record<ELabel | 'default', ApiConfig>> = {
+  const apiConfig: Partial<Record<ELabel | "default", ApiConfig>> = {
     [ELabel.trending]: {
       data: null,
       isLoading: false,
-      refetch: null
+      refetch: null,
     },
     [ELabel.bestSeller]: {
       data: null,
       isLoading: false,
-      refetch: null
+      refetch: null,
     },
     [ELabel.recommended]: {
       data: null,
       isLoading: false,
-      refetch: null
+      refetch: null,
     },
     [ELabel.exclusive]: {
       data: null,
       isLoading: false,
-      refetch: null
+      refetch: null,
     },
     [ELabel.new]: {
       data: null,
       isLoading: false,
-      refetch: null
+      refetch: null,
     },
     [ELabel.popular]: {
       data: null,
       isLoading: false,
-      refetch: null
+      refetch: null,
     },
     default: {
       data: null,
       isLoading: false,
-      refetch: null
-    }
+      refetch: null,
+    },
   };
 
   // Khởi tạo các hook và lưu vào apiConfig
-  const trendingHook = useProducts().getTrending(request, { 
-    enabled: label === ELabel.trending 
+  const trendingHook = useProducts().getTrending(request, {
+    enabled: label === ELabel.trending,
   });
-  const bestSellerHook = useProducts().getBestSeller(request, { 
-    enabled: label === ELabel.bestSeller 
+  const bestSellerHook = useProducts().getBestSeller(request, {
+    enabled: label === ELabel.bestSeller,
   });
-  const recommendedHook = useProducts().getRecommended(request, { 
-    enabled: label === ELabel.recommended 
+  const recommendedHook = useProducts().getRecommended(request, {
+    enabled: label === ELabel.recommended,
   });
-  const exclusiveHook = useProducts().getExclusive(request, { 
-    enabled: label === ELabel.exclusive 
+  const exclusiveHook = useProducts().getExclusive(request, {
+    enabled: label === ELabel.exclusive,
   });
-  const newReleasesHook = useProducts().getNewRelease(request, { 
-    enabled: label === ELabel.new 
+  const newReleasesHook = useProducts().getProducts(
+    {
+      ...request,
+      label: ELabel.new,
+    },
+    {
+      enabled: label === ELabel.new,
+    },
+  );
+  const popularHook = useProducts().getPopular(request, {
+    enabled: label === ELabel.popular,
   });
-  const popularHook = useProducts().getPopular(request, { 
-    enabled: label === ELabel.popular 
-  });
-  const defaultHook = useProducts().getProducts(request, { 
-    enabled: !label 
+  const defaultHook = useProducts().getProducts(request, {
+    enabled: !label,
   });
 
   // Cập nhật data cho từng config
@@ -130,7 +136,7 @@ function ContentProduct({ title }: ContentProductProps) {
     apiConfig[ELabel.trending] = {
       data: trendingHook.data || null,
       isLoading: trendingHook.isLoading,
-      refetch: trendingHook.refetch
+      refetch: trendingHook.refetch,
     };
   }
 
@@ -138,7 +144,7 @@ function ContentProduct({ title }: ContentProductProps) {
     apiConfig[ELabel.bestSeller] = {
       data: bestSellerHook.data || null,
       isLoading: bestSellerHook.isLoading,
-      refetch: bestSellerHook.refetch
+      refetch: bestSellerHook.refetch,
     };
   }
 
@@ -146,7 +152,7 @@ function ContentProduct({ title }: ContentProductProps) {
     apiConfig[ELabel.recommended] = {
       data: recommendedHook.data || null,
       isLoading: recommendedHook.isLoading,
-      refetch: recommendedHook.refetch
+      refetch: recommendedHook.refetch,
     };
   }
 
@@ -154,7 +160,7 @@ function ContentProduct({ title }: ContentProductProps) {
     apiConfig[ELabel.exclusive] = {
       data: exclusiveHook.data || null,
       isLoading: exclusiveHook.isLoading,
-      refetch: exclusiveHook.refetch
+      refetch: exclusiveHook.refetch,
     };
   }
 
@@ -162,7 +168,7 @@ function ContentProduct({ title }: ContentProductProps) {
     apiConfig[ELabel.new] = {
       data: newReleasesHook.data || null,
       isLoading: newReleasesHook.isLoading,
-      refetch: newReleasesHook.refetch
+      refetch: newReleasesHook.refetch,
     };
   }
 
@@ -170,7 +176,7 @@ function ContentProduct({ title }: ContentProductProps) {
     apiConfig[ELabel.popular] = {
       data: popularHook.data || null,
       isLoading: popularHook.isLoading,
-      refetch: popularHook.refetch
+      refetch: popularHook.refetch,
     };
   }
 
@@ -178,12 +184,13 @@ function ContentProduct({ title }: ContentProductProps) {
     apiConfig.default = {
       data: defaultHook.data || null,
       isLoading: defaultHook.isLoading,
-      refetch: defaultHook.refetch
+      refetch: defaultHook.refetch,
     };
   }
 
   // Lấy data và loading state dựa trên label hiện tại
-  const currentConfig = label && apiConfig[label] ? apiConfig[label] : apiConfig.default;
+  const currentConfig =
+    label && apiConfig[label] ? apiConfig[label] : apiConfig.default;
   const booksData = currentConfig?.data?.items || [];
   const metaData = currentConfig?.data?.meta;
   const isLoading = currentConfig?.isLoading || false;
@@ -265,10 +272,7 @@ function ContentProduct({ title }: ContentProductProps) {
               className="w-full grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8"
             >
               {booksData.map((item) => (
-                <BookCard
-                  key={item.id}
-                  data={item}
-                />
+                <BookCard key={item.id} data={item} />
               ))}
             </CarouselItem>
           </CarouselContent>
