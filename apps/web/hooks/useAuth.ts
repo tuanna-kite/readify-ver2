@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Routes } from "@/lib/routes/routes";
 import { ApiRoutes } from "@/lib/routes/ApiRoutes";
 import { queryClient } from "@/context/QueryBuilder";
-import { ISignUpData, ISignUpResponse } from "@/lib/apis/interfaces/auth";
+import { ISignUpData, ISignUpResponse } from "@/lib/apis/interfaces";
 import toast from "react-hot-toast";
 import { USER_QUERY_KEY } from "@/lib/apis/utils/query-key";
 

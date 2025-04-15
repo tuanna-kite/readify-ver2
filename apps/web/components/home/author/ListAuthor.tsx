@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/carousel";
 import { isMobile, isTablet } from '@/ultils';
 import { useAuthors } from '@/hooks/useAuthors';
-import { IRequestParams } from '@/lib/apis/interfaces/auth';
+import { IRequestParams } from '@/lib/apis/interfaces';
 
 interface IListAuthorProps {}
 
@@ -24,7 +24,7 @@ function ListAuthor({}: IListAuthorProps) {
     limit: itemsPerPage
   };
 
-  const { data: authorsData, isLoading } = useAuthors().getAuthors(params);
+  const { data: authorsData, isLoading, isFetching } = useAuthors().getAuthors(params);
 
   useEffect(() => {
     const handleResize = () => {
@@ -62,7 +62,7 @@ function ListAuthor({}: IListAuthorProps) {
     });
   }, [api]);
 
-  if (isLoading) {
+  if (isLoading && !authorsData) {
     return <div>Đang tải...</div>;
   }
 
@@ -93,6 +93,7 @@ function ListAuthor({}: IListAuthorProps) {
                           src={profile.image || "/images/books/book1.jpeg"}
                           alt={profile.name}
                           className="w-full aspect-square object-cover rounded-3xl shadow-md"
+                          loading="lazy"
                         />
                         <p className="mt-4 font-semibold text-base">
                           {profile.name}
@@ -111,6 +112,7 @@ function ListAuthor({}: IListAuthorProps) {
       </Carousel>
       <div className="mt-4 text-center text-base">
         {current} / {count}
+        {isFetching && <div className="text-sm text-gray-500">Đang tải thêm...</div>}
       </div>
     </div>
   );

@@ -2,6 +2,8 @@ import { cn } from '@/lib/utils';
 import {motion} from 'framer-motion';
 import { ArrowRight } from 'iconsax-react';
 import React from 'react';
+import { useRouter } from 'next/navigation';
+import { Routes } from '@/lib/routes/routes';
 
 type Props = {
   imageUrl: string;
@@ -10,12 +12,17 @@ type Props = {
 
 export const BookCover = ({ imageUrl, active }: Props) => {
   return (
-    <div>
+    <motion.div
+      whileHover={{
+      scale: 1.05,
+      transition: {duration: 0.3},
+    }}>
       <motion.div
         initial={{y: 0, opacity: 1}}
         animate={active ? {y: -20, opacity: 1} : {}}
         transition={{duration: 0.5}}
-        className={cn(`relative z-20 w-full h-full max-w-[284px]`)}
+        className={cn(`relative z-20 w-full h-full max-w-[284px] cursor-pointer`)}
+
       >
         <div className={cn("relative rounded-3xl overflow-hidden shadow-md", {
           'rounded-b-none': active,
@@ -23,7 +30,7 @@ export const BookCover = ({ imageUrl, active }: Props) => {
           <img
             src={imageUrl}
             alt={imageUrl}
-            className="w-full aspect-[3/4]"
+            className="w-full aspect-[3/4] "
           />
           <div style={{
             background: 'linear-gradient(90deg, rgba(2, 0, 36, 0.16) 0%, rgba(0, 0, 0, 0.2) 1.8%, rgba(255, 255, 255, 0.144) 3.2%, rgba(0, 0, 0, 0.132) 5%, rgba(247, 254, 255, 0.112) 10%, rgba(255, 255, 255, 0) 50%)'
@@ -51,6 +58,6 @@ export const BookCover = ({ imageUrl, active }: Props) => {
           Sách thịnh hành
         </motion.div>
       </motion.div>
-    </div>
+    </motion.div>
   );
 };

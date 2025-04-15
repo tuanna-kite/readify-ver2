@@ -1,12 +1,27 @@
+"use client";
+
 import React from "react";
 import BookCarousel from "@/components/home/hero/BookCarousel";
+import { IRequestProduct, useProducts } from '@/hooks/useProduct';
+import { ELabel } from '@/lib/apis/interfaces';
 
 function Hero() {
+
+  const params: IRequestProduct = {
+    page: 1,
+    limit: 6,
+    label: ELabel.new,
+  };
+
+  const { data, isLoading } = useProducts().getProducts(params);
+  const booksData = data?.items || [];
+  const imagesBooksCarousel = booksData.map((book) => book.thumbnail || '');
+
   return (
     <div className="relative md:pt-[120px] lg:pt-[200px] pt-20 bg-primary-100">
-      <div className="p-6 md:max-w-3xl max-w-sm lg:max-w-5xl xl:max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
+      <div className="p-6 md:max-w-3xl max-w-sm lg:max-w-5xl xl:max-w-7xl mx-auto lg:gap-12 flex flex-col md:flex-row justify-between items-center">
         {/* Left Content */}
-        <div className="w-full px-4 xl:px-0 text-center lg:text-left space-y-4">
+        <div className="w-full md:w-1/2 xl:w-2/5 px-4 xl:px-0 text-center lg:text-left space-y-4">
           <h1 className="text-3xl md:text-[48px] lg:text-6xl font-semibold leading-tight">
             Thư Viện Sách Điện Tử
           </h1>
@@ -21,14 +36,7 @@ function Hero() {
 
         {/* Book Carousel */}
         <BookCarousel
-          images={[
-            "/images/books/book1.jpeg",
-            "/images/books/book2.jpeg",
-            "/images/books/book3.png",
-            "/images/books/book1.jpeg",
-            "/images/books/book2.jpeg",
-            "/images/books/book3.png",
-          ]}
+          content={[...booksData,...booksData]}
         />
       </div>
 

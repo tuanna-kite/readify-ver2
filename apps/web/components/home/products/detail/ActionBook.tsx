@@ -4,8 +4,14 @@ import { Heart } from 'lucide-react';
 import { BagHappy, Share } from 'iconsax-react';
 import { Routes } from '@/lib/routes/routes';
 import { useRouter } from 'next/navigation';
+import { IProduct } from '@/hooks/useProduct';
 
-export const ActionBook = () => {
+
+interface IActionProps {
+  content?: IProduct;
+}
+
+export const ActionBook = ({content}: IActionProps) => {
 
   const router = useRouter();
   const handleClickRead = () => {

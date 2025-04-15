@@ -15,11 +15,15 @@ import {
 } from '@/components/ui/carousel';
 import { Card } from "@/components/ui/card";
 import { cn } from '@/lib/utils';
+import { IProduct } from "@/hooks/useProduct";
+import { useRouter } from 'next/navigation';
+import { Routes } from '@/lib/routes/routes';
 
-function BookCarousel({ images }: { images: string[] }) {
+function BookCarousel({ content }: { content: IProduct[] }) {
   const [api, setApi] = React.useState<CarouselApi>();
   const [current, setCurrent] = React.useState(0);
-  console.log("current :", current);
+  const router = useRouter();
+
   React.useEffect(() => {
     if (!api) {
       return;
@@ -37,22 +41,28 @@ function BookCarousel({ images }: { images: string[] }) {
       }
   }
 
+  const navigateToDetail = (slug: string) => {
+    router.push(Routes.detailSlug(slug))
+  }
+
   return (
-    <div className="w-full md:w-1/2">
+    <div className="w-full md:w-1/2 xl:w-3/5">
       <Carousel
         setApi={setApi}
         className="w-full z-20"
         opts={{ loop: true, align: 'start' }}
       >
         <CarouselContent className="py-3">
-          {images.map((imgUrl, index) => {
+          {content.map((book, index) => {
             return (
               <CarouselItem key={index} className={cn("xl:basis-[33%] lg:basis-[55%] basis-[80%] pl-4", {
               })}>
-                <div className={cn("transition-transform duration-500 scale-[0.85]", {
+                <div
+                  onClick={() => navigateToDetail(book.slug)}
+                  className={cn("transition-transform duration-500 scale-[0.85]", {
                   "scale-[0.9]": renderAnimationMotion(index),
                 })}>
-                    <BookCover active={renderAnimationMotion(index)} imageUrl={imgUrl} />
+                    <BookCover active={renderAnimationMotion(index)} imageUrl={book.thumbnail} />
                 </div>
               </CarouselItem>
             )

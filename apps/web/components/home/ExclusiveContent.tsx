@@ -6,44 +6,54 @@ import "swiper/css/free-mode";
 import "swiper/css/pagination";
 import { FreeMode } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Toggle } from "@/components/ui/toggle";
 import BookCard from "@/components/common/BookItem";
-import { bookDatas } from "@/ultils/dataBook";
-
-
-const datClick = [
-  {
-    id: 1,
-    title: "Tài chính",
-  },
-  {
-    id: 2,
-    title: "Tâm lý",
-  },
-  {
-    id: 3,
-    title: "Ngôn tình",
-  },
-  {
-    id: 4,
-    title: "Trinh thám",
-  },
-  {
-    id: 5,
-    title: "Sách thiếu nhi",
-  },
-  {
-    id: 6,
-    title: "Sức khoẻ",
-  },
-  {
-    id: 7,
-    title: "Làm đẹp",
-  }
-]
+import { useQueryClient } from "@tanstack/react-query";
+import { CATEGORY_QUERY_KEY } from "@/lib/apis/utils/query-key";
+import { IRequestProduct, useProducts } from "@/hooks/useProduct";
+import { ELabel } from "@/lib/apis/interfaces";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useCategory } from "@/hooks/useCategory";
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 
 function ExclusiveContent() {
-  // @ts-ignore
+  const queryClient = useQueryClient();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [categoryId, setCategoryId] = React.useState<string | undefined>(searchParams.get('category') || undefined);
+
+  const params: IRequestProduct = {
+    page: 1,
+    limit: 10,
+    categoryId,
+  };
+
+  const { data, isLoading } = useProducts().getExclusive(params);
+  const booksData = data?.items || [];
+
+  const { data: categoriesData } = useCategory().getCategories({
+    page: 1,
+    limit: 10,
+  });
+
+  const categoriesList = categoriesData?.items || [];
+
+  const handleToggleCategories = (id: string) => {
+    setCategoryId(id);
+    const newSearchParams = new URLSearchParams(searchParams.toString());
+    if (id) {
+      newSearchParams.set('category', id);
+    } else {
+      newSearchParams.delete('category');
+    }
+    router.push(`?${newSearchParams.toString()}`);
+  };
+
+  const handleNavigateToList = () => {
+    router.push(`/list?label=${ELabel.exclusive}`);
+  };
+
+  console.log(categoryId);
+
   return (
     <div className="md:py-16 my-6">
       <div className="flex flex-col md:flex-row md:items-center md:gap-12 gap-2">
@@ -55,53 +65,41 @@ function ExclusiveContent() {
           </span>
         </div>
         <div className="flex-1 min-w-0">
-          <Swiper
-            slidesPerView={3}
-            spaceBetween={30}
-            freeMode={true}
-            loop={false}
-            breakpoints={{
-              640: {
-                slidesPerView: 1.5
-              },
-              1024: {
-                slidesPerView: 4.5
-              },
-            }}
-            pagination={{
-              clickable: true,
-            }}
-            modules={[FreeMode]}
-            className="mySwiper"
-          >
-            {
-              datClick.map((item) => (
-                <SwiperSlide key={item.id}>
-                  <Toggle className="w-full rounded-full flex items-center justify-center px-6 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50">
-                    {item.title}
-                  </Toggle>
-                </SwiperSlide>
-              ))
-            }
-          </Swiper>
+          <div className="w-full overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+            <div className="flex gap-4">
+              <ToggleGroup
+                type="single"
+                value={categoryId}
+                onValueChange={handleToggleCategories}
+                variant="outline"
+                className="flex gap-4"
+              >
+                {categoriesList.map((item) => (
+                  <ToggleGroupItem
+                    key={item.id}
+                    value={item.id}
+                    variant="outline"
+                    className="whitespace-nowrap rounded-full flex items-center justify-center px-6 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50"
+                  >
+                    {item.name}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+            </div>
+          </div>
         </div>
       </div>
       <div className="md:py-12 py-8">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8">
-          {bookDatas.map((book) => (
-            <BookCard
-              key={book.id}
-              title={book.title}
-              author={book.author}
-              coverImage={book.coverImage}
-              originalPrice={book.originalPrice}
-              salePrice={book.salePrice}
-              label="HOT"
-            />
+          {booksData.map((book) => (
+            <BookCard key={book.id} data={book} />
           ))}
         </div>
         <div className="flex justify-center mt-8">
-          <button className="flex items-center justify-center px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+          <button
+            onClick={handleNavigateToList}
+            className="flex items-center justify-center px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50"
+          >
             Xem thêm
             <svg
               className="w-4 h-4 ml-2"

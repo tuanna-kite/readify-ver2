@@ -8,8 +8,17 @@ export const AUTHOR_QUERY_KEY = {
 
 export const PRODUCT_QUERY_KEY = {
   products: "products",
-  bestSellers: "bestSellers",
+  recommended: "recommended",
+  trending: "trending",
+  bestSeller: "best-sellers",
+  newRelease: "newRelease",
+  popular: "popular",
+  exclusive: "exclusive"
 };
+
+export const REVIEW_QUERY_KEY = {
+  reviews: "reviews",
+}
 
 export const USER_QUERY_KEY = {
   user: 'user'

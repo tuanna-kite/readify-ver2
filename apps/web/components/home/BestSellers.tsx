@@ -14,7 +14,9 @@ import { Routes } from '@/lib/routes/routes';
 import { isMobile } from '@/ultils';
 import { Toggle } from '@/components/ui/toggle';
 import { Book, Bookmark, Note1, Notepad2, SearchNormal } from 'iconsax-react';
-import { useProduct } from '@/hooks/useProduct';
+import { IRequestProduct, useProducts } from '@/hooks/useProduct';
+import { ELabel, IRequestParams } from '@/lib/apis/interfaces';
+import { useAuthors } from '@/hooks/useAuthors';
 
 interface Book {
   id: number;
@@ -23,62 +25,22 @@ interface Book {
   author: string;
 }
 
-const books: Book[] = [
-  {
-    id: 1,
-    cover: "/images/books/book1.jpeg",
-    title: "Chồng yêu khó chiều",
-    author: "Cửu Khanh Quân"
-  },
-  {
-    id: 2,
-    cover: "/images/books/book2.jpeg",
-    title: "Gió xuân rực rỡ",
-    author: "Nguyệt Sa Giáo..."
-  },
-  {
-    id: 3,
-    cover: "/images/books/book3.png",
-    title: "Mười năm tuổi hai mươi",
-    author: "Cao Mai Vân"
-  },
-  {
-    id: 4,
-    cover: "/images/books/book2.jpeg",
-    title: "Giam cầm vì yêu",
-    author: "Cố Khanh Thần"
-  },
-  {
-    id: 4,
-    cover: "/images/books/book2.jpeg",
-    title: "Giam cầm vì yêu",
-    author: "Cố Khanh Thần"
-  },
-  {
-    id: 4,
-    cover: "/images/books/book2.jpeg",
-    title: "Giam cầm vì yêu",
-    author: "Cố Khanh Thần"
-  },
-  {
-    id: 4,
-    cover: "/images/books/book2.jpeg",
-    title: "Giam cầm vì yêu",
-    author: "Cố Khanh Thần"
-  },
-  // Add more books as needed
-];
-
 const BestSellers = () => {
   const [api, setApi] = React.useState<CarouselApi>();
   const [current, setCurrent] = React.useState(0);
   const [count, setCount] = React.useState(0);
-
   const router = useRouter();
 
+  const params: IRequestProduct = {
+    page: 1,
+    limit: 10
+  };
+
+  const { data: bestSellerData, isLoading } = useProducts().getBestSeller(params);
+  const books = bestSellerData?.items || [];
 
   const handleNavigateToProductDetail = () => {
-    router.push(`${Routes.product}/1`);
+    router.push(Routes.detailSlug('1'));
   }
 
   React.useEffect(() => {
@@ -131,14 +93,14 @@ const BestSellers = () => {
                   <CarouselItem key={index} className="sm:basis-1/2 lg:basis-1/3 xl:basis-1/4">
                     <div onClick={handleNavigateToProductDetail} className="flex items-center h-full cursor-pointer">
                       <div className="h-full relative">
-                        <Image src={_.cover} height={180} width={120} alt={_.title} className="rounded-2xl aspect-[3/4]" />
+                        <Image src={_.thumbnail} height={180} width={120} alt={_.name} className="rounded-2xl aspect-[3/4]" />
                         <div style={{
                           background: 'linear-gradient(90deg, rgba(2, 0, 36, 0.16) 0%, rgba(0, 0, 0, 0.2) 1.8%, rgba(255, 255, 255, 0.144) 3.2%, rgba(0, 0, 0, 0.132) 5%, rgba(247, 254, 255, 0.112) 10%, rgba(255, 255, 255, 0) 50%)'
                         }} className="rounded-2xl absolute w-full h-full top-0 bottom-0 left-0 right-0"></div>
                       </div>
                       <div className="px-4 max-w-1/2">
-                        <div className="text-lg font-semibold line-clamp-2">{_.title}</div>
-                        <div className="text-sm font-normal text-text-secondary">{_.author}</div>
+                        <div className="text-lg font-semibold line-clamp-2">{_.name}</div>
+                        <div className="text-sm font-normal text-text-secondary">{_.author.name}</div>
                       </div>
                     </div>
                   </CarouselItem>
@@ -156,10 +118,10 @@ const BestSellers = () => {
                           <div key={index} onClick={handleNavigateToProductDetail} className="flex items-center cursor-pointer">
                             <div className="relative">
                               <Image
-                                src={book.cover}
+                                src={book.thumbnail}
                                 height={120}
                                 width={80}
-                                alt={book.title}
+                                alt={book.name}
                                 className="rounded-2xl aspect-[3/4] object-cover"
                               />
                               <div style={{
@@ -167,8 +129,8 @@ const BestSellers = () => {
                               }} className="rounded-2xl absolute w-full h-full top-0 bottom-0 left-0 right-0"></div>
                             </div>
                             <div className="px-4 flex-1">
-                              <div className="text-base font-semibold line-clamp-2">{book.title}</div>
-                              <div className="text-sm font-normal text-text-secondary">{book.author}</div>
+                              <div className="text-base font-semibold line-clamp-2">{book.name}</div>
+                              <div className="text-sm font-normal text-text-secondary">{book.author.name}</div>
                             </div>
                           </div>
                         ))}

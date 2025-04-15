@@ -7,13 +7,16 @@ export class Routes {
   static checkout = "/checkout";
   static dashboard = "/dashboard";
   static orders = "/dashboard/orders";
-  static product = "/products";
+  static detail = "/detail";
   static profile = "/profile";
   static readBook = "/read-book";
-
   // Dynamic routes using methods
-  static productSlug(slug: string): string {
-    return `/products/${slug}`;
+  static detailSlug(slug: string): string {
+    return `/detail/${slug}`;
+  }
+
+  static listByCategory(category: string): string {
+    return `/list?category=${category}`;
   }
 
   static category(slug: string): string {

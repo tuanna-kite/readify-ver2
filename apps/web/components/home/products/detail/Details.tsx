@@ -5,41 +5,48 @@ import { Button } from "@/components/ui/button";
 import { PriceSales } from "@/components/home/products/detail/PriceSales";
 import { InformationBook } from "@/components/home/products/detail/InformationBook";
 import { ActionBook } from "@/components/home/products/detail/ActionBook";
+import { IProduct } from '@/hooks/useProduct';
+import { IReview } from '@/hooks/useReview';
 
-const Details = () => {
+interface IDetailsProps {
+  content?: IProduct;
+  reviewData?: IReview
+}
+
+const Details = ({content, reviewData}: IDetailsProps) => {
   const [valueClassify, setValueClassify] = useState<string[]>([]);
   return (
     <div className="flex flex-col md:gap-8 gap-4">
       <div>
         <div className="text-center md:text-left text-xl md:text-4xl font-semibold">
-          The Last Thing He Told Me
+          {content?.name}
         </div>
         <div className="pt-3 flex justify-center md:justify-start items-center">
-          <div className="text-base text-text-secondary mr-1">4.8</div>
+          <div className="text-base text-text-secondary mr-1">{reviewData?.average}</div>
           <Rating
             className="flex items-center"
             style={{ display: "flex", alignItems: "center" }}
             readonly
             size={16}
-            initialValue={3.5}
+            initialValue={reviewData?.average}
             allowFraction
             emptyStyle={{ display: "flex" }}
             fillStyle={{ display: "-webkit-inline-box" }}
           />
-          <div className="pl-4 text-base text-text-secondary">(6 Nhận xét)</div>
+          <div className="pl-4 text-base text-text-secondary">({reviewData?.total} Nhận xét)</div>
         </div>
       </div>
       <div className="block md:hidden">
-        <ActionBook />
+        <ActionBook content={content}/>
       </div>
       <div className="block md:hidden">
-        <PriceSales />
+        <PriceSales content={content}/>
       </div>
       <div className="hidden md:block">
-        <InformationBook />
+        <InformationBook content={content}/>
       </div>
       <div className="hidden md:block">
-        <PriceSales />
+        <PriceSales content={content}/>
       </div>
       <div className="flex md:gap-8 gap-4 items-start flex-col md:flex-row">
         <div className="shrink-0 text-base text-text-secondary pt-1.5">
@@ -131,10 +138,10 @@ const Details = () => {
         </ToggleGroup>
       </div>
       <div className="block md:hidden">
-        <InformationBook />
+        <InformationBook content={content}/>
       </div>
       <div className="hidden md:block">
-        <ActionBook />
+        <ActionBook content={content}/>
       </div>
     </div>
   );

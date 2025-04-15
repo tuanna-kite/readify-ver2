@@ -16,7 +16,8 @@ import {
 import { isMobile, isTablet } from '@/ultils';
 import Image from 'next/image';
 import { useAuthors } from '@/hooks/useAuthors';
-import { IRequestParams } from '@/lib/apis/interfaces/auth';
+import { IRequestParams } from '@/lib/apis/interfaces';
+import { useRouter } from 'next/navigation';
 
 function Authors() {
   const [api, setApi] = React.useState<CarouselApi>();
@@ -25,6 +26,7 @@ function Authors() {
   const [itemsPerPage, setItemsPerPage] = useState(6);
   const [currentPage, setCurrentPage] = useState(1);
 
+  const router = useRouter();
 
   const params: IRequestParams = {
     page: currentPage,
@@ -68,13 +70,17 @@ function Authors() {
     });
   }, [api]);
 
+  const handleNavigateToList = () => {
+    router.push('/authors')
+  }
+
   return (
     <div className="md:py-16 py-8">
       <div className="flex justify-between items-center text-4xl">
         <div className="md:text-4xl text-2xl">
           <label className="font-bold">Tác giả</label>
         </div>
-        <Button variant="outline" className="flex items-center gap-1">
+        <Button onClick={handleNavigateToList} variant="outline" className="flex items-center gap-1">
           <label className="font-semibold text-base ">Xem thêm</label>
           <MoveRight />
         </Button>

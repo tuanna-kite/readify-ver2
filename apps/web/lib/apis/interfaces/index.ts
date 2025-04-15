@@ -42,3 +42,14 @@ export interface IRequestParams {
   slug?: string;
 }
 
+export enum ELabel {
+  new = 'new',
+  bestSeller = 'best_seller',
+  trending = 'trending',
+  hot = 'hot',
+  exclusive = 'exclusive',
+  popular = 'popular',
+  recommended = 'recommended',
+  sales = 'sales',
+}
+

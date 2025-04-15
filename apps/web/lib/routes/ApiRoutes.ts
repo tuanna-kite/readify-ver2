@@ -14,8 +14,20 @@ export class ApiRoutes {
   }
 
   static products = {
-    products: "/products",
-    bestSellers: "/products/best-sellers",
+    productsPaginate: "/products/paginate",
+    recommended: "/products/recommended",
+    trending: "/products/trending",
+    bestSeller: "/products/best-sellers",
+    newRelease: "/products/new-releases",
+    popular: "/products/popular",
+    exclusive: "/products/exclusive",
+    productBySlug: (slug: string) => `/products/slug/${slug}`,
+  }
+
+  static reviews = {
+    reviews: "/reviews",
+    reviewsPaginate: "/reviews/paginate",
+    reviewById: (id?: string) => `/reviews/aggregate/${id}`,
   }
 
   static author = {
