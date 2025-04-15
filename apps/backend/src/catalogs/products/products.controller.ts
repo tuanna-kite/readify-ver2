@@ -370,6 +370,32 @@ export class ProductsController {
   }
 
   /**
+   * Retrieves exclusive products
+   *
+   * @returns Array of exclusive products
+   */
+  @Get('exclusive')
+  @ApiOperation({
+    summary: 'Get exclusive products',
+    description:
+      'Retrieves a list of exclusive products available only in specific regions.',
+  })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    description: 'List of exclusive products',
+    type: [Product],
+  })
+  async getExclusive(
+    @Query() paginationDto: PaginationOptionsDto,
+    @Query() filterDto: FilterProductDto,
+  ): Promise<IPaginationResult<Product>> {
+    // TODO: productsService.getExclusive()
+    const { page = 1, limit = 10 } = paginationDto;
+    filterDto.isExclusive = true;
+    return this.productsService.paginate({ page, limit }, filterDto);
+  }
+
+  /**
    * Retrieves a product by ID
    *
    * @param id - Product ID
