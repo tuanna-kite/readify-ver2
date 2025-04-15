@@ -33,6 +33,9 @@ export class Product extends BaseCatalogEntity {
   })
   label?: EProductLabel;
 
+  @Column({ default: false })
+  isExclusive: boolean;
+
   @Column({ nullable: true })
   seriesId?: string;
 

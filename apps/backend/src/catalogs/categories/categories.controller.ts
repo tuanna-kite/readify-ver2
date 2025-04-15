@@ -50,6 +50,27 @@ export class CategoriesController {
   }
 
   /**
+   * Retrieves all categories with optional filtering
+   *
+   * @param filterDto - Filter criteria for categories
+   * @returns Array of categories matching the criteria
+   */
+  @Get()
+  @ApiOperation({
+    summary: 'Get all categories',
+    description:
+      'Retrieves all categories with optional filtering by various criteria.',
+  })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    description: 'List of categories based on filter criteria',
+    type: [Category],
+  })
+  async findAll(@Query() filterDto: FilterCategoryDto): Promise<Category[]> {
+    return this.categoriesService.findAll(filterDto);
+  }
+
+  /**
    * Retrieves a paginated list of categories
    *
    * @param paginationDto - Pagination parameters
