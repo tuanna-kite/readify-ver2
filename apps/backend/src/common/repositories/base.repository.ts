@@ -86,6 +86,16 @@ export abstract class BaseRepository<T extends IBaseEntity> {
   }
 
   /**
+   * Finds entities by a specific field value.
+   *
+   * @returns Promise resolving to matching entities
+   * @param where
+   */
+  async findOneBy(where: FindOptionsWhere<T>) {
+    return await this.repository.findOneBy(where);
+  }
+
+  /**
    * Finds a single entity by its unique identifier.
    *
    * @param id - The unique identifier of the entity

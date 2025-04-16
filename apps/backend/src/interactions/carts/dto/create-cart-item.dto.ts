@@ -1,8 +1,8 @@
-import { IsEnum, IsUUID, Min } from 'class-validator';
+import { IsEnum, IsOptional, IsString, IsUUID, Min } from 'class-validator';
 import { ECartItemType } from '../enums/cart-item.type.enum';
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiHideProperty, ApiProperty } from '@nestjs/swagger';
 
-export class AddCartItemDto {
+export class CreateCartItemDto {
   /**
    * UUID of the item to be added to the cart.
    * This can be a product, bundle, or series ID depending on the itemType.
@@ -30,14 +30,10 @@ export class AddCartItemDto {
   type: ECartItemType;
 
   /**
-   * Quantity of the item to add. Must be at least 1.
+   * ID of the user associated with the cart item.
    */
-  @ApiProperty({
-    example: 2,
-    description: 'Quantity to add to the cart (minimum: 1)',
-    minimum: 1,
-    type: Number,
-  })
-  @Min(1)
-  quantity: number;
+  @ApiHideProperty()
+  @IsString()
+  @IsOptional()
+  userId?: string;
 }
