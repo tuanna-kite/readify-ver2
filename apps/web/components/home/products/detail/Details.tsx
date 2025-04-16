@@ -1,12 +1,19 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from 'react';
 import { Rating } from "react-simple-star-rating";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Button } from "@/components/ui/button";
 import { PriceSales } from "@/components/home/products/detail/PriceSales";
 import { InformationBook } from "@/components/home/products/detail/InformationBook";
 import { ActionBook } from "@/components/home/products/detail/ActionBook";
-import { IProduct } from '@/hooks/useProduct';
+import { IProduct, useProducts } from '@/hooks/useProduct';
 import { IReview } from '@/hooks/useReview';
+import { formatCurrency } from '@/ultils';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 interface IDetailsProps {
   content?: IProduct;
@@ -14,6 +21,20 @@ interface IDetailsProps {
 }
 
 const Details = ({content, reviewData}: IDetailsProps) => {
+
+  const {data: classifyData, refetch} = useProducts().getAllProducts({seriesId: content?.seriesId}, {
+    enabled: false
+  })
+
+  useEffect(() => {
+    refetch();
+  }, [content]);
+
+  const listClassify = classifyData?.slice(0, 5);
+
+  console.log("listClassify---", listClassify);
+
+
   const [valueClassify, setValueClassify] = useState<string[]>([]);
   return (
     <div className="flex flex-col md:gap-8 gap-4">
@@ -58,58 +79,27 @@ const Details = ({content, reviewData}: IDetailsProps) => {
           value={valueClassify}
           onValueChange={(val) => setValueClassify(val)}
         >
-          <ToggleGroupItem
-            variant="custom-outline"
-            value="bold1"
-            aria-label="Toggle bold"
-          >
-            <div className="py-2 px-3.5 rounded-lg flex justify-between w-[200px]">
-              <div className="text-sm font-light">Tập 1</div>
-              <div className="text-sm font-light">99.000đ</div>
-            </div>
-          </ToggleGroupItem>
-          <ToggleGroupItem
-            variant="custom-outline"
-            value="bold2"
-            aria-label="Toggle bold"
-          >
-            <div className="py-2 px-3.5 rounded-lg flex justify-between w-[200px]">
-              <div className="text-sm font-light">Tập 2</div>
-              <div className="text-sm font-light">99.000đ</div>
-            </div>
-          </ToggleGroupItem>
-          <ToggleGroupItem
-            variant="custom-outline"
-            value="bold3"
-            aria-label="Toggle bold"
-          >
-            <div className="py-2 px-3.5 rounded-lg flex justify-between w-[200px]">
-              <div className="text-sm font-light">Tập 3</div>
-              <div className="text-sm font-light">99.000đ</div>
-            </div>
-          </ToggleGroupItem>
-          <ToggleGroupItem
-            className="hidden md:flex"
-            variant="custom-outline"
-            value="bold4"
-            aria-label="Toggle bold"
-          >
-            <div className="py-2 px-3.5 rounded-lg flex justify-between w-[200px]">
-              <div className="text-sm font-light">Tập 4</div>
-              <div className="text-sm font-light">99.000đ</div>
-            </div>
-          </ToggleGroupItem>
-          <ToggleGroupItem
-            className="hidden md:flex"
-            variant="custom-outline"
-            value="bold5"
-            aria-label="Toggle bold"
-          >
-            <div className="py-2 px-3.5 rounded-lg flex justify-between w-[200px]">
-              <div className="text-sm font-light">Đặc Biệt</div>
-              <div className="text-sm font-light">99.000đ</div>
-            </div>
-          </ToggleGroupItem>
+          {listClassify?.map((item) => (
+            <ToggleGroupItem
+              variant="custom-outline"
+              value="bold1"
+              aria-label="Toggle bold"
+            >
+              <div className="py-2 px-3.5 rounded-lg flex justify-between w-[200px]">
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <div className="text-sm font-light truncate max-w-[120px]">{item.name}</div>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>{item.name}</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+                <div className="text-sm font-light">{formatCurrency(item?.price)}đ</div>
+              </div>
+            </ToggleGroupItem>
+          ))}
           <Button
             size="sm"
             variant="outline"

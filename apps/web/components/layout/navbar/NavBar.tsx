@@ -9,7 +9,13 @@ import SearchPopup from "@/components/layout/navbar/SearchPopup";
 import { useAuthContext } from "@/context/AuthProvider";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { ArrowDown2, CloseCircle } from "iconsax-react";
+import {
+  ArrowDown2,
+  BagHappy,
+  CloseCircle,
+  Heart,
+  Notification,
+} from "iconsax-react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   DropdownMenu,
@@ -20,6 +26,7 @@ import { DropdownMenuItem } from "@/components/ui/menu";
 import { isLaptop } from "@/ultils";
 import { IRequestParams } from "@/lib/apis/interfaces";
 import { useCategory } from "@/hooks/useCategory";
+import { NotificationBadge } from "@/components/ui/notification-badge";
 
 function Navbar() {
   const pathname = usePathname();
@@ -33,10 +40,9 @@ function Navbar() {
     limit: 9,
   };
 
-  const { data: categoriesData, isLoading } =
-    useCategory().getCategories(params);
+  const { data: categoriesData, isLoading } = useCategory().getCategories();
 
-  const categoriesList = categoriesData?.items || [];
+  const categoriesList = categoriesData || [];
 
   useEffect(() => {
     setIsFlashSale(pathname === Routes.home);
@@ -202,10 +208,20 @@ function Navbar() {
               {isAuthenticated ? (
                 <div className="flex items-center space-x-4">
                   <SearchPopup />
-                  {/*<Heart*/}
-                  {/*  size="32"*/}
-                  {/*  color="#FF8A65"*/}
-                  {/*/>*/}
+                  <Button size="lg" type="button" variant="ghost">
+                    <Heart size="24" color="#71717B" />
+                  </Button>
+                  <NotificationBadge label="1">
+                    <Button size="lg" type="button" variant="ghost">
+                      <BagHappy size="24" color="#71717B" />
+                    </Button>
+                  </NotificationBadge>
+
+                  <NotificationBadge label="1">
+                    <Button size="lg" type="button" variant="ghost">
+                      <Notification size="24" color="#71717B" />
+                    </Button>
+                  </NotificationBadge>
                   <Image
                     src={user.avatarUrl || "/images/avatar-author.png"} // Đường dẫn đến avatar
                     alt="Avatar"

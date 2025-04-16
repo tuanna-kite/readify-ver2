@@ -30,12 +30,9 @@ function ExclusiveContent() {
   const { data, isLoading } = useProducts().getExclusive(params);
   const booksData = data?.items || [];
 
-  const { data: categoriesData } = useCategory().getCategories({
-    page: 1,
-    limit: 10,
-  });
+  const { data: categoriesData } = useCategory().getCategories();
 
-  const categoriesList = categoriesData?.items || [];
+  const categoriesList = categoriesData || [];
 
   const handleToggleCategories = (id: string) => {
     setCategoryId(id);

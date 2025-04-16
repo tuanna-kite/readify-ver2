@@ -67,17 +67,17 @@ export default function CheckoutStepOne({setStep}: ICheckoutStepOneProps) {
         <div className="text-xl md:text-4xl">Khách hàng khác đã mua</div>
         <div className="px-4 py-8">
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
-            {books.map(book => (
-              <BookCard
-                key={book.id}
-                title={book.title}
-                author={book.author}
-                coverImage={book.coverImage}
-                originalPrice={book.originalPrice}
-                salePrice={book.salePrice}
-                label="HOT"
-              />
-            ))}
+            {/*{books.map(book => (*/}
+            {/*  <BookCard*/}
+            {/*    key={book.id}*/}
+            {/*    title={book.title}*/}
+            {/*    author={book.author}*/}
+            {/*    coverImage={book.coverImage}*/}
+            {/*    originalPrice={book.originalPrice}*/}
+            {/*    salePrice={book.salePrice}*/}
+            {/*    label="HOT"*/}
+            {/*  />*/}
+            {/*))}*/}
           </div>
         </div>
       </div>

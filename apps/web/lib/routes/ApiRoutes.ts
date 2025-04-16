@@ -15,6 +15,7 @@ export class ApiRoutes {
 
   static products = {
     productsPaginate: "/products/paginate",
+    products: "/products",
     recommended: "/products/recommended",
     trending: "/products/trending",
     bestSeller: "/products/best-sellers",
