@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { CartItem } from '../../checkouts/carts/entities/card-item.entity';
+import { CartItem } from '../../interactions/carts/entities/card-item.entity';
 import { Promotion } from '../entities/promotion.entity';
 import { IDiscountResult } from '../interfaces/discount-result.interface';
 
