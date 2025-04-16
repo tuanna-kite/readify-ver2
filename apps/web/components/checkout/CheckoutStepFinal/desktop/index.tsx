@@ -2,8 +2,13 @@ import React from 'react';
 import { dataBook } from '@/components/checkout/CheckoutStepTwo/desktop';
 import { isMobile } from '@/ultils';
 import { Button } from '@/components/ui/button';
+import { IProduct } from '@/hooks/useProduct';
 
-export default function CheckoutStepFinalDesktop() {
+interface ICheckoutStep {
+  cartData?: IProduct[];
+}
+
+export default function CheckoutStepFinalDesktop({cartData}: ICheckoutStep) {
   return(
     <div className="flex gap-[40px] w-full px-[5%] mb-[100px]">
       <div className="w-[75%] h-max">

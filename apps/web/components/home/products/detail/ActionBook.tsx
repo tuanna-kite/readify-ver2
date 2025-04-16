@@ -5,6 +5,8 @@ import { BagHappy, Share } from 'iconsax-react';
 import { Routes } from '@/lib/routes/routes';
 import { useRouter } from 'next/navigation';
 import { IProduct } from '@/hooks/useProduct';
+import { useCartStore } from '@/store/useCartStore';
+import { useCart } from '@/hooks/useCart';
 
 
 interface IActionProps {
@@ -13,15 +15,25 @@ interface IActionProps {
 
 export const ActionBook = ({content}: IActionProps) => {
 
+  const {pushToCart} = useCartStore();
+  const {cartMutation} = useCart();
+
   const router = useRouter();
   const handleClickRead = () => {
     router.push(Routes.readBook)
   };
   const handleClickBuy = () => {
-    router.push(Routes.checkout)
+    router.push(`${Routes.checkout}?slug=${content?.slug}`)
   }
   const handleClickHeart = () => {};
   const handleClickShare = () => {};
+  const handleClickAddCart = () => {
+    pushToCart(content as IProduct);
+    cartMutation.mutate({
+      referenceId: content?.id as string,
+      type: 'product',
+    })
+  };
 
 
   return (
@@ -75,7 +87,7 @@ export const ActionBook = ({content}: IActionProps) => {
       </div>
       <div className="flex gap-4">
         <Button
-          onClick={handleClickRead}
+          onClick={handleClickAddCart}
           variant="outline"
           className="flex items-center justify-center gap-2 rounded-lg border-primary-light hover:border-primary-light flex-1"
         >

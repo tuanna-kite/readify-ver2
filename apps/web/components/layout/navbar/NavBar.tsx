@@ -27,18 +27,31 @@ import { isLaptop } from "@/ultils";
 import { IRequestParams } from "@/lib/apis/interfaces";
 import { useCategory } from "@/hooks/useCategory";
 import { NotificationBadge } from "@/components/ui/notification-badge";
+import { useCartStore } from '@/store/useCartStore';
+import { useCart } from '@/hooks/useCart';
 
 function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const { user, isAuthenticated, signOut } = useAuthContext();
+  const {count: countCart, setListCart} = useCartStore();
   const [timeLeft, setTimeLeft] = useState(3300);
   const [isFlashSale, setIsFlashSale] = useState(pathname === Routes.home);
-  const params: IRequestParams = {
-    page: 1,
-    limit: 9,
-  };
+
+  const { data: cartData, refetch } = useCart().getCart({
+    enabled: isAuthenticated,
+  });
+
+  useEffect(() => {
+    if(isAuthenticated) {
+      refetch().then((res) => {
+        if (res.data) {
+          setListCart(res.data.map((item) => item.product));
+        }
+      });
+    }
+  }, [isAuthenticated]);
 
   const { data: categoriesData, isLoading } = useCategory().getCategories();
 
@@ -68,6 +81,10 @@ function Navbar() {
   const navigateToFlashSale = () => {
     router.push(Routes.flashSale);
   };
+
+  const navigateToCheckout = () => {
+    router.push(Routes.checkout);
+  }
 
   const handleNavigateToHome = () => {
     router.push(Routes.home);
@@ -211,13 +228,13 @@ function Navbar() {
                   <Button size="lg" type="button" variant="ghost">
                     <Heart size="24" color="#71717B" />
                   </Button>
-                  <NotificationBadge label="1">
-                    <Button size="lg" type="button" variant="ghost">
+                  <NotificationBadge label={countCart?.toString()}>
+                    <Button size="lg" type="button" variant="ghost" onClick={navigateToCheckout}>
                       <BagHappy size="24" color="#71717B" />
                     </Button>
                   </NotificationBadge>
 
-                  <NotificationBadge label="1">
+                  <NotificationBadge label="0">
                     <Button size="lg" type="button" variant="ghost">
                       <Notification size="24" color="#71717B" />
                     </Button>

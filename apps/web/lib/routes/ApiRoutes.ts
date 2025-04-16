@@ -41,5 +41,10 @@ export class ApiRoutes {
     categoriesPaginate: "/categories/paginate",
   }
 
+  static cart = {
+    cart: "/carts",
+    cartById: (id?: string) => `/carts/${id}`,
+  }
+
   // Dynamic routes using methods
 }

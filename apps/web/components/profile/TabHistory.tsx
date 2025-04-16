@@ -48,7 +48,7 @@ export default function TabHistory() {
           <tbody className="mt-8">
           {transactions.map((transaction, index) => (
             <tr
-              key={transaction.id}
+              key={index}
               className={`${index === 0 ? "border-t-[8px] border-white bg-[#F4F4F5]" : "border-t bg-[#F4F4F5] border-[#E4E4E7]"}`}
             >
               <td className="py-3 px-4 text-sm">

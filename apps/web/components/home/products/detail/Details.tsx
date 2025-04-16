@@ -32,9 +32,6 @@ const Details = ({content, reviewData}: IDetailsProps) => {
 
   const listClassify = classifyData?.slice(0, 5);
 
-  console.log("listClassify---", listClassify);
-
-
   const [valueClassify, setValueClassify] = useState<string[]>([]);
   return (
     <div className="flex flex-col md:gap-8 gap-4">

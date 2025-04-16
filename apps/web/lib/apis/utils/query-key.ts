@@ -20,6 +20,10 @@ export const REVIEW_QUERY_KEY = {
   reviews: "reviews",
 }
 
+export const CART_QUERY_KEY = {
+  cart: "cart",
+}
+
 export const USER_QUERY_KEY = {
   user: 'user'
 }
