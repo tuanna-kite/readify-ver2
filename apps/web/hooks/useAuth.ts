@@ -99,11 +99,23 @@ export function useAuth() {
     },
   });
 
+  // ✅ Mutation for forgot password
+  const forgotPasswordMutation = useMutation<any, Error, Partial<ISignUpData>>({
+    mutationFn: async (data) => {
+      const response = await API_CLIENT.post<ISignUpResponse>(
+        ApiRoutes.auth.forgotPassword,
+        data,
+      );
+      return response.data;
+    },
+  });
+
   return {
     signInMutation,
     signOutMutation,
     userQuery,
     signUpMutation,
     sendEmailVerificationMutation,
+    forgotPasswordMutation
   };
 }

@@ -37,8 +37,6 @@ const ReadBook = () => {
   const [location, setLocation] = useState<string | number>(0);
   const toc = useRef<NavItem[]>([])
 
-
-
   const handleOpenDrawer = () => {
     setOpenDrawer(true);
   }

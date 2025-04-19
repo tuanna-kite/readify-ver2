@@ -249,7 +249,7 @@ function Navbar() {
                   </NotificationBadge>
                   <Image
                     onClick={navigateToProfile}
-                    src={user.avatarUrl || "/images/avatar-author.png"} // Đường dẫn đến avatar
+                    src={user?.avatarUrl || "/images/avatar-author.png"} // Đường dẫn đến avatar
                     alt="Avatar"
                     width={40}
                     height={40}

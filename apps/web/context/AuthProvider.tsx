@@ -13,6 +13,7 @@ export interface IUser {
   email: string
   emailVerified: boolean
   role: string
+  avatarUrl: string
 }
 
 

@@ -2,6 +2,7 @@ export class ApiRoutes {
   static auth = {
     signIn: "/auth/sign-in",
     signUp: "/auth/sign-up",
+    forgotPassword: '/auth/forgot-password',
     sendEmailVerification: "/auth/send-email-verification",
     verification: "/auth/verification",
     me: "/auth/me",
