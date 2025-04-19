@@ -3,9 +3,22 @@ import { createContext, useContext, ReactNode } from "react";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useAuth } from "@/hooks/useAuth";
 
+export interface IUser {
+  id: string
+  createdAt: string
+  updatedAt: string
+  deletedAt: any
+  firstName: string
+  lastName: string
+  email: string
+  emailVerified: boolean
+  role: string
+}
+
+
 // ✅ Define AuthContext Interface
 interface AuthContextType {
-  user: any; // Define a proper user type in the future
+  user: IUser | null; // Define a proper user type in the future
   isAuthenticated: boolean;
   isLoading: boolean;
   signOut: () => void;

@@ -27,7 +27,7 @@ export default function Checkout() {
       case 1:
         return list && <CheckoutStepTwo setStep={setStep} cartData={list}/>
       default:
-        return list && <CheckoutStepFinal />
+        return list && <CheckoutStepFinal cartData={list}/>
     }
   }
 

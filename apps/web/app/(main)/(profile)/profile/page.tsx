@@ -12,10 +12,12 @@ import TabLibrary from '@/components/profile/TabLibrary';
 import TabInformation from '@/components/profile/TabInformation';
 import TabPassword from '@/components/profile/TabPassword';
 import TabHistory from '@/components/profile/TabHistory';
+import { useAuthContext } from '@/context/AuthProvider';
 
 
 export default function Profile() {
-  const [selectedTab, setSelectedTab] = useState('Tổng quan')
+  const [selectedTab, setSelectedTab] = useState('Tổng quan');
+  const { user, isAuthenticated, signOut } = useAuthContext();
 
   const listTabs = [
     {

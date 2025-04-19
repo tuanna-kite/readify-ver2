@@ -24,18 +24,17 @@ import {
 } from "@/components/ui/dropdown";
 import { DropdownMenuItem } from "@/components/ui/menu";
 import { isLaptop } from "@/ultils";
-import { IRequestParams } from "@/lib/apis/interfaces";
 import { useCategory } from "@/hooks/useCategory";
 import { NotificationBadge } from "@/components/ui/notification-badge";
-import { useCartStore } from '@/store/useCartStore';
-import { useCart } from '@/hooks/useCart';
+import { useCartStore } from "@/store/useCartStore";
+import { useCart } from "@/hooks/useCart";
 
 function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const { user, isAuthenticated, signOut } = useAuthContext();
-  const {count: countCart, setListCart} = useCartStore();
+  const { count: countCart, setListCart } = useCartStore();
   const [timeLeft, setTimeLeft] = useState(3300);
   const [isFlashSale, setIsFlashSale] = useState(pathname === Routes.home);
 
@@ -44,7 +43,7 @@ function Navbar() {
   });
 
   useEffect(() => {
-    if(isAuthenticated) {
+    if (isAuthenticated) {
       refetch().then((res) => {
         if (res.data) {
           setListCart(res.data.map((item) => item.product));
@@ -84,6 +83,10 @@ function Navbar() {
 
   const navigateToCheckout = () => {
     router.push(Routes.checkout);
+  };
+
+  const navigateToProfile = () => {
+    router.push(Routes.profile);
   }
 
   const handleNavigateToHome = () => {
@@ -229,7 +232,12 @@ function Navbar() {
                     <Heart size="24" color="#71717B" />
                   </Button>
                   <NotificationBadge label={countCart?.toString()}>
-                    <Button size="lg" type="button" variant="ghost" onClick={navigateToCheckout}>
+                    <Button
+                      size="lg"
+                      type="button"
+                      variant="ghost"
+                      onClick={navigateToCheckout}
+                    >
                       <BagHappy size="24" color="#71717B" />
                     </Button>
                   </NotificationBadge>
@@ -240,11 +248,12 @@ function Navbar() {
                     </Button>
                   </NotificationBadge>
                   <Image
+                    onClick={navigateToProfile}
                     src={user.avatarUrl || "/images/avatar-author.png"} // Đường dẫn đến avatar
                     alt="Avatar"
                     width={40}
                     height={40}
-                    className="rounded-full"
+                    className="cursor-pointer rounded-full"
                   />
                 </div>
               ) : (

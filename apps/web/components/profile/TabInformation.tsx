@@ -8,6 +8,7 @@ import Image from 'next/image';
 import { z } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useAuthContext } from '@/context/AuthProvider';
 
 const InformationSchema = z.object({
   name: z.string().min(1, { message: 'Tên không được để trống' }),
@@ -21,6 +22,7 @@ const InformationSchema = z.object({
 });
 
 export default function TabInformation() {
+  const { user, isAuthenticated, signOut } = useAuthContext();
   const [avatar, setAvatar] = useState<string | null>('/images/avatar-author.png');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const {
@@ -29,7 +31,7 @@ export default function TabInformation() {
   } = useForm({
     resolver: zodResolver(InformationSchema),
     defaultValues: {
-      name: '',
+      name: user?.lastName || '',
       phone: '',
       birthday: '',
       gender: '',
