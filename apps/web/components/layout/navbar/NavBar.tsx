@@ -14,8 +14,8 @@ import {
   BagHappy,
   CloseCircle,
   Heart,
-  Notification,
-} from "iconsax-react";
+  Notification, SearchNormal,
+} from 'iconsax-react';
 import { usePathname, useRouter } from "next/navigation";
 import {
   DropdownMenu,
@@ -37,10 +37,34 @@ function Navbar() {
   const { count: countCart, setListCart } = useCartStore();
   const [timeLeft, setTimeLeft] = useState(3300);
   const [isFlashSale, setIsFlashSale] = useState(pathname === Routes.home);
+  const [openSearch, setOpenSearch] = useState(false);
 
   const { data: cartData, refetch } = useCart().getCart({
     enabled: isAuthenticated,
   });
+
+  useEffect(() => {
+    // Hàm xử lý bắt phím
+    const handleKeyDown = (event: any) => {
+      // Kiểm tra xem phím được bấm có phải là Command + K không
+      // metaKey đại diện cho phím Command trên MacBook
+      if ((event.metaKey || event.ctrlKey) && event.key === 'k') {
+        // Ngăn chặn hành vi mặc định của trình duyệt
+        event.preventDefault();
+
+        // Mở hoặc đóng command palette
+        setOpenSearch(prevState => !prevState);
+      }
+    };
+
+    // Thêm event listener khi component được mount
+    document.addEventListener('keydown', handleKeyDown);
+
+    // Cleanup event listener khi component bị unmount
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -227,7 +251,12 @@ function Navbar() {
             <div className="flex space-x-6 items-center">
               {isAuthenticated ? (
                 <div className="flex items-center space-x-4">
-                  <SearchPopup />
+                  <div onClick={() => setOpenSearch(true)} className="cursor-pointer hidden lg:flex  bg-zinc-600/4 items-center h-10 px-2 rounded-md space-x-2">
+                    <div>
+                      <SearchNormal size={16} color="#71717B" />
+                    </div>
+                    <span className="p-1 bg-white text-sm rounded shadow">⌘K</span>
+                  </div>
                   <Button size="lg" type="button" variant="ghost">
                     <Heart size="24" color="#71717B" />
                   </Button>
@@ -258,7 +287,12 @@ function Navbar() {
                 </div>
               ) : (
                 <>
-                  <SearchPopup />
+                  <div onClick={() => setOpenSearch(true)} className="hidden lg:flex cursor-pointer  bg-zinc-600/4 items-center h-10 px-2 rounded-md space-x-2">
+                    <div>
+                      <SearchNormal size={16} color="#71717B" />
+                    </div>
+                    <span className="p-1 bg-white text-sm rounded shadow">⌘K</span>
+                  </div>
                   <SignUpPopup />
                   <SignInPopup asChild />
                 </>
@@ -266,6 +300,7 @@ function Navbar() {
             </div>
           </div>
         </div>
+        <SearchPopup open={openSearch} setOpen={setOpenSearch}/>
       </motion.nav>
     </div>
   );

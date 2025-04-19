@@ -1,14 +1,61 @@
-import React from "react";
-import { SearchNormal } from "iconsax-react";
+import React, { use, useState } from 'react';
+import { SearchNormal, SearchNormal1 } from "iconsax-react";
+import _ from 'lodash';
+import {
+  Dialog, DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import ForgotPasswordForm from '@/components/form/ForgotPasswordForm';
+import { Input } from '@/components/ui/input';
 
-function SearchPopup() {
+interface ISearchProps {
+  open: boolean;
+  setOpen: (open: boolean) => void;
+}
+
+function SearchPopup(
+  {
+    open,
+    setOpen
+  }: ISearchProps) {
+
+  const [valueSearch, setValueSearch] = useState('');
+
+  const debounceSearch = _.debounce((value: string) => {
+    setValueSearch(value);
+  }, 500);
+
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    debounceSearch(e.target.value);
+  };
+
+  console.log("valueSearch---", valueSearch);
+
   return (
-    <div className="hidden lg:flex  bg-zinc-600/4 items-center h-10 px-2 rounded-md space-x-2">
-      <div>
-        <SearchNormal size={16} color="#71717B" />
-      </div>
-      <span className="p-1 bg-white text-sm rounded shadow">⌘K</span>
-    </div>
+    <Dialog open={open} onOpenChange={() => setOpen(false)}>
+      <DialogContent showCloseButton={false} className="w-[440px]">
+        <div className="flex items-center gap-2">
+          <SearchNormal1
+            size="24"
+            color="#9F9FA9"
+            />
+          <Input 
+            className="border-0 shadow-none"
+            onChange={handleSearchChange}
+            placeholder="Nhập tên sách, tác giả,..."
+          />
+          <DialogClose className="text-[13px] text-text-primary right-4 px-2 py-1 rounded-lg bg-zinc-100">
+            ESC
+          </DialogClose>
+        </div>
+        {/*<ForgotPasswordForm submit={(email) => handleOpenOtp(email)}/>*/}
+      </DialogContent>
+    </Dialog>
+
   );
 }
 
