@@ -9,7 +9,7 @@ import { useAuth } from "@/hooks/useAuth";
 
 const SignInSchema = z.object({
   email: z.string().email({ message: "Email không hợp lệ" }),
-  password: z.string().min(6, { message: "Mật khẩu phải có ít nhất 6 ký tự" }),
+  password: z.string().min(8, { message: "Mật khẩu phải có ít nhất 8 ký tự" }),
 });
 
 type FormFields = z.infer<typeof SignInSchema>;
@@ -61,7 +61,7 @@ function SignInForm() {
             id="password"
             type="password"
             placeholder="Nhập mật khẩu"
-            helperText="Mật khẩu bao gồm ít nhất 6 ký tự"
+            helperText="Mật khẩu bao gồm ít nhất 8 ký tự"
           />
           {errors.password && (
             <div className="text-red-500">{errors.password.message}</div>

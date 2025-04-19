@@ -8,9 +8,11 @@ import { queryClient } from "@/context/QueryBuilder";
 import { ISignUpData, ISignUpResponse } from "@/lib/apis/interfaces";
 import toast from "react-hot-toast";
 import { USER_QUERY_KEY } from "@/lib/apis/utils/query-key";
+import { useCartStore } from '@/store/useCartStore';
 
 export function useAuth() {
   const { setUser, signOut } = useAuthStore();
+  const {clearCart} = useCartStore();
   const router = useRouter();
 
   // ✅ Mutation for sign in
@@ -67,6 +69,7 @@ export function useAuth() {
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: [USER_QUERY_KEY.user] }); // ✅ Clear React Query cache
       signOut(); // ✅ Clear Zustand store
+      clearCart()
       router.push(Routes.home); // ✅ Redirect to login page
       toast.success("Đăng xuất thành công");
     },

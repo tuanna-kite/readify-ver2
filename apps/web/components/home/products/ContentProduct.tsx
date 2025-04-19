@@ -53,8 +53,8 @@ function ContentProduct({ title }: ContentProductProps) {
     categoryId: categoryId
   };
 
-  const {data: categoriesData} = useCategory().getCategories({page: 1, limit: 10})
-  const listFilter = categoriesData?.items || [];
+  const {data: categoriesData} = useCategory().getCategories()
+  const listFilter = categoriesData || [];
   // Tạo một object để quản lý tất cả các API và data
   const apiConfig: Partial<Record<ELabel | "default", ApiConfig>> = {
     [ELabel.trending]: {
@@ -223,7 +223,7 @@ const handleToggleCategories = (id: string) => {
               <SelectContent className="bg-white">
                 <SelectGroup>
                   {listFilter.map((item) => (
-                    <SelectItem value={item.id}>{item.name}</SelectItem>
+                    <SelectItem key={item.id} value={item.id}>{item.name}</SelectItem>
                   ))}
                 </SelectGroup>
               </SelectContent>

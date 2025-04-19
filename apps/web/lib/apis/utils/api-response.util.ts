@@ -10,7 +10,9 @@ import toast from 'react-hot-toast';
 export function handleApiError(
   error: AxiosError | unknown,
 ): NextResponse<INextApiResponse> {
+
   if (error instanceof AxiosError) {
+
     return NextResponse.json<INextApiResponse>(
       {
         status: ResponseStatus.Failure,

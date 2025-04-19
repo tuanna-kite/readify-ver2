@@ -1,9 +1,15 @@
-import React from 'react';
+import React, { Dispatch, SetStateAction } from 'react';
 import { dataBook } from '@/components/checkout/CheckoutStepTwo/desktop';
 import { Button } from '@/components/ui/button';
 import { isMobile } from '@/ultils';
+import { IProduct } from '@/hooks/useProduct';
 
-export default function CheckoutStepFinalMobile() {
+
+interface ICheckoutStep {
+  cartData?: IProduct[];
+}
+
+export default function CheckoutStepFinalMobile({cartData}: ICheckoutStep) {
   return(
     <div className="w-full px-[24px] mb-[50px]">
       <div className="w-full h-max mb-5">

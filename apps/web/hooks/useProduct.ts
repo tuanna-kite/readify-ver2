@@ -42,9 +42,22 @@ export interface IRequestProduct extends IRequestParams {
   label?: ELabel
   search?: string
   categoryId?: string
+  seriesId?: string
 }
 
+
 export function useProducts() {
+  const getAllProducts = (params: Partial<IRequestProduct>, options?: Omit<UseQueryOptions<IProduct[], Error>, 'queryKey' | 'queryFn'>) => useQuery({
+    queryKey: [PRODUCT_QUERY_KEY.products, params],
+    queryFn: async () => {
+      const response = await API_CLIENT.get<IProduct[]>(ApiRoutes.products.products, {
+        params: params
+      });
+      return response.data;
+    },
+    ...options
+  });
+
   const getProducts = (params: IRequestProduct, options?: Omit<UseQueryOptions<IDataWithPagination<IProduct[]>, Error>, 'queryKey' | 'queryFn'>) => useQuery({
     queryKey: [PRODUCT_QUERY_KEY.products, params],
     queryFn: async () => {
@@ -139,6 +152,7 @@ export function useProducts() {
     getNewRelease,
     getPopular,
     getExclusive,
-    getProductBySlug
+    getProductBySlug,
+    getAllProducts
   };
 }

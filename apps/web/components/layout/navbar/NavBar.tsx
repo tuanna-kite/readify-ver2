@@ -9,7 +9,13 @@ import SearchPopup from "@/components/layout/navbar/SearchPopup";
 import { useAuthContext } from "@/context/AuthProvider";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { ArrowDown2, CloseCircle } from "iconsax-react";
+import {
+  ArrowDown2,
+  BagHappy,
+  CloseCircle,
+  Heart,
+  Notification,
+} from "iconsax-react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   DropdownMenu,
@@ -20,23 +26,36 @@ import { DropdownMenuItem } from "@/components/ui/menu";
 import { isLaptop } from "@/ultils";
 import { IRequestParams } from "@/lib/apis/interfaces";
 import { useCategory } from "@/hooks/useCategory";
+import { NotificationBadge } from "@/components/ui/notification-badge";
+import { useCartStore } from '@/store/useCartStore';
+import { useCart } from '@/hooks/useCart';
 
 function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const { user, isAuthenticated, signOut } = useAuthContext();
+  const {count: countCart, setListCart} = useCartStore();
   const [timeLeft, setTimeLeft] = useState(3300);
   const [isFlashSale, setIsFlashSale] = useState(pathname === Routes.home);
-  const params: IRequestParams = {
-    page: 1,
-    limit: 9,
-  };
 
-  const { data: categoriesData, isLoading } =
-    useCategory().getCategories(params);
+  const { data: cartData, refetch } = useCart().getCart({
+    enabled: isAuthenticated,
+  });
 
-  const categoriesList = categoriesData?.items || [];
+  useEffect(() => {
+    if(isAuthenticated) {
+      refetch().then((res) => {
+        if (res.data) {
+          setListCart(res.data.map((item) => item.product));
+        }
+      });
+    }
+  }, [isAuthenticated]);
+
+  const { data: categoriesData, isLoading } = useCategory().getCategories();
+
+  const categoriesList = categoriesData || [];
 
   useEffect(() => {
     setIsFlashSale(pathname === Routes.home);
@@ -62,6 +81,10 @@ function Navbar() {
   const navigateToFlashSale = () => {
     router.push(Routes.flashSale);
   };
+
+  const navigateToCheckout = () => {
+    router.push(Routes.checkout);
+  }
 
   const handleNavigateToHome = () => {
     router.push(Routes.home);
@@ -202,10 +225,20 @@ function Navbar() {
               {isAuthenticated ? (
                 <div className="flex items-center space-x-4">
                   <SearchPopup />
-                  {/*<Heart*/}
-                  {/*  size="32"*/}
-                  {/*  color="#FF8A65"*/}
-                  {/*/>*/}
+                  <Button size="lg" type="button" variant="ghost">
+                    <Heart size="24" color="#71717B" />
+                  </Button>
+                  <NotificationBadge label={countCart?.toString()}>
+                    <Button size="lg" type="button" variant="ghost" onClick={navigateToCheckout}>
+                      <BagHappy size="24" color="#71717B" />
+                    </Button>
+                  </NotificationBadge>
+
+                  <NotificationBadge label="0">
+                    <Button size="lg" type="button" variant="ghost">
+                      <Notification size="24" color="#71717B" />
+                    </Button>
+                  </NotificationBadge>
                   <Image
                     src={user.avatarUrl || "/images/avatar-author.png"} // Đường dẫn đến avatar
                     alt="Avatar"

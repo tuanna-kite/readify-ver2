@@ -1,7 +1,18 @@
-import { isMobile, isTablet } from '@/ultils';
-import CheckoutStepFinalMobile from '@/components/checkout/CheckoutStepFinal/mobile';
-import CheckoutStepFinalDesktop from '@/components/checkout/CheckoutStepFinal/desktop';
+import { isMobile, isTablet } from "@/ultils";
+import CheckoutStepFinalMobile from "@/components/checkout/CheckoutStepFinal/mobile";
+import CheckoutStepFinalDesktop from "@/components/checkout/CheckoutStepFinal/desktop";
+import { IProduct } from "@/hooks/useProduct";
 
-export default function CheckoutStepFinal() {
-  return isMobile() || isTablet() ? <CheckoutStepFinalMobile /> : <CheckoutStepFinalDesktop />
+interface ICheckoutStepFinalProps {
+  cartData?: IProduct[];
+}
+
+export default function CheckoutStepFinal({
+  cartData,
+}: ICheckoutStepFinalProps) {
+  return isMobile() || isTablet() ? (
+    <CheckoutStepFinalMobile cartData={cartData} />
+  ) : (
+    <CheckoutStepFinalDesktop cartData={cartData} />
+  );
 }
