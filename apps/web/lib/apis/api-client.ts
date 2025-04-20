@@ -1,6 +1,5 @@
 "use client";
 import axios from "axios";
-import { handleApiError } from "@/lib/apis/utils/api-response.util";
 // import { cookies } from 'next/headers';
 
 // ✅ Create an Axios instance for client-side API calls

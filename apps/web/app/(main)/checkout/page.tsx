@@ -3,18 +3,31 @@ import { useState } from 'react';
 import CheckoutStepOne from '@/components/checkout/CheckoutStepOne';
 import CheckoutStepTwo from '@/components/checkout/CheckoutStepTwo';
 import CheckoutStepFinal from '@/components/checkout/CheckoutStepFinal';
+import { useSearchParams } from 'next/navigation';
+import { useCart } from '@/hooks/useCart';
+import { useProducts } from '@/hooks/useProduct';
+import { useCartStore } from '@/store/useCartStore';
 
 export default function Checkout() {
   const [step, setStep] = useState(0)
+  const params = useSearchParams();
+  const slug = params.get('slug') as string;
+
+  const {listCart} = useCartStore();
+  const { data: productData } = useProducts().getProductBySlug(slug,{ enabled: !!slug });
+
+  const list = slug ? (productData ? [productData] : undefined) : listCart;
+
+  console.log("list---", list);
 
   const renderStep = () => {
     switch (step) {
       case 0:
-        return <CheckoutStepOne setStep={setStep} />
+        return list && <CheckoutStepOne setStep={setStep} cartData={list}/>
       case 1:
-        return <CheckoutStepTwo setStep={setStep} />
+        return list && <CheckoutStepTwo setStep={setStep} cartData={list}/>
       default:
-        return <CheckoutStepFinal />
+        return list && <CheckoutStepFinal />
     }
   }
 

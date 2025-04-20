@@ -12,7 +12,7 @@ import { EmailModule } from './common/modules/email/email.module';
 import { PinoLoggerService } from './common/modules/logger/pino-logger.service';
 import { GroupsModule } from './identity/groups/groups.module';
 import { PermissionsModule } from './identity/permissions/permissions.module';
-import { CartsModule } from './checkouts/carts/carts.module';
+import { CartsModule } from './interactions/carts/carts.module';
 import { MediaModule } from './common/modules/media/media.module';
 import { VerificationsModule } from './identity/verifications/verifications.module';
 import { OrdersModule } from './checkouts/orders/orders.module';

@@ -3,9 +3,9 @@
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import IconPaypal from '@/components/icons/IconPaypal';
-import { isMobile } from '@/ultils';
+import { formatCurrency, isMobile } from '@/ultils';
 
-export default function ExpandItem() {
+export default function ExpandItem({totalPrice}: { totalPrice?: number }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -69,7 +69,7 @@ export default function ExpandItem() {
             <div className="flex flex-col gap-2">
               <span>Tài khoản VP Bank: <span className="font-semibold">03363826286</span></span>
               <span>Tên: <span className="font-semibold">Readify</span></span>
-              <span>Số tiền: <span className="font-semibold">198.000đ</span></span>
+              <span>Số tiền: <span className="font-semibold">{formatCurrency(totalPrice)}đ</span></span>
               <span>Lời nhắn: <span className="font-semibold">YZ6GJ</span></span>
             </div>
           </div>

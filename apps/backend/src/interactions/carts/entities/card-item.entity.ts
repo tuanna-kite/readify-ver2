@@ -1,17 +1,16 @@
 import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 import { EntityWithTimestamp } from '../../../common/entities/entity-with-timestamp.entity';
-import { Cart } from './cart.entity';
 import { ECartItemType } from '../enums/cart-item.type.enum';
-import { SimpleColumnType } from 'typeorm/driver/types/ColumnTypes';
+import User from '../../../identity/users/user.entity';
 
 @Entity('cart_items')
 export class CartItem extends EntityWithTimestamp {
-  @ManyToOne(() => Cart, (cart) => cart.items, { onDelete: 'CASCADE' })
-  @JoinColumn({ name: 'cart_id' })
-  cart: Cart;
+  @ManyToOne(() => User)
+  @JoinColumn()
+  user?: User;
 
   @Column()
-  cartId: string;
+  userId: string;
 
   @Column({
     enum: ECartItemType,
@@ -20,18 +19,6 @@ export class CartItem extends EntityWithTimestamp {
 
   @Column()
   referenceId: string;
-
-  @Column('int')
-  quantity: number;
-
-  @Column('int')
-  unitPrice: number;
-
-  @Column('int', { default: 0 })
-  discount: number;
-
-  @Column('int' )
-  totalPrice: number;
 
   @Column({ type: 'jsonb', nullable: true })
   metadata: Record<string, any>;
