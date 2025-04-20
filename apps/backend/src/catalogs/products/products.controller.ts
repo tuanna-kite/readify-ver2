@@ -426,6 +426,36 @@ export class ProductsController {
   }
 
   /**
+   * Retrieves a content product by ID
+   *
+   *  @param id - Product ID
+   *  @returns The requested content product
+   */
+  @Get(':id/read')
+  @ApiOperation({
+    summary: 'Get content product by ID',
+    description:
+      'Retrieves detailed information about a specific content product by its ID.',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'Product ID (UUID)',
+    type: String,
+  })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    description: 'The product details',
+    type: Product,
+  })
+  @ApiResponse({
+    status: HttpStatus.NOT_FOUND,
+    description: 'Product not found',
+  })
+  async findContentProduct(@Param('id') id: string): Promise<Product | null> {
+    return this.productsService.readContentEbook(id);
+  }
+
+  /**
    * Retrieves a product by slug
    *
    * @param slug - Product slug

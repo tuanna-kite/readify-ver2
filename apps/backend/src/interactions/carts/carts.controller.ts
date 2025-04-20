@@ -22,11 +22,16 @@ import { IRequestWithUser } from '../../identity/auth/interfaces/request-with-us
 import { CreateCartItemDto } from './dto/create-cart-item.dto';
 import { UpdateCartItemDto } from './dto/update-cart-item.dto';
 import { CartItem } from './entities/card-item.entity';
+import { ECartItemType } from './enums/cart-item.type.enum';
+import { ProductsService } from '../../catalogs/products/providers/products.service';
 
 @ApiTags('Cart')
 @Controller('carts')
 export class CartsController {
-  constructor(private readonly cartsService: CartsService) {}
+  constructor(
+    private readonly cartsService: CartsService,
+    private readonly productsService: ProductsService,
+  ) {}
 
   /**
    * Creates a new cart item
@@ -137,8 +142,27 @@ export class CartsController {
     description: 'List of cart items',
     type: [CartItem],
   })
-  async findAll(@Query() filterDto: any, @Req() req: IRequestWithUser): Promise<CartItem[]>  {
+  async findAll(
+    @Query() filterDto: any,
+    @Req() req: IRequestWithUser,
+  ): Promise<CartItem[]> {
     filterDto.userId = req.user.id;
-    return this.cartsService.findAll(filterDto);
+    const data = await this.cartsService.findAll(filterDto);
+    const productIds = data
+      .filter((item) => item.type === ECartItemType.PRODUCT)
+      .map((item) => item.referenceId);
+    const products = await this.cartsService.findByIds(productIds);
+    const productMap = new Map(
+      products.map((product) => [product.id, product]),
+    );
+    return data.map((item) => {
+      if (item.type === ECartItemType.PRODUCT) {
+        return {
+          ...item,
+          product: productMap.get(item.referenceId),
+        };
+      }
+      return item;
+    });
   }
 }
