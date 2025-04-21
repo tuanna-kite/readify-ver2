@@ -396,6 +396,27 @@ export class ProductsController {
   }
 
   /**
+   * Retrieves products on sale or with discounts
+   *
+   * @returns Array of discounted products
+   */
+  @Get('on-sale')
+  @ApiOperation({
+    summary: 'Get products on sale',
+    description:
+      'Retrieves all products currently on sale or with active discounts.',
+  })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    description: 'List of discounted products',
+    type: [Product],
+  })
+  async getProductsOnSale(): Promise<Product[]> {
+    // TODO: productsService.getProductsOnSale()
+    return this.productsService.findAll();
+  }
+
+  /**
    * Retrieves a product by ID
    *
    * @param id - Product ID
@@ -838,26 +859,5 @@ export class ProductsController {
       );
     }
     return this.productsService.search(searchTerm);
-  }
-
-  /**
-   * Retrieves products on sale or with discounts
-   *
-   * @returns Array of discounted products
-   */
-  @Get('on-sale')
-  @ApiOperation({
-    summary: 'Get products on sale',
-    description:
-      'Retrieves all products currently on sale or with active discounts.',
-  })
-  @ApiResponse({
-    status: HttpStatus.OK,
-    description: 'List of discounted products',
-    type: [Product],
-  })
-  async getProductsOnSale(): Promise<Product[]> {
-    // TODO: productsService.getProductsOnSale()
-    return this.productsService.findAll();
   }
 }
