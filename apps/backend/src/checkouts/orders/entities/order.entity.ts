@@ -13,7 +13,7 @@ export class Order extends EntityWithTimestamp {
   note?: string;
 
   @OneToMany(() => OrderItem, (item) => item.order, { cascade: true })
-  items?: OrderItem[];
+  items: OrderItem[];
 
   @Column()
   userId: string;

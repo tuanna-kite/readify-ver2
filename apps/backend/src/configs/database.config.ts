@@ -6,7 +6,7 @@ import { EConfigKeys } from './config-keys';
 const env = process.env as EnvironmentConfig;
 
 const databaseConfig = registerAs<TypeOrmModuleOptions>(
-      EConfigKeys.Database,
+  EConfigKeys.Database,
   () => ({
     host: env.DATABASE_HOST,
     port: parseInt(env.DATABASE_PORT),
