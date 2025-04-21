@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Request } from 'express';
-import qs from 'qs';
+import * as qs from 'qs';
 import {
   IPaginationLinks,
   IPaginationMeta,
