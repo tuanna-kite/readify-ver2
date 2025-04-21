@@ -1,9 +1,21 @@
 import { Module } from '@nestjs/common';
 import { OrdersService } from './services/orders.service';
 import { OrdersController } from './controllers/orders.controller';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Order } from './entities/order.entity';
+import { OrderItem } from './entities/order-item.entity';
+import { PaginationService } from '../../common/services/pagination.service';
+import { JwtModule } from '@nestjs/jwt';
+import JwtConfig from '../../configs/jwt.config';
+import { UsersModule } from '../../identity/users/users.module';
 
 @Module({
+  imports: [
+    TypeOrmModule.forFeature([Order, OrderItem]),
+    JwtModule.registerAsync(JwtConfig.asProvider()),
+    UsersModule,
+  ],
   controllers: [OrdersController],
-  providers: [OrdersService],
+  providers: [OrdersService, PaginationService],
 })
 export class OrdersModule {}

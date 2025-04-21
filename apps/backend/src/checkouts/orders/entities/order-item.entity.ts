@@ -17,11 +17,8 @@ export class OrderItem extends EntityWithTimestamp {
   })
   type: EOrderItemType;
 
-  @Column()
+  @Column({ type: 'uuid' })
   referenceId: string;
-
-  @Column()
-  quantity: number;
 
   @Column({ type: 'decimal', precision: 10, scale: 2 })
   price: number;
