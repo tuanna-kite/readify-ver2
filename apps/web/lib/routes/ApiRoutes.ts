@@ -48,5 +48,11 @@ export class ApiRoutes {
     cartById: (id?: string) => `/carts/${id}`,
   }
 
+  static orders = {
+    orders: "/orders",
+    ordersPaginate: "/orders/paginate",
+    orderById: (id?: string) => `/orders/${id}`,
+  }
+
   // Dynamic routes using methods
 }

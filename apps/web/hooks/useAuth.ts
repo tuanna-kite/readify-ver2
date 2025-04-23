@@ -37,7 +37,7 @@ export function useAuth() {
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: [USER_QUERY_KEY.user] });
       // ✅ Store user in Zustand
-      router.push(Routes.home); // ✅ Redirect after login
+      // router.push(Routes.home); // ✅ Redirect after login
     },
     onError: () => {
       toast.error("Thông tin đăng nhập không hợp lệ");

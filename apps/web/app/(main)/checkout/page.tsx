@@ -18,8 +18,6 @@ export default function Checkout() {
 
   const list = slug ? (productData ? [productData] : undefined) : listCart;
 
-  console.log("list---", list);
-
   const renderStep = () => {
     switch (step) {
       case 0:

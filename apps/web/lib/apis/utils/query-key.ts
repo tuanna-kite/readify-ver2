@@ -25,6 +25,10 @@ export const CART_QUERY_KEY = {
   cart: "cart",
 }
 
+export const ORDER_QUERY_KEY = {
+  orders: "orders",
+}
+
 export const USER_QUERY_KEY = {
   user: 'user'
 }

@@ -14,6 +14,7 @@ import {
 import { useCart } from "@/hooks/useCart";
 import { useRouter } from "next/navigation";
 import { Routes } from "@/lib/routes/routes";
+import { useOrders } from '@/hooks/useOrders';
 
 interface ICheckoutStepOneDesktopProps {
   setStep: Dispatch<SetStateAction<number>>;
@@ -24,6 +25,7 @@ export default function CheckoutStepOneDesktop({
   cartData,
 }: ICheckoutStepOneDesktopProps) {
   const { deleteCart } = useCart();
+  const { ordersMutation } = useOrders();
   const router = useRouter();
 
   const handleNavigateToHome = () => {
@@ -41,6 +43,26 @@ export default function CheckoutStepOneDesktop({
       },
     });
   };
+
+  const handleOrder = () => {
+    const orderData = cartData?.map((item) => ({
+      referenceId: item?.id,
+      type: "product",
+    }));
+
+    ordersMutation.mutate({
+      items: orderData || [],
+      isCart: false
+    }, {
+      onSuccess: (res) => {
+        console.log("Order placed successfully:", res);
+        setStep(1)
+      },
+      onError: (error) => {
+        console.error("Error placing order:", error);
+      },
+    });
+  }
 
   const totalPrice = useMemo(() => {
     return cartData?.reduce((total, item) => {
@@ -161,7 +183,7 @@ export default function CheckoutStepOneDesktop({
           <div className="flex flex-col mt-[16px]">
             <Button
               className="text-white px-4 py-2 rounded-lg"
-              onClick={() => setStep(1)}
+              onClick={handleOrder}
             >
               Đến thanh toán
             </Button>

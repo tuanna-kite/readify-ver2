@@ -7,6 +7,8 @@ import { useRouter } from 'next/navigation';
 import { IProduct } from '@/hooks/useProduct';
 import { useCartStore } from '@/store/useCartStore';
 import { useCart } from '@/hooks/useCart';
+import { useAuthStore } from '@/store/useAuthStore';
+import { useOpenDialogStore } from '@/store/useOpenDialog';
 
 
 interface IActionProps {
@@ -17,17 +19,33 @@ export const ActionBook = ({content}: IActionProps) => {
 
   const {pushToCart} = useCartStore();
   const {cartMutation} = useCart();
+  const { isAuthenticated } = useAuthStore();
+  const { setOpenSignIn } = useOpenDialogStore();
 
   const router = useRouter();
   const handleClickRead = () => {
     router.push(Routes.readBook)
   };
   const handleClickBuy = () => {
+    if (!isAuthenticated) {
+      setOpenSignIn(true);
+      return;
+    }
     router.push(`${Routes.checkout}?slug=${content?.slug}`)
   }
-  const handleClickHeart = () => {};
+  const handleClickHeart = () => {
+    if (!isAuthenticated) {
+      setOpenSignIn(true);
+      return;
+    }
+    // Handle heart click logic here
+  };
   const handleClickShare = () => {};
   const handleClickAddCart = () => {
+    if (!isAuthenticated) {
+      setOpenSignIn(true);
+      return;
+    }
     pushToCart(content as IProduct);
     cartMutation.mutate({
       referenceId: content?.id as string,

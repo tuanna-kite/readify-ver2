@@ -12,6 +12,9 @@ interface ICheckoutStepOneProps {
 }
 
 export default function CheckoutStepOne({setStep, cartData}: ICheckoutStepOneProps) {
+
+  console.log("cartData---", cartData);
+
   return (
     <div className="w-full">
       <div>
