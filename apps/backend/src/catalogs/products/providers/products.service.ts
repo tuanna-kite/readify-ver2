@@ -17,6 +17,7 @@ import { Category } from '../../categories/entities/category.entity';
 import { Bundle } from '../../bundles/entities/bundle.entity';
 import { CatalogHelperService } from '../../core/services/catalog-helper.service';
 import { BaseCatalogService } from '../../core/services/base-catalog.service';
+import { isNil } from '@nestjs/common/utils/shared.utils';
 
 @Injectable()
 export class ProductsService extends BaseCatalogService<
@@ -221,6 +222,10 @@ export class ProductsService extends BaseCatalogService<
       where.label = filterDto.label;
     }
 
+    if(!isNil(filterDto.isExclusive)) {
+      where.isExclusive = filterDto.isExclusive;
+    }
+
     // Handle price filtering
     this.applyRangeFilter(
       where,
@@ -230,5 +235,10 @@ export class ProductsService extends BaseCatalogService<
     );
 
     return options;
+  }
+
+  async readContentEbook(id: string): Promise<Product | null> {
+    const product = await this.findById(id);
+    return this.repository.readContentEbook(product.id);
   }
 }

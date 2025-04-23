@@ -396,6 +396,27 @@ export class ProductsController {
   }
 
   /**
+   * Retrieves products on sale or with discounts
+   *
+   * @returns Array of discounted products
+   */
+  @Get('on-sale')
+  @ApiOperation({
+    summary: 'Get products on sale',
+    description:
+      'Retrieves all products currently on sale or with active discounts.',
+  })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    description: 'List of discounted products',
+    type: [Product],
+  })
+  async getProductsOnSale(): Promise<Product[]> {
+    // TODO: productsService.getProductsOnSale()
+    return this.productsService.findAll();
+  }
+
+  /**
    * Retrieves a product by ID
    *
    * @param id - Product ID
@@ -423,6 +444,36 @@ export class ProductsController {
   })
   async findOne(@Param('id') id: string): Promise<Product> {
     return this.productsService.findById(id);
+  }
+
+  /**
+   * Retrieves a content product by ID
+   *
+   *  @param id - Product ID
+   *  @returns The requested content product
+   */
+  @Get(':id/read')
+  @ApiOperation({
+    summary: 'Get content product by ID',
+    description:
+      'Retrieves detailed information about a specific content product by its ID.',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'Product ID (UUID)',
+    type: String,
+  })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    description: 'The product details',
+    type: Product,
+  })
+  @ApiResponse({
+    status: HttpStatus.NOT_FOUND,
+    description: 'Product not found',
+  })
+  async findContentProduct(@Param('id') id: string): Promise<Product | null> {
+    return this.productsService.readContentEbook(id);
   }
 
   /**
@@ -808,26 +859,5 @@ export class ProductsController {
       );
     }
     return this.productsService.search(searchTerm);
-  }
-
-  /**
-   * Retrieves products on sale or with discounts
-   *
-   * @returns Array of discounted products
-   */
-  @Get('on-sale')
-  @ApiOperation({
-    summary: 'Get products on sale',
-    description:
-      'Retrieves all products currently on sale or with active discounts.',
-  })
-  @ApiResponse({
-    status: HttpStatus.OK,
-    description: 'List of discounted products',
-    type: [Product],
-  })
-  async getProductsOnSale(): Promise<Product[]> {
-    // TODO: productsService.getProductsOnSale()
-    return this.productsService.findAll();
   }
 }

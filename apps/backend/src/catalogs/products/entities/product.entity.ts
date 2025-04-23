@@ -27,6 +27,9 @@ export class Product extends BaseCatalogEntity {
   @Column()
   year: number;
 
+  @Column({ select: false })
+  file: string;
+
   @Column({
     enum: EProductLabel,
     nullable: true,
