@@ -1,8 +1,6 @@
-import TitlePage from "@/components/home/products/TitlePage";
-import React from 'react';
-import ContentProduct from '@/components/home/products/ContentProduct';
-import TitlePageFlashSale from '@/components/flash-sale/TitlePageFlashSale';
-import ListFlashSale from '@/components/flash-sale/ListFlashSale';
+import React from "react";
+import TitlePageFlashSale from "@/components/flash-sale/TitlePageFlashSale";
+import ListFlashSale from "@/components/flash-sale/ListFlashSale";
 
 const FlashSale = () => {
   return (
@@ -12,7 +10,7 @@ const FlashSale = () => {
         <ListFlashSale />
       </div>
     </>
-  )
-}
+  );
+};
 
-export default FlashSale
+export default FlashSale;

@@ -23,6 +23,7 @@ export class ApiRoutes {
     newRelease: "/products/new-releases",
     popular: "/products/popular",
     exclusive: "/products/exclusive",
+    flashSale: "/products/on-sale",
     productBySlug: (slug: string) => `/products/slug/${slug}`,
   }
 

@@ -1,6 +1,9 @@
+'use client'
+
 import React from "react";
 import BookCard from "../common/BookItem";
 import BookSale from '@/components/flash-sale/BookSale';
+import { useProducts } from '@/hooks/useProduct';
 
 function ListFlashSale() {
   const books = [
@@ -69,18 +72,16 @@ function ListFlashSale() {
       salePrice: "99.000đ"
     }
   ];
+
+  const {data: dataFlashSale} = useProducts().getFlashSale();
+
   return (
       <div className="px-3 md:px-6 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          {books.map(book => (
+          {dataFlashSale?.map(book => (
             <BookSale
               key={book.id}
-              title={book.title}
-              author={book.author}
-              coverImage={book.coverImage}
-              originalPrice={book.originalPrice}
-              salePrice={book.salePrice}
-              label="HOT"
+              data={book}
             />
           ))}
         </div>
