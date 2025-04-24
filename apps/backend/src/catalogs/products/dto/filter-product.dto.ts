@@ -13,6 +13,8 @@ import { EProductLabel } from '../enums/product-label.enum';
 import { BaseCatalogFilterDto } from '../../core/dto/base-catalog.dto';
 
 export class FilterProductDto extends BaseCatalogFilterDto {
+  ids?: string[];
+
   @IsOptional()
   @IsString()
   name?: string;

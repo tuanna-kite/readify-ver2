@@ -44,4 +44,8 @@ export type EnvironmentConfig = NodeJS.ProcessEnv & {
   // HTTP Config
   HTTP_TIMEOUT: string;
   HTTP_MAX_REDIRECTS: string;
+
+  // Upload Config
+  UPLOAD_DIR: string;
+  UPLOAD_LIMIT: string;
 };

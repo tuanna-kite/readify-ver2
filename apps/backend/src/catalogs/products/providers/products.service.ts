@@ -1,6 +1,6 @@
 import { forwardRef, Inject, Injectable } from '@nestjs/common';
 import { Product } from '../entities/product.entity';
-import { FindManyOptions, FindOptionsWhere, Like } from 'typeorm';
+import { FindManyOptions, FindOptionsWhere, In, Like } from 'typeorm';
 import { CategoriesService } from '../../categories/providers/categories.service';
 import { AuthorsService } from '../../authors/providers/authors.service';
 import { SeriesService } from '../../series/providers/series.service';
@@ -147,8 +147,7 @@ export class ProductsService extends BaseCatalogService<
 
     const name = updateDto.name ?? product.name;
     const description = updateDto.description ?? product.description;
-    const summary =
-      updateDto.summary ?? product.summary;
+    const summary = updateDto.summary ?? product.summary;
     const price = updateDto.price ?? product.price;
     const year = updateDto.year ?? product.year;
     const label = updateDto.label ?? product.label;
@@ -222,8 +221,12 @@ export class ProductsService extends BaseCatalogService<
       where.label = filterDto.label;
     }
 
-    if(!isNil(filterDto.isExclusive)) {
+    if (!isNil(filterDto.isExclusive)) {
       where.isExclusive = filterDto.isExclusive;
+    }
+
+    if (filterDto.ids && filterDto.ids.length > 0) {
+      where.id = In(filterDto.ids);
     }
 
     // Handle price filtering

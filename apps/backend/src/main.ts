@@ -7,9 +7,14 @@ import { PinoLoggerInterceptor } from './common/interceptors/pino-logger.interce
 import { ApiDataResponseInterceptor } from './common/interceptors/api-data-response.interceptor';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { useContainer } from 'class-validator';
+import { join } from 'path';
+import { ConfigService } from '@nestjs/config';
+import { EConfigKeys } from './configs/config-keys';
+import * as express from 'express';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  const configService = app.get(ConfigService);
 
   const logger = app.get(PinoLoggerService);
   app.useLogger(logger);
@@ -39,7 +44,16 @@ async function bootstrap() {
   });
 
   useContainer(app.select(AppModule), { fallbackOnErrors: true });
-
+  app.use(
+    `/${configService.get<string>(`${EConfigKeys.Upload}.dir`)}`,
+    express.static(
+      join(
+        __dirname,
+        '..',
+        configService.get<string>(`${EConfigKeys.Upload}.dir`) || 'uploads',
+      ),
+    ),
+  );
   // ✅ Setup Swagger
   const port = parseInt(process.env.PORT ?? '3001', 10);
   if (process.env.NODE_ENV !== 'production') {
