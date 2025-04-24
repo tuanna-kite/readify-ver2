@@ -6,4 +6,5 @@ export enum EConfigKeys {
   Mail = 'Mail',
   Redis = 'Redis',
   Http = 'Http',
+  Upload = 'Upload',
 }

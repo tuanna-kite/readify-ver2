@@ -126,4 +126,45 @@ export class UsersService {
     user.emailVerified = true;
     return this.usersRepository.save(user);
   }
+
+  /**
+   * Changes the password of a user.
+   */
+  public async changePassword(
+    id: string,
+    currentPassword: string,
+    newPassword: string,
+  ): Promise<User> {
+    const user = await this.usersRepository.findOne({ where: { id } });
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    const isPasswordValid = await this.hashingProvider.comparePassword(
+      currentPassword,
+      user.password,
+    );
+
+    if (!isPasswordValid) {
+      throw new BadRequestException('Old password is incorrect');
+    }
+
+    user.password = await this.hashingProvider.hashPassword(newPassword);
+    return this.usersRepository.save(user);
+  }
+
+  /**
+   * Updates a user's information.
+   */
+  public async updateUser(id: string, userData: Partial<User>): Promise<User> {
+    const user = await this.usersRepository.findOne({ where: { id } });
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    Object.assign(user, userData);
+    return this.usersRepository.save(user);
+  }
 }

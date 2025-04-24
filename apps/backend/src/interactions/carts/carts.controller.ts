@@ -151,7 +151,9 @@ export class CartsController {
     const productIds = data
       .filter((item) => item.type === ECartItemType.PRODUCT)
       .map((item) => item.referenceId);
-    const products = await this.cartsService.findByIds(productIds);
+    const products = await this.productsService.findAll({
+      ids: productIds,
+    });
     const productMap = new Map(
       products.map((product) => [product.id, product]),
     );

@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { ClassSerializerInterceptor, Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppService } from './app.service';
@@ -27,6 +27,8 @@ import { CatalogsModule } from './catalogs/catalogs.module';
 import { CheckoutsModule } from './checkouts/checkouts.module';
 import { EntityExistValidator } from './common/validators/entity-exist.validator';
 import { InteractionModule } from './interactions/interaction.module';
+import { APP_INTERCEPTOR } from '@nestjs/core';
+import UploadConfig from './configs/upload.config';
 
 const ENV = process.env.NODE_ENV;
 
@@ -35,7 +37,7 @@ const ENV = process.env.NODE_ENV;
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: ENV ? `.env.${ENV}` : '.env',
-      load: [AppConfig, DatabaseConfig, RedisConfig, HttpConfig],
+      load: [AppConfig, DatabaseConfig, RedisConfig, HttpConfig, UploadConfig],
       validationSchema: environmentValidation,
     }),
     TypeOrmModule.forRootAsync({
@@ -72,7 +74,15 @@ const ENV = process.env.NODE_ENV;
     PromotionsModule,
     CheckoutsModule,
   ],
-  providers: [AppService, PinoLoggerService, EntityExistValidator],
+  providers: [
+    AppService,
+    PinoLoggerService,
+    EntityExistValidator,
+    {
+      useClass: ClassSerializerInterceptor,
+      provide: APP_INTERCEPTOR,
+    },
+  ],
   exports: [PinoLoggerService],
 })
 export class AppModule {}
