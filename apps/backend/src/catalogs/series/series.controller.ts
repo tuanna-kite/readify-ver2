@@ -89,7 +89,7 @@ export class SeriesController {
       properties: {
         items: {
           type: 'array',
-          items: { $ref: '#/components/schemas/series' },
+          items: { $ref: '#/components/schemas/Series' },
         },
         total: { type: 'number' },
         page: { type: 'number' },

@@ -1,6 +1,6 @@
 import { forwardRef, Inject, Injectable } from '@nestjs/common';
 import { Product } from '../entities/product.entity';
-import { FindManyOptions, FindOptionsWhere, Like } from 'typeorm';
+import { FindManyOptions, FindOptionsWhere, In, Like } from 'typeorm';
 import { CategoriesService } from '../../categories/providers/categories.service';
 import { AuthorsService } from '../../authors/providers/authors.service';
 import { SeriesService } from '../../series/providers/series.service';
@@ -17,6 +17,7 @@ import { Category } from '../../categories/entities/category.entity';
 import { Bundle } from '../../bundles/entities/bundle.entity';
 import { CatalogHelperService } from '../../core/services/catalog-helper.service';
 import { BaseCatalogService } from '../../core/services/base-catalog.service';
+import { isNil } from '@nestjs/common/utils/shared.utils';
 
 @Injectable()
 export class ProductsService extends BaseCatalogService<
@@ -146,8 +147,7 @@ export class ProductsService extends BaseCatalogService<
 
     const name = updateDto.name ?? product.name;
     const description = updateDto.description ?? product.description;
-    const summary =
-      updateDto.summary ?? product.summary;
+    const summary = updateDto.summary ?? product.summary;
     const price = updateDto.price ?? product.price;
     const year = updateDto.year ?? product.year;
     const label = updateDto.label ?? product.label;
@@ -221,6 +221,14 @@ export class ProductsService extends BaseCatalogService<
       where.label = filterDto.label;
     }
 
+    if (!isNil(filterDto.isExclusive)) {
+      where.isExclusive = filterDto.isExclusive;
+    }
+
+    if (filterDto.ids && filterDto.ids.length > 0) {
+      where.id = In(filterDto.ids);
+    }
+
     // Handle price filtering
     this.applyRangeFilter(
       where,
@@ -230,5 +238,10 @@ export class ProductsService extends BaseCatalogService<
     );
 
     return options;
+  }
+
+  async readContentEbook(id: string): Promise<Product | null> {
+    const product = await this.findById(id);
+    return this.repository.readContentEbook(product.id);
   }
 }

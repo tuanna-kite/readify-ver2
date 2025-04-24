@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { ClassSerializerInterceptor, Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppService } from './app.service';
@@ -12,19 +12,23 @@ import { EmailModule } from './common/modules/email/email.module';
 import { PinoLoggerService } from './common/modules/logger/pino-logger.service';
 import { GroupsModule } from './identity/groups/groups.module';
 import { PermissionsModule } from './identity/permissions/permissions.module';
-import { CartsModule } from './checkouts/carts/carts.module';
+import { CartsModule } from './interactions/carts/carts.module';
 import { MediaModule } from './common/modules/media/media.module';
 import { VerificationsModule } from './identity/verifications/verifications.module';
 import { OrdersModule } from './checkouts/orders/orders.module';
 import AppConfig from './configs/app.config';
 import DatabaseConfig from './configs/database.config';
 import RedisConfig from './configs/redis.config';
+import HttpConfig from './configs/http.config';
 import environmentValidation from './configs/environment.validation';
 import { LoggerModule } from './common/modules/logger/pino-logger.module';
 import { PromotionsModule } from './promotions/promotions.module';
 import { CatalogsModule } from './catalogs/catalogs.module';
 import { CheckoutsModule } from './checkouts/checkouts.module';
 import { EntityExistValidator } from './common/validators/entity-exist.validator';
+import { InteractionModule } from './interactions/interaction.module';
+import { APP_INTERCEPTOR } from '@nestjs/core';
+import UploadConfig from './configs/upload.config';
 
 const ENV = process.env.NODE_ENV;
 
@@ -33,7 +37,7 @@ const ENV = process.env.NODE_ENV;
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: ENV ? `.env.${ENV}` : '.env',
-      load: [AppConfig, DatabaseConfig, RedisConfig],
+      load: [AppConfig, DatabaseConfig, RedisConfig, HttpConfig, UploadConfig],
       validationSchema: environmentValidation,
     }),
     TypeOrmModule.forRootAsync({
@@ -56,6 +60,7 @@ const ENV = process.env.NODE_ENV;
     VerificationsModule,
     UsersModule,
     CatalogsModule,
+    InteractionModule,
     OrdersModule,
     PaymentsModule,
     AdminsModule,
@@ -69,7 +74,15 @@ const ENV = process.env.NODE_ENV;
     PromotionsModule,
     CheckoutsModule,
   ],
-  providers: [AppService, PinoLoggerService, EntityExistValidator],
+  providers: [
+    AppService,
+    PinoLoggerService,
+    EntityExistValidator,
+    {
+      useClass: ClassSerializerInterceptor,
+      provide: APP_INTERCEPTOR,
+    },
+  ],
   exports: [PinoLoggerService],
 })
 export class AppModule {}

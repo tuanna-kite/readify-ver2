@@ -40,4 +40,12 @@ export type EnvironmentConfig = NodeJS.ProcessEnv & {
   REDIS_HOST: string;
   REDIS_PORT: string;
   REDIS_PASSWORD?: string;
+
+  // HTTP Config
+  HTTP_TIMEOUT: string;
+  HTTP_MAX_REDIRECTS: string;
+
+  // Upload Config
+  UPLOAD_DIR: string;
+  UPLOAD_LIMIT: string;
 };

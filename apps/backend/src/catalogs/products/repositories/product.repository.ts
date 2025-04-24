@@ -66,4 +66,14 @@ export class ProductRepository extends CatalogRepository<Product> {
       ...options,
     });
   }
+
+  /**
+   * Read content
+   */
+  async readContentEbook(productId: string): Promise<Product | null> {
+    return this.repository.findOne({
+      where: { id: productId },
+      select: ['file']
+    });
+  }
 }

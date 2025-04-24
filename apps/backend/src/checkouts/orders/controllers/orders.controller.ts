@@ -1,7 +1,43 @@
-import { Controller } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Post,
+  Query,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
 import { OrdersService } from '../services/orders.service';
+import { IRequestWithUser } from '../../../identity/auth/interfaces/request-with-user.interface';
+import { CreateOrderDto } from '../dtos/create-order.dto';
+import { IPaginationResult } from '../../../common/interfaces/pagination-result.interface';
+import { Order } from '../entities/order.entity';
+import { ListOrderDto } from '../dtos/list-order.dto';
+import { JwtAuthGuard } from '../../../identity/auth/guards/jwt-auth.guard';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 @Controller('orders')
 export class OrdersController {
   constructor(private readonly ordersService: OrdersService) {}
+
+  @Post()
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  createOrder(
+    @Body() createOrderDto: CreateOrderDto,
+    @Req() req: IRequestWithUser,
+  ) {
+    return this.ordersService.createOrder(createOrderDto, req.user);
+  }
+
+  @Get('paginate')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  async paginate(
+    @Query() listOrderDto: ListOrderDto,
+    @Req() req: IRequestWithUser,
+  ): Promise<IPaginationResult<Order>> {
+    listOrderDto.userId = req.user.id;
+    return this.ordersService.listWithPage(listOrderDto, req);
+  }
 }
