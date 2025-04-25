@@ -10,10 +10,15 @@ import {
 import SignInForm from "@/components/form/SignInForm";
 import { Button } from "@/components/ui/button";
 import GoogleIcon from "@/components/icons/GoogleIcon";
+import { useOpenDialogStore } from '@/store/useOpenDialog';
 
 function SignInPopup({ open, onOpenChange, asChild }: { open?: boolean; onOpenChange?: (open: boolean) => void, asChild: boolean }) {
+  const { setOpenSignIn, openSignIn } = useOpenDialogStore();
+
   return (
-    <Dialog>
+    <Dialog open={openSignIn} onOpenChange={(open) => {
+      setOpenSignIn(open);
+    }}>
       <DialogTrigger asChild>
         <Button className="h-10">Đăng nhập</Button>
       </DialogTrigger>

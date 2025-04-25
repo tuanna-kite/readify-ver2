@@ -1,8 +1,10 @@
-import React, { Dispatch, SetStateAction } from 'react';
+import React, { Dispatch, SetStateAction, useMemo } from 'react';
 import { dataBook } from '@/components/checkout/CheckoutStepTwo/desktop';
 import { Button } from '@/components/ui/button';
-import { isMobile } from '@/ultils';
+import { formatCurrency, isMobile } from '@/ultils';
 import { IProduct } from '@/hooks/useProduct';
+import { useRouter } from 'next/navigation';
+import { Routes } from '@/lib/routes/routes';
 
 
 interface ICheckoutStep {
@@ -10,6 +12,19 @@ interface ICheckoutStep {
 }
 
 export default function CheckoutStepFinalMobile({cartData}: ICheckoutStep) {
+
+  const router = useRouter();
+
+  const handleNavigateToHome = () => {
+    router.push(Routes.home);
+  }
+
+  const totalPrice = useMemo(() => {
+    return cartData?.reduce((total, item) => {
+      return total + item?.price;
+    }, 0);
+  }, [cartData]);
+
   return(
     <div className="w-full px-[24px] mb-[50px]">
       <div className="w-full h-max mb-5">
@@ -40,23 +55,23 @@ export default function CheckoutStepFinalMobile({cartData}: ICheckoutStep) {
       <div className="w-full h-max bg-gray-100 rounded-lg p-[24px] mb-5">
         <div className="text-lg font-semibold mb-[12px]">Mã đơn hàng: #RDF-00001</div>
         <div className="border-b pb-2 border-b-[#E4E4E7]">
-          {dataBook.map(it => (
-            <div key={it.id} className="flex justify-between items-center mb-2">
+          {cartData?.map((it, index) => (
+            <div key={index} className="flex justify-between items-center mb-2">
               <div className="flex gap-2 items-center font-semibold">
                 <img
-                  src={it.image}
+                  src={it.thumbnail}
                   alt={it.id}
                   className="w-[60px] h-[90px] object-cover rounded-lg shadow-md"
                 />
-                <div className="text-sm">{it.title}</div>
+                <div className="text-sm">{it.name}</div>
               </div>
               <div className="py-3 px-4 font-semibold text-[#27272A] text-sm">
                 <div>
                   <div>
-                    {it.price}
+                    {formatCurrency(it.price)}
                   </div>
                   <div className="font-normal text-[#71717B] line-through">
-                    {it.oldPrice}
+                    {formatCurrency(it.originalPrice)}
                   </div>
                 </div>
               </div>
@@ -65,11 +80,11 @@ export default function CheckoutStepFinalMobile({cartData}: ICheckoutStep) {
         </div>
         <div className="flex justify-between items-center mt-3">
           <div className="text-sm font-medium">Tổng tiền</div>
-          <div className="text-xl text-[#FF6900] font-semibold">198.000đ</div>
+          <div className="text-xl text-[#FF6900] font-semibold">{formatCurrency(totalPrice)}đ</div>
         </div>
       </div>
       <div className="flex justify-center">
-        <Button className="text-white px-4 py-2 rounded-lg mb-3">
+        <Button onClick={handleNavigateToHome} className="text-white px-4 py-2 rounded-lg mb-3">
           Tiếp tục mua sắm
         </Button>
       </div>

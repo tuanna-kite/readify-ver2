@@ -8,6 +8,8 @@ import Image from 'next/image';
 import { z } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useAuthContext } from '@/context/AuthProvider';
+import { useUsers } from '@/hooks/useUsers';
 
 const InformationSchema = z.object({
   name: z.string().min(1, { message: 'Tên không được để trống' }),
@@ -21,6 +23,7 @@ const InformationSchema = z.object({
 });
 
 export default function TabInformation() {
+  const { user, isAuthenticated, signOut } = useAuthContext();
   const [avatar, setAvatar] = useState<string | null>('/images/avatar-author.png');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const {
@@ -29,14 +32,14 @@ export default function TabInformation() {
   } = useForm({
     resolver: zodResolver(InformationSchema),
     defaultValues: {
-      name: '',
-      phone: '',
+      name: user?.lastName || '',
+      phone: user?.phone || '',
       birthday: '',
-      gender: '',
-      city: '',
-      district: '',
-      ward: '',
-      address: '',
+      gender: user?.gender || '',
+      city: user?.city  ||'',
+      district: user?.district || '',
+      ward: user?.ward || '',
+      address: user?.address || '',
     },
   });
 
@@ -52,8 +55,12 @@ export default function TabInformation() {
     fileInputRef.current?.click();
   };
 
+  const {patchUserMutation} = useUsers()
+
   const onSubmit = (data: any) => {
     console.log('Cập nhật thông tin', data);
+
+    patchUserMutation.mutate(data);
   };
 
   return (
@@ -94,7 +101,7 @@ export default function TabInformation() {
         <div>
           <label className="block text-sm font-medium mb-[8px]">Số điện thoại</label>
           <Input {...register('phone')} placeholder="Nhập số điện thoại" className="border-[#D4D4D8]" />
-          {errors.phone && <p className="text-red-500 text-sm">{errors.phone.message}</p>}
+          {errors.phone && <p className="text-red-500 text-sm">{errors?.phone?.message}</p>}
         </div>
 
         {/* Ngày sinh & Giới tính: Chuyển thành cột khi mobile */}

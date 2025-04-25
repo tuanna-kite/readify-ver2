@@ -5,8 +5,8 @@ import {
 } from "@/lib/apis/utils/api-response.util";
 import { ApiRoutes } from "@/lib/routes/ApiRoutes";
 
-export async function DELETE(
-  _: Request,
+async function DELETE(
+  req: Request,
   { params }: { params: { id: string } }
 ) {
   try {
@@ -20,7 +20,7 @@ export async function DELETE(
   }
 }
 
-export async function PATCH(
+async function PATCH(
   data: Request,
   { params }: { params: { id: string } }
 ) {
@@ -34,4 +34,9 @@ export async function PATCH(
   } catch (error: unknown) {
     return handleApiError(error);
   }
+}
+
+export {
+  DELETE,
+  PATCH,
 }

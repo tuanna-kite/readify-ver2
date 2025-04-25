@@ -2,6 +2,7 @@ export class ApiRoutes {
   static auth = {
     signIn: "/auth/sign-in",
     signUp: "/auth/sign-up",
+    forgotPassword: '/auth/forgot-password',
     sendEmailVerification: "/auth/send-email-verification",
     verification: "/auth/verification",
     me: "/auth/me",
@@ -22,6 +23,7 @@ export class ApiRoutes {
     newRelease: "/products/new-releases",
     popular: "/products/popular",
     exclusive: "/products/exclusive",
+    flashSale: "/products/on-sale",
     productBySlug: (slug: string) => `/products/slug/${slug}`,
   }
 
@@ -44,6 +46,21 @@ export class ApiRoutes {
   static cart = {
     cart: "/carts",
     cartById: (id?: string) => `/carts/${id}`,
+  }
+
+  static orders = {
+    orders: "/orders",
+    ordersPaginate: "/orders/paginate",
+    orderById: (id?: string) => `/orders/${id}`,
+  }
+
+  static users = {
+    users: "/users",
+    usersPaginate: "/users/paginate",
+    userById: (id?: string) => `/users/${id}`,
+    userMe: '/users/me',
+    changePassword: '/users/change-password',
+    changeAvatar: '/users/me/avatar',
   }
 
   // Dynamic routes using methods

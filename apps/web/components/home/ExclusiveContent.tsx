@@ -4,22 +4,21 @@ import React from "react";
 import "swiper/css";
 import "swiper/css/free-mode";
 import "swiper/css/pagination";
-import { FreeMode } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
 import BookCard from "@/components/common/BookItem";
 import { useQueryClient } from "@tanstack/react-query";
-import { CATEGORY_QUERY_KEY } from "@/lib/apis/utils/query-key";
 import { IRequestProduct, useProducts } from "@/hooks/useProduct";
 import { ELabel } from "@/lib/apis/interfaces";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCategory } from "@/hooks/useCategory";
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 function ExclusiveContent() {
   const queryClient = useQueryClient();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [categoryId, setCategoryId] = React.useState<string | undefined>(searchParams.get('category') || undefined);
+  const [categoryId, setCategoryId] = React.useState<string | undefined>(
+    searchParams.get("category") || undefined,
+  );
 
   const params: IRequestProduct = {
     page: 1,
@@ -38,9 +37,9 @@ function ExclusiveContent() {
     setCategoryId(id);
     const newSearchParams = new URLSearchParams(searchParams.toString());
     if (id) {
-      newSearchParams.set('category', id);
+      newSearchParams.set("category", id);
     } else {
-      newSearchParams.delete('category');
+      newSearchParams.delete("category");
     }
     router.push(`?${newSearchParams.toString()}`);
   };

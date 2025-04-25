@@ -6,6 +6,7 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useAuth } from "@/hooks/useAuth";
+import ForgotPasswordPopup from '@/components/layout/navbar/ForgotPasswordPopup';
 
 const SignInSchema = z.object({
   email: z.string().email({ message: "Email không hợp lệ" }),
@@ -69,7 +70,7 @@ function SignInForm() {
         </div>
 
         <div className="flex justify-end">
-          <a className="text-primary font-light text-sm">Quên mật khẩu</a>
+          <ForgotPasswordPopup />
         </div>
 
         <div>

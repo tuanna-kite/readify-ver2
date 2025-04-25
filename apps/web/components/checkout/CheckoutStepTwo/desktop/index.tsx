@@ -5,25 +5,7 @@ import ExpandItem from '@/components/checkout/CheckoutStepTwo/expand-item';
 import { IProduct } from '@/hooks/useProduct';
 import ImageBook from '@/components/common/ImageBook';
 import { formatCurrency } from '@/ultils';
-
-export const dataBook = [
-  {
-    id: "#RDF-00003",
-    image: "/images/books/book2.jpeg",
-    title: "Book name",
-    amount: "99.000₫",
-    price: "99.000₫",
-    oldPrice: "199.000₫",
-  },
-  {
-    id: "#RDF-00002",
-    image: "/images/books/book2.jpeg",
-    title: "Book name",
-    amount: "99.000₫",
-    price: "99.000₫",
-    oldPrice: "199.000₫",
-  },
-];
+import PromotionDialog from '@/components/checkout/CheckoutStepTwo/PromotionDiaglog';
 
 interface ICheckoutStepTwoDesktopProps {
   setStep: Dispatch<SetStateAction<number>>
@@ -68,7 +50,7 @@ export default function CheckoutStepTwoDesktop({setStep, cartData}: ICheckoutSte
               <div className="text-sm font-normal text-[#71717B]">Chọn mã áp dụng ưu đãi</div>
             </div>
           </div>
-          <Button variant="outline" className="h-[30px] text-sm">Chọn mã</Button>
+          <PromotionDialog />
         </div>
         <div className="mt-6 pt-4 bg-[#F4F4F5] p-[24px] rounded-xl text-sm">
           <h3 className="font-bold text-lg">Thông tin thanh toán</h3>

@@ -1,6 +1,6 @@
 "use client"
 
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { Archive, ArrowLeft2, CloseCircle, Lock, Lock1, Maximize2, TableDocument } from 'iconsax-react';
 import NavbarBook from '@/components/read-book/NavbarBook';
 import ContentBook from '@/components/read-book/ContentBook';
@@ -29,10 +29,13 @@ import {
   TabsTrigger,
 } from "@/components/ui/tabs";
 import { useRouter } from 'next/navigation';
+import type { NavItem } from 'epubjs';
 
 const ReadBook = () => {
   const router = useRouter();
   const [openDrawer, setOpenDrawer] = React.useState(false);
+  const [location, setLocation] = useState<string | number>(0);
+  const toc = useRef<NavItem[]>([])
 
   const handleOpenDrawer = () => {
     setOpenDrawer(true);
@@ -59,7 +62,11 @@ const ReadBook = () => {
             </div>
             <div className="flex h-[calc(100vh-72px)]">
               <NavbarBook />
-              <ContentBook />
+              <ContentBook
+                location={location}
+                setLocation={setLocation}
+                toc={toc}
+              />
             </div>
           <Sheet
             open={openDrawer}
@@ -85,9 +92,12 @@ const ReadBook = () => {
                         <div className="text-base font-light">Chương I: Đại học</div>
                         <div className="text-sm text-text-secondary">Miễn phí</div>
                       </div>
-                      {[1,1,1,1,1,11,1,2,2,2,2].map((item) => (
+                      {toc?.current?.map((item) => (
                         <div className="p-2 cursor-pointer">
-                          <div className="text-base font-light">Chương I: Đại học</div>
+                          <div className="text-base font-light" onClick={() => {
+                            setLocation(item.href);
+                            setOpenDrawer(false);
+                          }}>{item?.label}</div>
                           <Lock1 color="#E7000B" size={20}/>
                         </div>
                       ))}

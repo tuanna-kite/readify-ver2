@@ -13,7 +13,8 @@ export const PRODUCT_QUERY_KEY = {
   bestSeller: "best-sellers",
   newRelease: "newRelease",
   popular: "popular",
-  exclusive: "exclusive"
+  exclusive: "exclusive",
+  flashSale: "flash-sale",
 };
 
 export const REVIEW_QUERY_KEY = {
@@ -22,6 +23,10 @@ export const REVIEW_QUERY_KEY = {
 
 export const CART_QUERY_KEY = {
   cart: "cart",
+}
+
+export const ORDER_QUERY_KEY = {
+  orders: "orders",
 }
 
 export const USER_QUERY_KEY = {

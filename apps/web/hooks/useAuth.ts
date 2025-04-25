@@ -37,7 +37,7 @@ export function useAuth() {
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: [USER_QUERY_KEY.user] });
       // ✅ Store user in Zustand
-      router.push(Routes.home); // ✅ Redirect after login
+      // router.push(Routes.home); // ✅ Redirect after login
     },
     onError: () => {
       toast.error("Thông tin đăng nhập không hợp lệ");
@@ -99,11 +99,23 @@ export function useAuth() {
     },
   });
 
+  // ✅ Mutation for forgot password
+  const forgotPasswordMutation = useMutation<any, Error, Partial<ISignUpData>>({
+    mutationFn: async (data) => {
+      const response = await API_CLIENT.post<ISignUpResponse>(
+        ApiRoutes.auth.forgotPassword,
+        data,
+      );
+      return response.data;
+    },
+  });
+
   return {
     signInMutation,
     signOutMutation,
     userQuery,
     signUpMutation,
     sendEmailVerificationMutation,
+    forgotPasswordMutation
   };
 }

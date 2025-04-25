@@ -14,8 +14,8 @@ import {
   BagHappy,
   CloseCircle,
   Heart,
-  Notification,
-} from "iconsax-react";
+  Notification, SearchNormal,
+} from 'iconsax-react';
 import { usePathname, useRouter } from "next/navigation";
 import {
   DropdownMenu,
@@ -24,27 +24,50 @@ import {
 } from "@/components/ui/dropdown";
 import { DropdownMenuItem } from "@/components/ui/menu";
 import { isLaptop } from "@/ultils";
-import { IRequestParams } from "@/lib/apis/interfaces";
 import { useCategory } from "@/hooks/useCategory";
 import { NotificationBadge } from "@/components/ui/notification-badge";
-import { useCartStore } from '@/store/useCartStore';
-import { useCart } from '@/hooks/useCart';
+import { useCartStore } from "@/store/useCartStore";
+import { useCart } from "@/hooks/useCart";
 
 function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const { user, isAuthenticated, signOut } = useAuthContext();
-  const {count: countCart, setListCart} = useCartStore();
+  const { count: countCart, setListCart } = useCartStore();
   const [timeLeft, setTimeLeft] = useState(3300);
   const [isFlashSale, setIsFlashSale] = useState(pathname === Routes.home);
+  const [openSearch, setOpenSearch] = useState(false);
 
   const { data: cartData, refetch } = useCart().getCart({
     enabled: isAuthenticated,
   });
 
   useEffect(() => {
-    if(isAuthenticated) {
+    // Hàm xử lý bắt phím
+    const handleKeyDown = (event: any) => {
+      // Kiểm tra xem phím được bấm có phải là Command + K không
+      // metaKey đại diện cho phím Command trên MacBook
+      if ((event.metaKey || event.ctrlKey) && event.key === 'k') {
+        // Ngăn chặn hành vi mặc định của trình duyệt
+        event.preventDefault();
+
+        // Mở hoặc đóng command palette
+        setOpenSearch(prevState => !prevState);
+      }
+    };
+
+    // Thêm event listener khi component được mount
+    document.addEventListener('keydown', handleKeyDown);
+
+    // Cleanup event listener khi component bị unmount
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isAuthenticated) {
       refetch().then((res) => {
         if (res.data) {
           setListCart(res.data.map((item) => item.product));
@@ -84,6 +107,10 @@ function Navbar() {
 
   const navigateToCheckout = () => {
     router.push(Routes.checkout);
+  };
+
+  const navigateToProfile = () => {
+    router.push(Routes.profile);
   }
 
   const handleNavigateToHome = () => {
@@ -224,12 +251,22 @@ function Navbar() {
             <div className="flex space-x-6 items-center">
               {isAuthenticated ? (
                 <div className="flex items-center space-x-4">
-                  <SearchPopup />
+                  <div onClick={() => setOpenSearch(true)} className="cursor-pointer hidden lg:flex  bg-zinc-600/4 items-center h-10 px-2 rounded-md space-x-2">
+                    <div>
+                      <SearchNormal size={16} color="#71717B" />
+                    </div>
+                    <span className="p-1 bg-white text-sm rounded shadow">⌘K</span>
+                  </div>
                   <Button size="lg" type="button" variant="ghost">
                     <Heart size="24" color="#71717B" />
                   </Button>
                   <NotificationBadge label={countCart?.toString()}>
-                    <Button size="lg" type="button" variant="ghost" onClick={navigateToCheckout}>
+                    <Button
+                      size="lg"
+                      type="button"
+                      variant="ghost"
+                      onClick={navigateToCheckout}
+                    >
                       <BagHappy size="24" color="#71717B" />
                     </Button>
                   </NotificationBadge>
@@ -240,16 +277,22 @@ function Navbar() {
                     </Button>
                   </NotificationBadge>
                   <Image
-                    src={user.avatarUrl || "/images/avatar-author.png"} // Đường dẫn đến avatar
+                    onClick={navigateToProfile}
+                    src={user?.avatarUrl || "/images/avatar-author.png"} // Đường dẫn đến avatar
                     alt="Avatar"
                     width={40}
                     height={40}
-                    className="rounded-full"
+                    className="cursor-pointer rounded-full"
                   />
                 </div>
               ) : (
                 <>
-                  <SearchPopup />
+                  <div onClick={() => setOpenSearch(true)} className="hidden lg:flex cursor-pointer  bg-zinc-600/4 items-center h-10 px-2 rounded-md space-x-2">
+                    <div>
+                      <SearchNormal size={16} color="#71717B" />
+                    </div>
+                    <span className="p-1 bg-white text-sm rounded shadow">⌘K</span>
+                  </div>
                   <SignUpPopup />
                   <SignInPopup asChild />
                 </>
@@ -257,6 +300,7 @@ function Navbar() {
             </div>
           </div>
         </div>
+        <SearchPopup open={openSearch} setOpen={setOpenSearch}/>
       </motion.nav>
     </div>
   );

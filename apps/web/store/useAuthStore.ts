@@ -1,7 +1,8 @@
 import { create } from "zustand";
+import { IUser } from '@/context/AuthProvider';
 
 interface AuthState {
-  user: null | { id: string; email: string };
+  user: IUser | null;
   isAuthenticated: boolean;
   setUser: (user: AuthState["user"]) => void;
   signOut: () => void;
