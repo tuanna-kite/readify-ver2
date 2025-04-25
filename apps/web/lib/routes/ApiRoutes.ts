@@ -54,5 +54,14 @@ export class ApiRoutes {
     orderById: (id?: string) => `/orders/${id}`,
   }
 
+  static users = {
+    users: "/users",
+    usersPaginate: "/users/paginate",
+    userById: (id?: string) => `/users/${id}`,
+    userMe: '/users/me',
+    changePassword: '/users/change-password',
+    changeAvatar: '/users/me/avatar',
+  }
+
   // Dynamic routes using methods
 }

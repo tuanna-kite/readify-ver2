@@ -11,9 +11,17 @@ export interface IUser {
   firstName: string
   lastName: string
   email: string
+  username: any
+  phone: any
+  dob: any
+  gender: string
+  address: any
+  district: any
+  city: any
+  ward: any
   emailVerified: boolean
   role: string
-  avatarUrl: string
+  avatarUrl: any
 }
 
 
