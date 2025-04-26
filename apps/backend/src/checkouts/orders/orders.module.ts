@@ -8,12 +8,14 @@ import { PaginationService } from '../../common/services/pagination.service';
 import { JwtModule } from '@nestjs/jwt';
 import JwtConfig from '../../configs/jwt.config';
 import { UsersModule } from '../../identity/users/users.module';
+import { PaymentsModule } from '../payments/payments.module';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([Order, OrderItem]),
     JwtModule.registerAsync(JwtConfig.asProvider()),
     UsersModule,
+    PaymentsModule,
   ],
   controllers: [OrdersController],
   providers: [OrdersService, PaginationService],

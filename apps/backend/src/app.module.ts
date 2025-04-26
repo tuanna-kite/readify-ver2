@@ -29,6 +29,7 @@ import { EntityExistValidator } from './common/validators/entity-exist.validator
 import { InteractionModule } from './interactions/interaction.module';
 import { APP_INTERCEPTOR } from '@nestjs/core';
 import UploadConfig from './configs/upload.config';
+import MomoConfig from './configs/momo.config';
 
 const ENV = process.env.NODE_ENV;
 
@@ -37,7 +38,14 @@ const ENV = process.env.NODE_ENV;
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: ENV ? `.env.${ENV}` : '.env',
-      load: [AppConfig, DatabaseConfig, RedisConfig, HttpConfig, UploadConfig],
+      load: [
+        AppConfig,
+        DatabaseConfig,
+        RedisConfig,
+        HttpConfig,
+        UploadConfig,
+        MomoConfig,
+      ],
       validationSchema: environmentValidation,
     }),
     TypeOrmModule.forRootAsync({

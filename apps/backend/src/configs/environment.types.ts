@@ -48,4 +48,13 @@ export type EnvironmentConfig = NodeJS.ProcessEnv & {
   // Upload Config
   UPLOAD_DIR: string;
   UPLOAD_LIMIT: string;
+
+  // Momo Config
+  MOMO_API_URL: string;
+  MOMO_IPN_URL: string;
+  MOMO_REDIRECT_URL: string;
+  MOMO_PARTNER_CODE: string;
+  MOMO_ACCESS_KEY: string;
+  MOMO_SECRET_KEY: string;
+  MOMO_EXPIRE_TIME: number;
 };
