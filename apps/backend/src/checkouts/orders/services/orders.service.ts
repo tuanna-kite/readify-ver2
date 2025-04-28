@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { EntityManager, Repository } from 'typeorm';
+import { EntityManager, IsNull, Not, Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Order } from '../entities/order.entity';
 import User from '../../../identity/users/user.entity';
@@ -12,6 +12,8 @@ import { PaginationService } from 'src/common/services/pagination.service';
 import { Request } from 'express';
 import { ListOrderDto } from '../dtos/list-order.dto';
 import { EOrderItemType } from '../enums/order-item.type.enum';
+import { PaymentService } from '../../payments/payment.service';
+import { EPaymentProvider } from '../../payments/constants/payment-method.enum';
 
 @Injectable()
 export class OrdersService {
@@ -20,6 +22,7 @@ export class OrdersService {
     private readonly ordersRepository: Repository<Order>,
     private readonly entityManager: EntityManager,
     private readonly paginationService: PaginationService,
+    private readonly paymentService: PaymentService,
   ) {}
 
   async createOrder(
@@ -34,13 +37,25 @@ export class OrdersService {
       const orderItemRepository = queryRunner.manager.getRepository(OrderItem);
       const cartItemRepository = queryRunner.manager.getRepository(CartItem);
       const productRepository = queryRunner.manager.getRepository(Product);
+      const lastOrder = await orderRepository.findOne({
+        where: {
+          lastDigits: Not(IsNull()),
+        },
+        order: {
+          createdAt: 'DESC',
+        },
+      });
       const order = await orderRepository.save(
         orderRepository.create({
           userId: user.id,
           note: createOrderDto.note,
+          lastDigits: `${
+            lastOrder?.lastDigits ? Number(lastOrder.lastDigits) + 1 : 1
+          }`.padStart(8, '0'),
         }),
       );
       const orderItems: Array<OrderItem> = [];
+      let totalAmount = 0;
       for (const item of createOrderDto.items) {
         const product = await productRepository.findOne({
           where: {
@@ -71,9 +86,22 @@ export class OrdersService {
             await cartItemRepository.remove(cartItem);
           }
         }
+        totalAmount += product.price;
       }
+      const payment = await this.paymentService.create(
+        EPaymentProvider.MOMO,
+        {
+          orderId: order.id,
+          orderCode: order.code,
+          amount: totalAmount,
+          currency: 'VND',
+          orderInfo: `Order ${order.code}`,
+        },
+        queryRunner,
+      );
       await queryRunner.commitTransaction();
       order.items = orderItems;
+      order.payment = payment;
       return order;
     } catch (error) {
       await queryRunner.rollbackTransaction();

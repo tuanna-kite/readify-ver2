@@ -1,8 +1,10 @@
-import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany, OneToOne } from 'typeorm';
 import { EntityWithTimestamp } from '../../../common/entities/entity-with-timestamp.entity';
 import { OrderItem } from './order-item.entity';
 import { EOrderStatus } from '../enums/order-status.enum';
 import User from '../../../identity/users/user.entity';
+import { Exclude, Expose } from 'class-transformer';
+import { Payment } from 'src/checkouts/payments/entities/payment.entity';
 
 @Entity('orders')
 export class Order extends EntityWithTimestamp {
@@ -14,6 +16,18 @@ export class Order extends EntityWithTimestamp {
 
   @OneToMany(() => OrderItem, (item) => item.order, { cascade: true })
   items?: OrderItem[];
+
+  @OneToOne(() => Payment, (payment) => payment.order, { cascade: true })
+  payment?: Payment;
+
+  @Column({ type: 'varchar' })
+  @Exclude()
+  lastDigits: string;
+
+  @Expose()
+  get code() {
+    return `RDF_${this.createdAt.getTime()}_${this.lastDigits}`;
+  }
 
   @Column()
   userId: string;

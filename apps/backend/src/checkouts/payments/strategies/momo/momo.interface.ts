@@ -30,7 +30,6 @@ import { ELanguage, EPayType, ERequestType } from './momo.enum';
  interface IRefundTrans {
   orderId: string;
   amount: number;
-  resultCode: number;
   transId: number;
   createdTime: number;
 }
@@ -49,7 +48,7 @@ export interface IMomoCreatePaymentRequest {
   redirectUrl: string;
   ipnUrl: string;
   requestType: ERequestType;
-  extraData: string;
+  extraData?: string;
   items?: IItem[];
   deliveryInfo?: IDeliveryInfo;
   userInfo?: IUserInfo;
