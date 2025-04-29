@@ -4,16 +4,17 @@ import IconVoucher from '@/components/icons/IconVoucher';
 import ExpandItem from '@/components/checkout/CheckoutStepTwo/expand-item';
 import { IProduct } from '@/hooks/useProduct';
 import { formatCurrency } from '@/ultils';
+import { ICart } from '@/hooks/useCart';
 
 interface ICheckoutStepTwoMobileProps {
   setStep: Dispatch<SetStateAction<number>>
-  cartData?: IProduct[];
+  cartData?: ICart[];
 }
 
 export default function CheckoutStepTwoMobile({setStep, cartData}: ICheckoutStepTwoMobileProps) {
     const totalPrice = useMemo(() => {
     return cartData?.reduce((total, item) => {
-      return total + item?.price;
+      return total + item?.product?.price;
     }, 0);
   }, [cartData]);
 
@@ -29,16 +30,16 @@ export default function CheckoutStepTwoMobile({setStep, cartData}: ICheckoutStep
             <div className="py-3 px-4 text-sm">
               <div className="flex gap-[20px] items-center font-semibold">
                 <img
-                  src={transaction?.thumbnail}
-                  alt={transaction?.id}
+                  src={transaction?.product?.thumbnail}
+                  alt={transaction?.product?.id}
                   className="w-[60px] h-[90px] object-cover rounded-lg shadow-md"
                 />
                 <div className="space-y-2">
-                  <div>{transaction?.name}</div>
-                  <div className="text-sm font-normal text-[#71717B]">{transaction?.series?.name}</div>
+                  <div>{transaction?.product?.name}</div>
+                  <div className="text-sm font-normal text-[#71717B]">{transaction?.product?.series?.name}</div>
                   <div className="font-semibold text-sm flex gap-2 text-[#FF6900]">
                     <div>
-                      {formatCurrency(transaction?.price)}
+                      {formatCurrency(transaction?.product?.price)}
                     </div>
                   </div>
                 </div>
@@ -52,17 +53,17 @@ export default function CheckoutStepTwoMobile({setStep, cartData}: ICheckoutStep
         <div className="text-2xl font-semibold mb-[24px]">Chọn phương thức thanh toán</div>
         <ExpandItem totalPrice={totalPrice}/>
       </div>
-      <div className="bg-[#F4F4F5] p-[24px] flex justify-between rounded-xl">
-        <div className="flex gap-2 items-center">
-          <IconVoucher />
-          <div>
-            <div className="text-lg font-semibold">Voucher</div>
-            <div className="text-sm font-normal text-[#71717B]">Chọn mã áp dụng ưu đãi</div>
-          </div>
-        </div>
-        <Button variant="outline" className="h-[30px] text-sm">Chọn mã</Button>
-      </div>
-      <div className="mt-6 pt-4 bg-[#F4F4F5] p-[24px] rounded-xl text-sm">
+      {/*<div className="bg-[#F4F4F5] p-[24px] mt-6 flex justify-between rounded-xl">*/}
+      {/*  <div className="flex gap-2 items-center">*/}
+      {/*    <IconVoucher />*/}
+      {/*    <div>*/}
+      {/*      <div className="text-lg font-semibold">Voucher</div>*/}
+      {/*      <div className="text-sm font-normal text-[#71717B]">Chọn mã áp dụng ưu đãi</div>*/}
+      {/*    </div>*/}
+      {/*  </div>*/}
+      {/*  <Button variant="outline" className="h-[30px] text-sm">Chọn mã</Button>*/}
+      {/*</div>*/}
+      <div className="pt-4 bg-[#F4F4F5] p-[24px] rounded-xl text-sm">
         <h3 className="font-bold text-lg">Thông tin thanh toán</h3>
         <div className="flex justify-between mt-2">
           <span className="text-[#71717B]">Thông tin thanh toán</span>

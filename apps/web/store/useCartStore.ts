@@ -1,12 +1,12 @@
 import { create } from "zustand";
-import { IProduct } from '@/hooks/useProduct';
+import { ICart } from '@/hooks/useCart';
 
 interface CartState {
   count: number;
-  listCart: IProduct[];
+  listCart: ICart[];
   setCount: (count: number) => void;
-  setListCart: (list: IProduct[]) => void;
-  pushToCart: (product: IProduct) => void;
+  setListCart: (list: ICart[]) => void;
+  pushToCart: (product: ICart) => void;
   removeFromCart: (productId: string) => void;
   clearCart: () => void;
   qrCodeUrl: string;
@@ -22,8 +22,8 @@ export const useCartStore = create<CartState>((set) => ({
     return set({ qrCodeUrl: url })
   },
   setCount: (count: number) => set({ count }),
-  setListCart: (list: IProduct[]) => set({ listCart: [...list], count: list?.length}),
-  pushToCart: (product: IProduct) => set((state) => ({
+  setListCart: (list: ICart[]) => set({ listCart: [...list], count: list?.length}),
+  pushToCart: (product: ICart) => set((state) => ({
     listCart: [...state.listCart, product],
     count: state.count + 1,
   })),

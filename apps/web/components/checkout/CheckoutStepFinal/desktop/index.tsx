@@ -5,9 +5,10 @@ import { IProduct } from "@/hooks/useProduct";
 import ImageBook from "@/components/common/ImageBook";
 import { useRouter } from 'next/navigation';
 import { Routes } from '@/lib/routes/routes';
+import { ICart } from '@/hooks/useCart';
 
 interface ICheckoutStep {
-  cartData?: IProduct[];
+  cartData?: ICart[];
 }
 
 export default function CheckoutStepFinalDesktop({ cartData }: ICheckoutStep) {
@@ -20,7 +21,7 @@ export default function CheckoutStepFinalDesktop({ cartData }: ICheckoutStep) {
 
   const totalPrice = useMemo(() => {
     return cartData?.reduce((total, item) => {
-      return total + item?.price;
+      return total + item?.product?.price;
     }, 0);
   }, [cartData]);
 
@@ -73,14 +74,14 @@ export default function CheckoutStepFinalDesktop({ cartData }: ICheckoutStep) {
                 className="flex justify-between items-center mb-2"
               >
                 <div className="flex gap-2 items-center font-semibold">
-                  <ImageBook url={it?.thumbnail} />
-                  <div className="text-sm">{it?.name}</div>
+                  <ImageBook url={it?.product?.thumbnail} />
+                  <div className="text-sm">{it?.product?.name}</div>
                 </div>
                 <div className="py-3 px-4 font-semibold text-[#27272A] text-sm">
                   <div>
-                    <div>{formatCurrency(it.price)}</div>
+                    <div>{formatCurrency(it?.product?.price)}</div>
                     <div className="font-normal text-[#71717B] line-through">
-                      {formatCurrency(it.originalPrice)}
+                      {formatCurrency(it?.product?.originalPrice)}
                     </div>
                   </div>
                 </div>
