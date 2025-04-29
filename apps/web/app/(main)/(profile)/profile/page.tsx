@@ -13,6 +13,7 @@ import TabInformation from '@/components/profile/TabInformation';
 import TabPassword from '@/components/profile/TabPassword';
 import TabHistory from '@/components/profile/TabHistory';
 import { useAuthContext } from '@/context/AuthProvider';
+import { IconLogOut } from '@/components/icons/tab-profile/IconLougout';
 
 
 export default function Profile() {
@@ -44,6 +45,16 @@ export default function Profile() {
       icon: IconHistory,
       title: 'Lịch sử giao dịch',
       content: <TabHistory />,
+    },
+    {
+      icon: IconLogOut,
+      title: 'Đăng xuất',
+      content: <TabHistory />,
+      onClick: () => {
+        if (isAuthenticated) {
+          signOut();
+        }
+      }
     }
   ]
 
@@ -60,13 +71,13 @@ export default function Profile() {
             </div>
           </div>
           <div className="mt-12 hidden md:block">
-            {listTabs.map(({ icon: Icon, title }) => (
+            {listTabs.map(({ icon: Icon, title, onClick }) => (
               <button
                 key={title}
                 className={`flex items-center space-x-2 w-full text-left px-4 py-2 rounded-lg mb-2 transition-all ${
                   selectedTab === title ? 'bg-[#F6EAE1] text-[#D2A96E]' : 'text-gray-600 hover:bg-gray-100'
                 }`}
-                onClick={() => setSelectedTab(title)}
+                onClick={onClick ?? (() => setSelectedTab(title))}
               >
                 <Icon color={selectedTab === title ? '#D2A96E' : '#9F9FA9'} />
                 <span>{title}</span>

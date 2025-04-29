@@ -9,20 +9,20 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "px-4 cursor-pointer bg-primary text-white shadow-xs hover:bg-primary/90",
+        default: "md:px-4 cursor-pointer bg-primary text-white shadow-xs hover:bg-primary/90",
         destructive:
-          "px-4 cursor-pointer bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
+          "md:px-4 cursor-pointer bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
         outline:
-          "px-4 cursor-pointer border border-disabled bg-background shadow-xs hover:bg-disabled/10 hover:border-text-primary",
+          "md:px-4 cursor-pointer border border-disabled bg-background shadow-xs hover:bg-disabled/10 hover:border-text-primary",
         secondary:
-          "px-4 cursor-pointer bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/70",
-        ghost: "px-4 cursor-pointer hover:bg-zinc-200 text-primary hover:text-primary/80",
+          "md:px-4 cursor-pointer bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/70",
+        ghost: "md:px-4 cursor-pointer hover:bg-zinc-200 text-primary hover:text-primary/80",
         link: "cursor-pointer text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-12 ",
-        sm: "h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5",
-        lg: "h-10 rounded-md px-6 has-[>svg]:px-4",
+        default: "h-12 has-[>svg]:px-0 md:has-[>svg]:px-2.5 lg:has-[>svg]:px-4",
+        sm: "h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-0 md:has-[>svg]:px-2.5 lg:has-[>svg]:px-4",
+        lg: "h-10 rounded-md lg:px-6 lg:has-[>svg]:px-0 md:has-[>svg]:px-2.5 lg:has-[>svg]:px-4",
         icon: "size-9",
       },
     },

@@ -1,4 +1,4 @@
-import React, { Dispatch, SetStateAction, useMemo } from "react";
+import React, { Dispatch, SetStateAction, useMemo, useRef } from 'react';
 import IconTrash from "@/components/icons/IconTrash";
 import IconVoucher from "@/components/icons/IconVoucher";
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,7 @@ import { useCart } from "@/hooks/useCart";
 import { useRouter } from "next/navigation";
 import { Routes } from "@/lib/routes/routes";
 import { useOrders } from '@/hooks/useOrders';
+import { useCartStore } from '@/store/useCartStore';
 
 interface ICheckoutStepOneDesktopProps {
   setStep: Dispatch<SetStateAction<number>>;
@@ -26,8 +27,8 @@ export default function CheckoutStepOneDesktop({
 }: ICheckoutStepOneDesktopProps) {
   const { deleteCart } = useCart();
   const { ordersMutation } = useOrders();
+  const {setQrCodeUrl} = useCartStore();
   const router = useRouter();
-
   const handleNavigateToHome = () => {
     router.push(Routes.home);
   };
@@ -56,9 +57,12 @@ export default function CheckoutStepOneDesktop({
     }, {
       onSuccess: (res) => {
         console.log("Order placed successfully:", res);
+        setQrCodeUrl(res?.payment?.qrCodeUrl);
         setStep(1)
+
       },
       onError: (error) => {
+        setQrCodeUrl('');
         console.error("Error placing order:", error);
       },
     });

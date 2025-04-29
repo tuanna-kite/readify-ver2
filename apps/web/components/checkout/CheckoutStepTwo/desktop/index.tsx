@@ -10,9 +10,11 @@ import PromotionDialog from '@/components/checkout/CheckoutStepTwo/PromotionDiag
 interface ICheckoutStepTwoDesktopProps {
   setStep: Dispatch<SetStateAction<number>>
   cartData?: IProduct[];
+  qrCodeUrl: string;
 }
 
-export default function CheckoutStepTwoDesktop({setStep, cartData}: ICheckoutStepTwoDesktopProps) {
+export default function CheckoutStepTwoDesktop({setStep, cartData,qrCodeUrl}: ICheckoutStepTwoDesktopProps) {
+
   const totalPrice = useMemo(() => {
     return cartData?.reduce((total, item) => {
       return total + item?.price;

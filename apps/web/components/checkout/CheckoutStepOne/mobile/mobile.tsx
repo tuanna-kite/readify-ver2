@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/tooltip";
 import { formatCurrency } from "@/ultils";
 import { useOrders } from '@/hooks/useOrders';
+import { useCartStore } from '@/store/useCartStore';
 
 interface ICheckoutStepOneMobileProps {
   setStep: Dispatch<SetStateAction<number>>;
@@ -27,6 +28,7 @@ export default function CheckoutStepOneMobile({
 }: ICheckoutStepOneMobileProps) {
   const { deleteCart } = useCart();
   const { ordersMutation } = useOrders();
+  const {setQrCodeUrl} = useCartStore();
   const router = useRouter();
 
   const handleNavigateToHome = () => {
@@ -57,10 +59,13 @@ export default function CheckoutStepOneMobile({
     }, {
       onSuccess: (res) => {
         console.log("Order placed successfully:", res);
+        setQrCodeUrl(res?.payment?.qrCodeUrl);
         setStep(1)
       },
       onError: (error) => {
         console.error("Error placing order:", error);
+        setQrCodeUrl('');
+
       },
     });
   }

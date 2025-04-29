@@ -30,7 +30,7 @@ function DetailProduct() {
   }
 
   return (
-    <div className="py-[156px] md:px-6">
+    <div className="py-[156px] md:px-6 px-3">
       <div className="flex md:gap-16 gap-6 md:flex-row flex-col">
         <div className="basis-1/3">
           <div className="sticky top-[156px]">
