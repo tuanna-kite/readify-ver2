@@ -161,4 +161,24 @@ export class OrdersService {
       request,
     );
   }
+
+  async getOrder(id: string, user: Omit<User, 'password'>) {
+    const order = await this.ordersRepository
+      .createQueryBuilder('order')
+      .leftJoinAndSelect('order.items', 'items')
+      .leftJoinAndMapOne(
+        'items.product',
+        Product,
+        'product',
+        'product.id = items.referenceId AND items.type = :type',
+        { type: EOrderItemType.PRODUCT },
+      )
+      .where('order.id = :id', { id })
+      .andWhere('order.userId = :userId', { userId: user.id })
+      .getOne();
+    if (!order) {
+      throw new Error('Order not found');
+    }
+    return order;
+  }
 }

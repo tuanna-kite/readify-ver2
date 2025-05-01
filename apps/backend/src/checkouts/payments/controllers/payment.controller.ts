@@ -1,6 +1,21 @@
-import { Body, Controller, Param, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Post,
+  Query,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
 import { PaymentService } from '../payment.service';
 import { EPaymentProvider } from '../constants/payment-method.enum';
+import { JwtAuthGuard } from '../../../identity/auth/guards/jwt-auth.guard';
+import { ApiBearerAuth } from '@nestjs/swagger';
+import { IRequestWithUser } from '../../../identity/auth/interfaces/request-with-user.interface';
+import { IPaginationResult } from '../../../common/interfaces/pagination-result.interface';
+import { Payment } from '../entities/payment.entity';
+import { ListPaymentDto } from '../dtos/list-payment.dto';
 
 @Controller('payments')
 export class PaymentController {
@@ -12,5 +27,16 @@ export class PaymentController {
     @Body() body: any,
   ): Promise<any> {
     return this.paymentService.handleIpn(provider, body);
+  }
+
+  @Get('paginate')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  async paginate(
+    @Query() listPaymentDto: ListPaymentDto,
+    @Req() req: IRequestWithUser,
+  ): Promise<IPaginationResult<Payment>> {
+    listPaymentDto.userId = req.user.id;
+    return this.paymentService.listWithPage(listPaymentDto, req);
   }
 }

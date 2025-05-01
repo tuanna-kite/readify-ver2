@@ -1,18 +1,29 @@
 import { Injectable } from '@nestjs/common';
 import { PaymentStrategyFactory } from './payment-strategy.factory';
 import { EPaymentProvider } from './constants/payment-method.enum';
-import { EntityManager, QueryRunner } from 'typeorm';
+import { EntityManager, QueryRunner, Repository } from 'typeorm';
 import { Payment } from './entities/payment.entity';
 import { ICreatePaymentRequest } from './interfaces/payment-strategy.interface';
 import { Order } from '../orders/entities/order.entity';
 import { EOrderStatus } from '../orders/enums/order-status.enum';
 import { EPaymentStatus } from './constants/payment-status.enum';
+import { ListOrderDto } from '../orders/dtos/list-order.dto';
+import { Request } from 'express';
+import { Product } from '../../catalogs/products/entities/product.entity';
+import { EOrderItemType } from '../orders/enums/order-item.type.enum';
+import { OrderItem } from '../orders/entities/order-item.entity';
+import { InjectRepository } from '@nestjs/typeorm';
+import { PaginationService } from '../../common/services/pagination.service';
+import { ListPaymentDto } from './dtos/list-payment.dto';
 
 @Injectable()
 export class PaymentService {
   constructor(
+    @InjectRepository(Payment)
+    private readonly paymentRepository: Repository<Payment>,
     private readonly factory: PaymentStrategyFactory,
     private readonly entityManager: EntityManager,
+    private readonly paginationService: PaginationService,
   ) {}
 
   async create(
@@ -92,5 +103,28 @@ export class PaymentService {
     } else {
       throw new Error('Payment failed');
     }
+  }
+
+  async listWithPage(queryDto: ListPaymentDto = {}, request: Request) {
+    const page = queryDto.page || 1;
+    const limit = queryDto.limit || 10;
+    const queryBuilder = this.paymentRepository.createQueryBuilder('payment');
+
+    queryBuilder.leftJoinAndSelect('payment.order', 'order');
+
+    queryBuilder.where('order.userId = :userId', {
+      userId: queryDto.userId,
+    });
+
+    queryBuilder.skip((page - 1) * limit).take(limit);
+
+    const [items, total] = await queryBuilder.getManyAndCount();
+    return this.paginationService.createPaginatedResult<Payment>(
+      items,
+      total,
+      page,
+      limit,
+      request,
+    );
   }
 }
