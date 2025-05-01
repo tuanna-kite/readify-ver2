@@ -7,9 +7,16 @@ import { PaymentService } from './payment.service';
 import { PaymentStrategyFactory } from './payment-strategy.factory';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Payment } from './entities/payment.entity';
+import { PaginationService } from '../../common/services/pagination.service';
+import { PaymentController } from './controllers/payment.controller';
+import { JwtModule } from '@nestjs/jwt';
+import JwtConfig from '../../configs/jwt.config';
+import { UsersModule } from '../../identity/users/users.module';
 
 @Module({
   imports: [
+    JwtModule.registerAsync(JwtConfig.asProvider()),
+    UsersModule,
     HttpModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
@@ -20,7 +27,13 @@ import { Payment } from './entities/payment.entity';
     }),
     TypeOrmModule.forFeature([Payment]),
   ],
-  providers: [PaymentService, PaymentStrategyFactory, MomoStrategy],
+  controllers: [PaymentController],
+  providers: [
+    PaginationService,
+    PaymentService,
+    PaymentStrategyFactory,
+    MomoStrategy,
+  ],
   exports: [PaymentService],
 })
 export class PaymentsModule {}
