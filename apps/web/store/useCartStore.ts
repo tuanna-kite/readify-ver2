@@ -3,6 +3,8 @@ import { ICart } from '@/hooks/useCart';
 
 interface CartState {
   count: number;
+  orderId: string;
+  setOrderId: (orderId: string) => void;
   listCart: ICart[];
   setCount: (count: number) => void;
   setListCart: (list: ICart[]) => void;
@@ -17,6 +19,11 @@ export const useCartStore = create<CartState>((set) => ({
   count: 0,
   listCart: [],
   qrCodeUrl: '',
+  orderId: '',
+  setOrderId: (orderId: string) => {
+    console.log("setOrderId---", orderId);
+    return set({ orderId })
+  },
   setQrCodeUrl: (url: string) => {
     console.log("setQrCodeUrl---", url);
     return set({ qrCodeUrl: url })

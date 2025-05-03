@@ -16,6 +16,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Routes } from "@/lib/routes/routes";
 import { useOrders } from '@/hooks/useOrders';
 import { useCartStore } from '@/store/useCartStore';
+import PromotionDialog from '@/components/checkout/CheckoutStepTwo/PromotionDiaglog';
 
 interface ICheckoutStepOneDesktopProps {
   setStep: Dispatch<SetStateAction<number>>;
@@ -27,7 +28,7 @@ export default function CheckoutStepOneDesktop({
 }: ICheckoutStepOneDesktopProps) {
   const { deleteCart } = useCart();
   const { ordersMutation } = useOrders();
-  const { setQrCodeUrl } = useCartStore();
+  const { setQrCodeUrl, setOrderId } = useCartStore();
   const params = useSearchParams();
   const slug = params.get('slug') as string;
   const router = useRouter();
@@ -59,12 +60,14 @@ export default function CheckoutStepOneDesktop({
     }, {
       onSuccess: (res) => {
         console.log("Order placed successfully:", res);
+        setOrderId(res?.id);
         setQrCodeUrl(res?.payment?.qrCodeUrl);
         setStep(1)
 
       },
       onError: (error) => {
         setQrCodeUrl('');
+        setOrderId('');
         console.error("Error placing order:", error);
       },
     });
@@ -156,9 +159,7 @@ export default function CheckoutStepOneDesktop({
               </div>
             </div>
           </div>
-          <Button variant="outline" className="h-[30px] text-sm">
-            Chọn mã
-          </Button>
+          <PromotionDialog />
         </div>
         <div className="mt-6 pt-4 bg-[#F4F4F5] p-[24px] rounded-xl text-sm">
           <h3 className="font-bold text-lg">Thông tin thanh toán</h3>

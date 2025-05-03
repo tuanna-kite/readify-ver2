@@ -1,18 +1,23 @@
 import React, { useMemo } from "react";
 import { formatCurrency, isMobile } from "@/ultils";
 import { Button } from "@/components/ui/button";
-import { IProduct } from "@/hooks/useProduct";
+import { IProduct, useProducts } from '@/hooks/useProduct';
 import ImageBook from "@/components/common/ImageBook";
 import { useRouter } from 'next/navigation';
 import { Routes } from '@/lib/routes/routes';
 import { ICart } from '@/hooks/useCart';
+import { useOrders } from '@/hooks/useOrders';
+import { useCartStore } from '@/store/useCartStore';
+import { useAuthStore } from '@/store/useAuthStore';
 
 interface ICheckoutStep {
   cartData?: ICart[];
 }
 
 export default function CheckoutStepFinalDesktop({ cartData }: ICheckoutStep) {
-
+  const { orderId } = useCartStore();
+  const { user } = useAuthStore();
+  const { data } = useOrders().getOrderById(orderId);
   const router = useRouter();
 
   const handleNavigateToHome = () => {
@@ -35,15 +40,15 @@ export default function CheckoutStepFinalDesktop({ cartData }: ICheckoutStep) {
           <div className="text-sm">
             <div className="flex gap-[20px] items-center mb-2">
               <div className="w-[100px] text-[#71717B]">Tên</div>
-              <div className="font-semibold">Trần Lâm</div>
+              <div className="font-semibold">{user?.username}</div>
             </div>
             <div className="flex items-center gap-[20px] mb-2">
               <div className="w-[100px] text-[#71717B]">Điện thoại</div>
-              <div className="font-semibold">0987654321</div>
+              <div className="font-semibold">{user?.phone}</div>
             </div>
             <div className="flex items-center gap-[20px] mb-2">
               <div className="w-[100px] text-[#71717B]">Email</div>
-              <div className="font-semibold">tranlam.designer@gmail.com</div>
+              <div className="font-semibold">{user?.email}</div>
             </div>
             <div className="flex items-center gap-[20px] mb-2">
               <div className="w-[100px] text-[#71717B]">
@@ -65,23 +70,23 @@ export default function CheckoutStepFinalDesktop({ cartData }: ICheckoutStep) {
         </div>
         <div className="w-full h-max bg-gray-100 rounded-lg p-[24px] mb-5">
           <div className="text-2xl font-semibold mb-[12px]">
-            Mã đơn hàng: #RDF-00001
+            Mã đơn hàng: #{data?.code}
           </div>
           <div className="border-b pb-2 border-b-[#E4E4E7]">
-            {cartData?.map((it) => (
+            {data?.items?.map((it) => (
               <div
                 key={it.id}
                 className="flex justify-between items-center mb-2"
               >
                 <div className="flex gap-2 items-center font-semibold">
-                  <ImageBook url={it?.product?.thumbnail} />
-                  <div className="text-sm">{it?.product?.name}</div>
+                  <ImageBook url={it?.thumbnail} />
+                  <div className="text-sm">{it?.name}</div>
                 </div>
                 <div className="py-3 px-4 font-semibold text-[#27272A] text-sm">
                   <div>
-                    <div>{formatCurrency(it?.product?.price)}</div>
+                    <div>{formatCurrency(it?.price)}</div>
                     <div className="font-normal text-[#71717B] line-through">
-                      {formatCurrency(it?.product?.originalPrice)}
+                      {formatCurrency(it?.originalPrice)}
                     </div>
                   </div>
                 </div>

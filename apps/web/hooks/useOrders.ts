@@ -1,7 +1,7 @@
 import { useMutation, useQuery, UseQueryOptions, useQueryClient } from '@tanstack/react-query';
 import API_CLIENT from "@/lib/apis/api-client";
 import { ApiRoutes } from "@/lib/routes/ApiRoutes";
-import { CART_QUERY_KEY, ORDER_QUERY_KEY, REVIEW_QUERY_KEY } from '@/lib/apis/utils/query-key';
+import { CART_QUERY_KEY, ORDER_QUERY_KEY, PRODUCT_QUERY_KEY, REVIEW_QUERY_KEY } from '@/lib/apis/utils/query-key';
 import { ISignUpData, ISignUpResponse } from '@/lib/apis/interfaces';
 import { useCartStore } from '@/store/useCartStore';
 import { IProduct } from '@/hooks/useProduct';
@@ -27,7 +27,7 @@ export interface IOrderResponse {
   code: string
 }
 
-export interface Item {
+export interface Item extends IProduct{
   orderId: string
   type: string
   referenceId: string
@@ -72,7 +72,17 @@ export function useOrders() {
     }
   });
 
+  const getOrderById = (id: string, options?: Omit<UseQueryOptions<IOrderResponse, Error>, 'queryKey' | 'queryFn'>) => useQuery({
+    queryKey: [ORDER_QUERY_KEY.orders, id],
+    queryFn: async () => {
+      const response = await API_CLIENT.get<IOrderResponse>(ApiRoutes.orders.orderById(id));
+      return response.data;
+    },
+    ...options
+  })
+
   return {
     ordersMutation,
+    getOrderById
   };
 }
