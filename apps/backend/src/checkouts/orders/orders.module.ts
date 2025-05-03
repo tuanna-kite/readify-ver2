@@ -9,6 +9,8 @@ import { JwtModule } from '@nestjs/jwt';
 import JwtConfig from '../../configs/jwt.config';
 import { UsersModule } from '../../identity/users/users.module';
 import { PaymentsModule } from '../payments/payments.module';
+import { OrderItemController } from './controllers/order-item.controller';
+import { OrderItemService } from './services/order-item.service';
 
 @Module({
   imports: [
@@ -17,7 +19,7 @@ import { PaymentsModule } from '../payments/payments.module';
     UsersModule,
     PaymentsModule,
   ],
-  controllers: [OrdersController],
-  providers: [OrdersService, PaginationService],
+  controllers: [OrdersController, OrderItemController],
+  providers: [OrdersService, OrderItemService, PaginationService],
 })
 export class OrdersModule {}

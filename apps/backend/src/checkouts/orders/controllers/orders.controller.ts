@@ -40,4 +40,14 @@ export class OrdersController {
     listOrderDto.userId = req.user.id;
     return this.ordersService.listWithPage(listOrderDto, req);
   }
+
+  @Get(':id')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  async getOrder(
+    @Query('id') id: string,
+    @Req() req: IRequestWithUser,
+  ): Promise<Order> {
+    return this.ordersService.getOrder(id, req.user);
+  }
 }
