@@ -70,7 +70,7 @@ function Navbar() {
     if (isAuthenticated) {
       refetch().then((res) => {
         if (res.data) {
-          setListCart(res.data.map((item) => item.product));
+          setListCart(res.data);
         }
       });
     }

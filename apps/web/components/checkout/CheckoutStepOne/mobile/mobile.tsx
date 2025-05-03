@@ -3,8 +3,8 @@ import { Button } from "@/components/ui/button";
 import React, { Dispatch, SetStateAction, useMemo } from "react";
 import IconTrash from "@/components/icons/IconTrash";
 import { IProduct } from "@/hooks/useProduct";
-import { useCart } from "@/hooks/useCart";
-import { useRouter } from "next/navigation";
+import { ICart, useCart } from '@/hooks/useCart';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Routes } from "@/lib/routes/routes";
 import ImageBook from "@/components/common/ImageBook";
 import {
@@ -15,10 +15,11 @@ import {
 } from "@/components/ui/tooltip";
 import { formatCurrency } from "@/ultils";
 import { useOrders } from '@/hooks/useOrders';
+import { useCartStore } from '@/store/useCartStore';
 
 interface ICheckoutStepOneMobileProps {
   setStep: Dispatch<SetStateAction<number>>;
-  cartData?: IProduct[];
+  cartData?: ICart[];
 }
 
 export default function CheckoutStepOneMobile({
@@ -27,6 +28,9 @@ export default function CheckoutStepOneMobile({
 }: ICheckoutStepOneMobileProps) {
   const { deleteCart } = useCart();
   const { ordersMutation } = useOrders();
+  const {setQrCodeUrl} = useCartStore();
+  const params = useSearchParams();
+  const slug = params.get('slug') as string;
   const router = useRouter();
 
   const handleNavigateToHome = () => {
@@ -47,27 +51,30 @@ export default function CheckoutStepOneMobile({
 
   const handleOrder = () => {
     const orderData = cartData?.map((item) => ({
-      referenceId: item?.id,
+      referenceId: item?.product?.id,
       type: "product",
     }));
 
     ordersMutation.mutate({
       items: orderData || [],
-      isCart: false
+      isCart: !slug
     }, {
       onSuccess: (res) => {
         console.log("Order placed successfully:", res);
+        setQrCodeUrl(res?.payment?.qrCodeUrl);
         setStep(1)
       },
       onError: (error) => {
         console.error("Error placing order:", error);
+        setQrCodeUrl('');
+
       },
     });
   }
 
   const totalPrice = useMemo(() => {
     return cartData?.reduce((total, item) => {
-      return total + item?.price;
+      return total + item?.product.price;
     }, 0);
   }, [cartData]);
 
@@ -81,28 +88,28 @@ export default function CheckoutStepOneMobile({
           >
             <div className="py-3 px-4 text-sm">
               <div className="flex gap-[20px] items-center font-semibold">
-                <ImageBook url={transaction?.thumbnail} />
+                <ImageBook url={transaction?.product?.thumbnail} />
                 <div className="space-y-2">
-                  <div>{transaction?.name}</div>
+                  <div>{transaction?.product?.name}</div>
                   <div className="px-3 py-1 rounded-md w-max border-[#00A63E14] text-[#00A63E] bg-[#00A63E14]">
                     <TooltipProvider>
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <div className="text-sm truncate max-w-[200px]">
-                            {transaction?.series?.name}
+                            {transaction?.product?.series?.name}
                           </div>
                         </TooltipTrigger>
                         <TooltipContent>
-                          <p>{transaction?.series?.name}</p>
+                          <p>{transaction?.product?.series?.name}</p>
                         </TooltipContent>
                       </Tooltip>
                     </TooltipProvider>
                   </div>
                   <div className="font-semibold text-sm flex gap-2 text-[#FF6900]">
                     <div className="font-normal text-[#71717B] line-through">
-                      {formatCurrency(transaction?.originalPrice)}
+                      {formatCurrency(transaction?.product?.originalPrice)}
                     </div>
-                    <div>{formatCurrency(transaction?.price)}</div>
+                    <div>{formatCurrency(transaction?.product?.price)}</div>
                   </div>
                 </div>
               </div>

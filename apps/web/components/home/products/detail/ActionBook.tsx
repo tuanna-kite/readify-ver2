@@ -1,38 +1,36 @@
-import React from 'react';
-import { Button } from '@/components/ui/button';
-import { Heart } from 'lucide-react';
-import { BagHappy, Share } from 'iconsax-react';
-import { Routes } from '@/lib/routes/routes';
-import { useRouter } from 'next/navigation';
-import { IProduct } from '@/hooks/useProduct';
-import { useCartStore } from '@/store/useCartStore';
-import { useCart } from '@/hooks/useCart';
-import { useAuthStore } from '@/store/useAuthStore';
-import { useOpenDialogStore } from '@/store/useOpenDialog';
-
+import React from "react";
+import { Button } from "@/components/ui/button";
+import { Heart } from "lucide-react";
+import { BagHappy, Share } from "iconsax-react";
+import { Routes } from "@/lib/routes/routes";
+import { useRouter } from "next/navigation";
+import { IProduct } from "@/hooks/useProduct";
+import { useCartStore } from "@/store/useCartStore";
+import { useCart } from "@/hooks/useCart";
+import { useAuthStore } from "@/store/useAuthStore";
+import { useOpenDialogStore } from "@/store/useOpenDialog";
 
 interface IActionProps {
   content?: IProduct;
 }
 
-export const ActionBook = ({content}: IActionProps) => {
-
-  const {pushToCart} = useCartStore();
-  const {cartMutation} = useCart();
+export const ActionBook = ({ content }: IActionProps) => {
+  const { pushToCart } = useCartStore();
+  const { cartMutation } = useCart();
   const { isAuthenticated } = useAuthStore();
   const { setOpenSignIn } = useOpenDialogStore();
 
   const router = useRouter();
   const handleClickRead = () => {
-    router.push(Routes.readBook)
+    router.push(Routes.readBook);
   };
   const handleClickBuy = () => {
     if (!isAuthenticated) {
       setOpenSignIn(true);
       return;
     }
-    router.push(`${Routes.checkout}?slug=${content?.slug}`)
-  }
+    router.push(`${Routes.checkout}?slug=${content?.slug}`);
+  };
   const handleClickHeart = () => {
     if (!isAuthenticated) {
       setOpenSignIn(true);
@@ -46,13 +44,18 @@ export const ActionBook = ({content}: IActionProps) => {
       setOpenSignIn(true);
       return;
     }
-    pushToCart(content as IProduct);
-    cartMutation.mutate({
-      referenceId: content?.id as string,
-      type: 'product',
-    })
+    cartMutation.mutate(
+      {
+        referenceId: content?.id as string,
+        type: "product",
+      },
+      {
+        onSuccess: (res) => {
+          pushToCart(res);
+        },
+      },
+    );
   };
-
 
   return (
     <div className="flex flex-col gap-4">
@@ -86,9 +89,7 @@ export const ActionBook = ({content}: IActionProps) => {
               fill="white"
             />
           </svg>
-          <div className="font-semibold text-primary text-base">
-            Đọc sách
-          </div>
+          <div className="font-semibold text-primary text-base">Đọc sách</div>
         </Button>
         <Button
           onClick={handleClickHeart}
@@ -100,7 +101,7 @@ export const ActionBook = ({content}: IActionProps) => {
           onClick={handleClickShare}
           className="px-2 bg-zinc-100 rounded-lg hover:bg-primary"
         >
-          <Share size="32" color="#71717B"/>
+          <Share size="32" color="#71717B" />
         </Button>
       </div>
       <div className="flex gap-4">
@@ -123,5 +124,5 @@ export const ActionBook = ({content}: IActionProps) => {
         </Button>
       </div>
     </div>
-  )
-}
+  );
+};

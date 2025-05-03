@@ -1,34 +1,33 @@
-import React, { Dispatch, SetStateAction, useMemo } from 'react';
-import { dataBook } from '@/components/checkout/CheckoutStepTwo/desktop';
-import { Button } from '@/components/ui/button';
-import { formatCurrency, isMobile } from '@/ultils';
-import { IProduct } from '@/hooks/useProduct';
-import { useRouter } from 'next/navigation';
-import { Routes } from '@/lib/routes/routes';
-
+import React, { useMemo } from "react";
+import { Button } from "@/components/ui/button";
+import { formatCurrency, isMobile } from "@/ultils";
+import { useRouter } from "next/navigation";
+import { Routes } from "@/lib/routes/routes";
+import { ICart } from "@/hooks/useCart";
 
 interface ICheckoutStep {
-  cartData?: IProduct[];
+  cartData?: ICart[];
 }
 
-export default function CheckoutStepFinalMobile({cartData}: ICheckoutStep) {
-
+export default function CheckoutStepFinalMobile({ cartData }: ICheckoutStep) {
   const router = useRouter();
 
   const handleNavigateToHome = () => {
     router.push(Routes.home);
-  }
+  };
 
   const totalPrice = useMemo(() => {
     return cartData?.reduce((total, item) => {
-      return total + item?.price;
+      return total + item?.product?.price;
     }, 0);
   }, [cartData]);
 
-  return(
+  return (
     <div className="w-full px-[24px] mb-[50px]">
       <div className="w-full h-max mb-5">
-        <div className="text-lg font-semibold mb-[12px]">Thông tin khách hàng</div>
+        <div className="text-lg font-semibold mb-[12px]">
+          Thông tin khách hàng
+        </div>
         <div className="text-sm">
           <div className="flex gap-[20px] items-center mb-2">
             <div className="w-[100px] text-[#71717B]">Tên</div>
@@ -43,35 +42,43 @@ export default function CheckoutStepFinalMobile({cartData}: ICheckoutStep) {
             <div className="font-semibold">tranlam.designer@gmail.com</div>
           </div>
           <div className="flex items-center gap-[20px] mb-2">
-            <div className="w-[100px] text-[#71717B]">Phương thức thanh toán</div>
-            <div className="font-semibold text-[#00B8DB] bg-[#00B8DB14] p-2 rounded-lg">Quét QR CODE</div>
+            <div className="w-[100px] text-[#71717B]">
+              Phương thức thanh toán
+            </div>
+            <div className="font-semibold text-[#00B8DB] bg-[#00B8DB14] p-2 rounded-lg">
+              Quét QR CODE
+            </div>
           </div>
           <div className="flex items-center gap-[20px] mb-2">
-            <div className="w-[100px] text-[#71717B]">Trạng thái thanh toán</div>
-            <div className="font-semibold text-[#EFB100] bg-[#EFB10029] p-2 rounded-lg">Chờ giải quyết</div>
+            <div className="w-[100px] text-[#71717B]">
+              Trạng thái thanh toán
+            </div>
+            <div className="font-semibold text-[#EFB100] bg-[#EFB10029] p-2 rounded-lg">
+              Chờ giải quyết
+            </div>
           </div>
         </div>
       </div>
       <div className="w-full h-max bg-gray-100 rounded-lg p-[24px] mb-5">
-        <div className="text-lg font-semibold mb-[12px]">Mã đơn hàng: #RDF-00001</div>
+        <div className="text-lg font-semibold mb-[12px]">
+          Mã đơn hàng: #RDF-00001
+        </div>
         <div className="border-b pb-2 border-b-[#E4E4E7]">
           {cartData?.map((it, index) => (
             <div key={index} className="flex justify-between items-center mb-2">
               <div className="flex gap-2 items-center font-semibold">
                 <img
-                  src={it.thumbnail}
-                  alt={it.id}
+                  src={it?.product?.thumbnail}
+                  alt={it?.product?.id}
                   className="w-[60px] h-[90px] object-cover rounded-lg shadow-md"
                 />
-                <div className="text-sm">{it.name}</div>
+                <div className="text-sm">{it?.product?.name}</div>
               </div>
               <div className="py-3 px-4 font-semibold text-[#27272A] text-sm">
                 <div>
-                  <div>
-                    {formatCurrency(it.price)}
-                  </div>
+                  <div>{formatCurrency(it?.product?.price)}</div>
                   <div className="font-normal text-[#71717B] line-through">
-                    {formatCurrency(it.originalPrice)}
+                    {formatCurrency(it?.product?.originalPrice)}
                   </div>
                 </div>
               </div>
@@ -80,18 +87,26 @@ export default function CheckoutStepFinalMobile({cartData}: ICheckoutStep) {
         </div>
         <div className="flex justify-between items-center mt-3">
           <div className="text-sm font-medium">Tổng tiền</div>
-          <div className="text-xl text-[#FF6900] font-semibold">{formatCurrency(totalPrice)}đ</div>
+          <div className="text-xl text-[#FF6900] font-semibold">
+            {formatCurrency(totalPrice)}đ
+          </div>
         </div>
       </div>
       <div className="flex justify-center">
-        <Button onClick={handleNavigateToHome} className="text-white px-4 py-2 rounded-lg mb-3">
+        <Button
+          onClick={handleNavigateToHome}
+          className="text-white px-4 py-2 rounded-lg mb-3"
+        >
           Tiếp tục mua sắm
         </Button>
       </div>
 
       <div className="bg-[#00B8DB14] p-[24px] flex justify-center rounded-xl">
-        <div className={`mt-3 ${isMobile() ? 'text-center' : ''}`}>
-          <span>Mở ứng dụng Internet banking và chọn <span className="font-bold">Quét mã</span></span>
+        <div className={`mt-3 ${isMobile() ? "text-center" : ""}`}>
+          <span>
+            Mở ứng dụng Internet banking và chọn{" "}
+            <span className="font-bold">Quét mã</span>
+          </span>
           <div className="flex gap-[32px] mt-4 items-center flex-col md:flex-row">
             <img
               src="/images/books/qr_bank.png"
@@ -99,14 +114,23 @@ export default function CheckoutStepFinalMobile({cartData}: ICheckoutStep) {
               className="w-max h-[140px] object-cover rounded-lg shadow-md"
             />
             <div className="flex flex-col gap-2">
-              <span>Tài khoản VP Bank: <span className="font-semibold">03363826286</span></span>
-              <span>Tên: <span className="font-semibold">Readify</span></span>
-              <span>Số tiền: <span className="font-semibold">198.000đ</span></span>
-              <span>Lời nhắn: <span className="font-semibold">YZ6GJ</span></span>
+              <span>
+                Tài khoản VP Bank:{" "}
+                <span className="font-semibold">03363826286</span>
+              </span>
+              <span>
+                Tên: <span className="font-semibold">Readify</span>
+              </span>
+              <span>
+                Số tiền: <span className="font-semibold">198.000đ</span>
+              </span>
+              <span>
+                Lời nhắn: <span className="font-semibold">YZ6GJ</span>
+              </span>
             </div>
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }

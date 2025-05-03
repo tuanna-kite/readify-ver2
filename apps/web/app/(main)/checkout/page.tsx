@@ -4,7 +4,7 @@ import CheckoutStepOne from '@/components/checkout/CheckoutStepOne';
 import CheckoutStepTwo from '@/components/checkout/CheckoutStepTwo';
 import CheckoutStepFinal from '@/components/checkout/CheckoutStepFinal';
 import { useSearchParams } from 'next/navigation';
-import { useCart } from '@/hooks/useCart';
+import { ICart, useCart } from '@/hooks/useCart';
 import { useProducts } from '@/hooks/useProduct';
 import { useCartStore } from '@/store/useCartStore';
 
@@ -16,7 +16,12 @@ export default function Checkout() {
   const {listCart} = useCartStore();
   const { data: productData } = useProducts().getProductBySlug(slug,{ enabled: !!slug });
 
-  const list = slug ? (productData ? [productData] : undefined) : listCart;
+  const list = slug ? (productData ? [{
+    id: "1",
+    product: {
+      ...productData
+    }
+  }] as ICart[] : undefined) : listCart ;
 
   const renderStep = () => {
     switch (step) {

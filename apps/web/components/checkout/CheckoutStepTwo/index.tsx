@@ -7,7 +7,7 @@ import { IProduct } from '@/hooks/useProduct';
 
 interface ICheckoutStepTwoProps {
   setStep: Dispatch<SetStateAction<number>>;
-  cartData?: IProduct[];
+  cartData?: ICart[];
 }
 
 export default function CheckoutStepTwo({setStep, cartData}: ICheckoutStepTwoProps) {

@@ -1,4 +1,4 @@
-import React, { Dispatch, SetStateAction, useMemo } from "react";
+import React, { Dispatch, SetStateAction, useMemo, useRef } from 'react';
 import IconTrash from "@/components/icons/IconTrash";
 import IconVoucher from "@/components/icons/IconVoucher";
 import { Button } from "@/components/ui/button";
@@ -11,14 +11,15 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { useCart } from "@/hooks/useCart";
-import { useRouter } from "next/navigation";
+import { ICart, useCart } from '@/hooks/useCart';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Routes } from "@/lib/routes/routes";
 import { useOrders } from '@/hooks/useOrders';
+import { useCartStore } from '@/store/useCartStore';
 
 interface ICheckoutStepOneDesktopProps {
   setStep: Dispatch<SetStateAction<number>>;
-  cartData?: IProduct[];
+  cartData?: ICart[];
 }
 export default function CheckoutStepOneDesktop({
   setStep,
@@ -26,8 +27,10 @@ export default function CheckoutStepOneDesktop({
 }: ICheckoutStepOneDesktopProps) {
   const { deleteCart } = useCart();
   const { ordersMutation } = useOrders();
+  const { setQrCodeUrl } = useCartStore();
+  const params = useSearchParams();
+  const slug = params.get('slug') as string;
   const router = useRouter();
-
   const handleNavigateToHome = () => {
     router.push(Routes.home);
   };
@@ -46,19 +49,22 @@ export default function CheckoutStepOneDesktop({
 
   const handleOrder = () => {
     const orderData = cartData?.map((item) => ({
-      referenceId: item?.id,
+      referenceId: item?.product?.id,
       type: "product",
     }));
 
     ordersMutation.mutate({
       items: orderData || [],
-      isCart: false
+      isCart: !slug
     }, {
       onSuccess: (res) => {
         console.log("Order placed successfully:", res);
+        setQrCodeUrl(res?.payment?.qrCodeUrl);
         setStep(1)
+
       },
       onError: (error) => {
+        setQrCodeUrl('');
         console.error("Error placing order:", error);
       },
     });
@@ -66,7 +72,7 @@ export default function CheckoutStepOneDesktop({
 
   const totalPrice = useMemo(() => {
     return cartData?.reduce((total, item) => {
-      return total + item?.price;
+      return total + item?.product?.price;
     }, 0);
   }, [cartData]);
 
@@ -93,8 +99,8 @@ export default function CheckoutStepOneDesktop({
                   >
                     <td className="py-3 px-4 text-sm">
                       <div className="flex gap-[20px] items-center font-semibold">
-                        <ImageBook url={transaction?.thumbnail} />
-                        <div>{transaction?.name}</div>
+                        <ImageBook url={transaction?.product?.thumbnail} />
+                        <div>{transaction?.product?.name}</div>
                       </div>
                     </td>
                     <td className="py-3 px-4 font-semibold text-sm">
@@ -103,11 +109,11 @@ export default function CheckoutStepOneDesktop({
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <div className="text-sm truncate max-w-[120px]">
-                                {transaction?.series?.name}
+                                {transaction?.product?.series?.name}
                               </div>
                             </TooltipTrigger>
                             <TooltipContent>
-                              <p>{transaction?.series?.name}</p>
+                              <p>{transaction?.product?.series?.name}</p>
                             </TooltipContent>
                           </Tooltip>
                         </TooltipProvider>
@@ -115,14 +121,14 @@ export default function CheckoutStepOneDesktop({
                     </td>
                     <td className="py-3 px-4 font-semibold text-sm">
                       <div>
-                        <div>{formatCurrency(transaction?.price)}đ</div>
+                        <div>{formatCurrency(transaction?.product?.price)}đ</div>
                         <div className="font-normal text-[#71717B] line-through">
-                          {formatCurrency(transaction?.originalPrice)}đ
+                          {formatCurrency(transaction?.product?.originalPrice)}đ
                         </div>
                       </div>
                     </td>
                     <td className="py-3 px-4 font-semibold text-[#FF6900] text-sm">
-                      {formatCurrency(transaction?.price)}đ
+                      {formatCurrency(transaction?.product?.price)}đ
                     </td>
                     <td className="py-3 px-4 text-right">
                       <button

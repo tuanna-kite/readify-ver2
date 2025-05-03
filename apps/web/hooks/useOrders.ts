@@ -13,22 +13,56 @@ interface IOrderData {
   }[];
   isCart: boolean;
 }
-
-export interface ICart {
-  id: string;
-  productId: string;
-  quantity: number;
-  userId: string;
-  product: IProduct;
+export interface IOrderResponse {
+  note: string
+  userId: string
+  metadata: any
+  id: string
+  createdAt: string
+  updatedAt: string
+  deletedAt: any
+  status: string
+  items: Item[]
+  payment: Payment
+  code: string
 }
+
+export interface Item {
+  orderId: string
+  type: string
+  referenceId: string
+  price: number
+  id: string
+  createdAt: string
+  updatedAt: string
+  deletedAt: any
+}
+
+export interface Payment {
+  orderId: string
+  amount: number
+  currency: string
+  provider: string
+  payUrl: string
+  deeplink: string
+  qrCodeUrl: string
+  deeplinkMiniApp: any
+  status: any
+  metadata: any
+  id: string
+  createdAt: string
+  updatedAt: string
+  deletedAt: any
+}
+
 
 export function useOrders() {
 
   const queryClient = useQueryClient();
 
-  const ordersMutation = useMutation<ICart, Error, IOrderData>({
+  const ordersMutation = useMutation<IOrderResponse, Error, IOrderData>({
     mutationFn: async (data) => {
-      const response = await API_CLIENT.post<ICart>(
+      const response = await API_CLIENT.post<IOrderResponse>(
         ApiRoutes.orders.orders,
         data,
       );

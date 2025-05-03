@@ -8,13 +8,10 @@ import { IProduct } from '@/hooks/useProduct';
 
 interface ICheckoutStepOneProps {
   setStep: Dispatch<SetStateAction<number>>;
-  cartData?: IProduct[];
+  cartData?: ICart[];
 }
 
 export default function CheckoutStepOne({setStep, cartData}: ICheckoutStepOneProps) {
-
-  console.log("cartData---", cartData);
-
   return (
     <div className="w-full">
       <div>
@@ -33,7 +30,7 @@ export default function CheckoutStepOne({setStep, cartData}: ICheckoutStepOnePro
         <div className="px-4 py-8">
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
             {cartData?.map((book, index) => (
-              <BookCard key={index} data={book} />
+              <BookCard key={index} data={book?.product} />
             ))}
           </div>
         </div>
