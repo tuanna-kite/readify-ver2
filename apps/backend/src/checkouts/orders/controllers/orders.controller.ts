@@ -1,7 +1,7 @@
 import {
   Body,
   Controller,
-  Get,
+  Get, Param,
   Post,
   Query,
   Req,
@@ -45,7 +45,7 @@ export class OrdersController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   async getOrder(
-    @Query('id') id: string,
+    @Param('id') id: string,
     @Req() req: IRequestWithUser,
   ): Promise<Order> {
     return this.ordersService.getOrder(id, req.user);
