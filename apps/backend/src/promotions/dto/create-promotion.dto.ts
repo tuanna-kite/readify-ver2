@@ -98,7 +98,7 @@ export class CreatePromotionDto {
   @IsNumber()
   @IsOptional()
   @Min(0)
-  minimumCartAmount?: number;
+  minimumOrderAmount?: number;
 
   @ApiProperty({
     description: 'Current status of the promotion',

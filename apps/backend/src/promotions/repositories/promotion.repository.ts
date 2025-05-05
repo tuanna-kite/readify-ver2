@@ -48,16 +48,15 @@ export class PromotionRepository extends BaseRepository<Promotion> {
   }
 
   /**
-   * Find active promotions for product
+   * Find active promotions for products
    */
-  async findActiveForProduct(productId: string): Promise<Promotion[]> {
+  async findActiveForProduct(productIds: string[]): Promise<Promotion[]> {
     const now = new Date();
 
     return this.repository
       .createQueryBuilder('promotion')
-      .leftJoinAndSelect('promotion.products', 'product')
-      .leftJoinAndSelect('promotion.categories', 'category')
-      .leftJoinAndSelect('promotion.rules', 'rule')
+      .leftJoin('promotion.products', 'product')
+      .leftJoin('promotion.categories', 'category')
       .where('(promotion.validFrom IS NULL OR promotion.validFrom <= :now)', {
         now,
       })
@@ -69,8 +68,12 @@ export class PromotionRepository extends BaseRepository<Promotion> {
         '(promotion.usageLimit IS NULL OR promotion.usageCount < promotion.usageLimit)',
       )
       .andWhere(
-        '(product.id = :productId OR category.id IN (SELECT categoryId FROM product_categories_category WHERE productId = :productId))',
-        { productId },
+        '(product.id IN (...:productIds) OR category.id IN (SELECT categoryId FROM product_categories_category WHERE productId IN (...:productIds)))',
+        { productIds },
+      )
+      .groupBy('promotion.id')
+      .having(
+        '(promotion.minimumOrderAmount IS NULL OR SUM(product.price) >= promotion.minimumOrderAmount)',
       )
       .getMany();
   }

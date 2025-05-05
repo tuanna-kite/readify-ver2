@@ -1,7 +1,9 @@
 import { CreateOrderItemDto } from './create-order-item.dto';
 import {
   ArrayMinSize,
-  ArrayNotEmpty, IsBoolean,
+  ArrayNotEmpty,
+  IsArray,
+  IsBoolean,
   IsNotEmpty,
   IsObject,
   IsOptional,
@@ -27,4 +29,9 @@ export class CreateOrderDto {
   @IsBoolean()
   @IsOptional()
   isCart?: boolean;
+
+  @IsString({ each: true })
+  @IsArray()
+  @IsOptional()
+  promotionIds?: string[];
 }

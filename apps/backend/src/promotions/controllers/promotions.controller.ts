@@ -188,13 +188,13 @@ export class PromotionsController {
 
   @Get('product/:productId')
   @ApiOperation({ summary: 'Get active promotions for a product' })
-  @ApiParam({ name: 'productId', type: String })
+  @ApiQuery({ name: 'productIds', type: String,  isArray: true })
   @ApiResponse({
     status: HttpStatus.OK,
     description: 'Returns active promotions for the product.',
   })
-  getPromotionsForProduct(@Param('productId') productId: string) {
-    return this.promotionsService.getActivePromotionsForProduct(productId);
+  getPromotionsForProduct(@Query('productIds') productIds: string[]) {
+    return this.promotionsService.getActivePromotionsForProduct(productIds);
   }
 
   @Get('global')

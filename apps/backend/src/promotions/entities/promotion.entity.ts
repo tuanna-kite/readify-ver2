@@ -47,8 +47,8 @@ export class Promotion extends EntityWithTimestamp {
   @Column({ type: 'int', default: 0, name: 'usage_count' })
   usageCount: number;
 
-  @Column({ type: 'int', nullable: true, name: 'minimum_cart_amount' })
-  minimumCartAmount?: number;
+  @Column({ type: 'int', nullable: true, name: 'minimum_order_amount' })
+  minimumOrderAmount?: number;
 
   @Column({
     type: 'enum',
@@ -96,5 +96,16 @@ export class Promotion extends EntityWithTimestamp {
     }
 
     return this.status === EPromotionStatus.ACTIVE;
+  }
+
+  discountAmount(totalAmount: number): number {
+    switch (this.type) {
+      case EPromotionType.FIXED_AMOUNT:
+        return this.value;
+      case EPromotionType.PERCENTAGE:
+        return (totalAmount * this.value) / 100;
+      default:
+        return 0;
+    }
   }
 }
