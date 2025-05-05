@@ -1,7 +1,9 @@
 import {
   Body,
   Controller,
-  Get, Param,
+  Get,
+  Param,
+  Patch,
   Post,
   Query,
   Req,
@@ -15,6 +17,7 @@ import { Order } from '../entities/order.entity';
 import { ListOrderDto } from '../dtos/list-order.dto';
 import { JwtAuthGuard } from '../../../identity/auth/guards/jwt-auth.guard';
 import { ApiBearerAuth } from '@nestjs/swagger';
+import { UpdateOrderDto } from '../dtos/update-order.dto';
 
 @Controller('orders')
 export class OrdersController {
@@ -49,5 +52,16 @@ export class OrdersController {
     @Req() req: IRequestWithUser,
   ): Promise<Order> {
     return this.ordersService.getOrder(id, req.user);
+  }
+
+  @Patch(':id')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  async updateOrder(
+    @Param('id') id: string,
+    @Body() updateOrderDto: UpdateOrderDto,
+    @Req() req: IRequestWithUser,
+  ): Promise<Order> {
+    return this.ordersService.updateOrder(id, req.user, updateOrderDto);
   }
 }

@@ -98,8 +98,8 @@ export class ReviewController {
     },
   })
   async paginate(
-    paginationOptions: PaginationOptionsDto,
-    filter: FilterReviewDto,
+    @Query() paginationOptions: PaginationOptionsDto,
+    @Query() filter: FilterReviewDto,
   ): Promise<IPaginationResult<Review>> {
     const { page = 1, limit = 10 } = paginationOptions;
     return this.reviewService.paginate({ page, limit }, filter);

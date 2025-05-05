@@ -25,7 +25,7 @@ export class FilterReviewDto extends BaseEntityFilterDto {
     description: 'Type of the review (e.g., product, bundle, series)',
     example: EReviewType.PRODUCT,
     enum: EReviewType,
-    required: true,
+    required: false,
   })
   @IsEnum(EReviewType)
   @IsOptional()
