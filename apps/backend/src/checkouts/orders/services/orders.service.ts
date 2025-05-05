@@ -166,6 +166,7 @@ export class OrdersService {
     const order = await this.ordersRepository
       .createQueryBuilder('order')
       .leftJoinAndSelect('order.items', 'items')
+      .leftJoinAndSelect('order.payment', 'payment')
       .leftJoinAndMapOne(
         'items.product',
         Product,
