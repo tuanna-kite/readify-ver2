@@ -6,6 +6,7 @@ import { TagsModule } from './tags/tags.module';
 import { SeriesModule } from './series/series.module';
 import { BundlesModule } from './bundles/bundles.module';
 import { CatalogHelperService } from './core/services/catalog-helper.service';
+import { CatalogController } from './catalog.controller';
 
 @Module({
   providers: [CatalogHelperService],
@@ -25,5 +26,6 @@ import { CatalogHelperService } from './core/services/catalog-helper.service';
     SeriesModule,
     BundlesModule,
   ],
+  controllers: [CatalogController]
 })
 export class CatalogsModule {}

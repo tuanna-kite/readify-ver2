@@ -73,7 +73,7 @@ export class PromotionsService extends BaseEntityService<
         validFrom: createDto.validFrom,
         validTo: createDto.validTo,
         usageLimit: createDto.usageLimit,
-        minimumCartAmount: createDto.minimumCartAmount,
+        minimumCartAmount: createDto.minimumOrderAmount,
         status: createDto.status ?? EPromotionStatus.ACTIVE,
         isForNewCustomers: createDto.isForNewCustomers ?? false,
         isCombinable: createDto.isCombinable || false,
@@ -176,8 +176,8 @@ export class PromotionsService extends BaseEntityService<
         updateData.validTo = updateDto.validTo;
       if (updateDto.usageLimit !== undefined)
         updateData.usageLimit = updateDto.usageLimit;
-      if (updateDto.minimumCartAmount !== undefined)
-        updateData.minimumCartAmount = updateDto.minimumCartAmount;
+      if (updateDto.minimumOrderAmount !== undefined)
+        updateData.minimumOrderAmount = updateDto.minimumOrderAmount;
       if (updateDto.status !== undefined) updateData.status = updateDto.status;
       if (updateDto.isForNewCustomers !== undefined)
         updateData.isForNewCustomers = updateDto.isForNewCustomers;
@@ -284,11 +284,11 @@ export class PromotionsService extends BaseEntityService<
 
     // Check minimum cart amount if set
     if (
-      promotion.minimumCartAmount &&
-      originalTotal < promotion.minimumCartAmount
+      promotion.minimumOrderAmount &&
+      originalTotal < promotion.minimumOrderAmount
     ) {
       throw new BadRequestException(
-        `Cart total must be at least ${promotion.minimumCartAmount} to use this promotion`,
+        `Cart total must be at least ${promotion.minimumOrderAmount} to use this promotion`,
       );
     }
 
@@ -428,8 +428,10 @@ export class PromotionsService extends BaseEntityService<
   /**
    * Get active promotions for a specific product
    */
-  async getActivePromotionsForProduct(productId: string): Promise<Promotion[]> {
-    return this.promotionRepository.findActiveForProduct(productId);
+  async getActivePromotionsForProduct(
+    productIds: string[],
+  ): Promise<Promotion[]> {
+    return this.promotionRepository.findActiveForProduct(productIds);
   }
 
   /**

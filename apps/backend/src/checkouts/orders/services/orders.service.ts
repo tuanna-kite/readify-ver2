@@ -14,6 +14,11 @@ import { ListOrderDto } from '../dtos/list-order.dto';
 import { EOrderItemType } from '../enums/order-item.type.enum';
 import { PaymentService } from '../../payments/payment.service';
 import { EPaymentProvider } from '../../payments/constants/payment-method.enum';
+import { UpdateOrderDto } from '../dtos/update-order.dto';
+import { EOrderStatus } from '../enums/order-status.enum';
+import { PromotionUsageLog } from '../../../promotions/entities/promotion-usage-log.entity';
+import { Promotion } from '../../../promotions/entities/promotion.entity';
+import { EPromotionType } from '../../../promotions/enums/promotion-type.enum';
 
 @Injectable()
 export class OrdersService {
@@ -37,6 +42,9 @@ export class OrdersService {
       const orderItemRepository = queryRunner.manager.getRepository(OrderItem);
       const cartItemRepository = queryRunner.manager.getRepository(CartItem);
       const productRepository = queryRunner.manager.getRepository(Product);
+      const promotionUsageLogRepository =
+        queryRunner.manager.getRepository(PromotionUsageLog);
+      const promotionRepository = queryRunner.manager.getRepository(Promotion);
       const lastOrder = await orderRepository.findOne({
         where: {
           lastDigits: Not(IsNull()),
@@ -87,6 +95,35 @@ export class OrdersService {
           }
         }
         totalAmount += product.price;
+      }
+      if (createOrderDto?.promotionIds) {
+        let totalDiscount = 0;
+        order.promotionUsageLogs = [];
+        for (const promotionId of createOrderDto.promotionIds) {
+          const promotion = await promotionRepository.findOne({
+            where: {
+              id: promotionId,
+            },
+          });
+          if (!promotion) {
+            throw new Error('Promotion not found');
+          }
+          const promotionUsageLog = await promotionUsageLogRepository.save(
+            await promotionUsageLogRepository.save(
+              promotionUsageLogRepository.create({
+                orderId: order.id,
+                userId: user.id,
+                discountAmount: promotion.discountAmount(totalAmount),
+                promotionId: promotionId,
+              }),
+            ),
+          );
+          totalDiscount += promotionUsageLog.discountAmount;
+          order.promotionUsageLogs.push(promotionUsageLog);
+          promotion.usageCount += 1;
+          await promotionRepository.save(promotion);
+        }
+        totalAmount -= totalDiscount;
       }
       const payment = await this.paymentService.create(
         EPaymentProvider.MOMO,
@@ -162,7 +199,7 @@ export class OrdersService {
     );
   }
 
-  async getOrder(id: string, user: Omit<User, 'password'>) {
+  async getOrder(id: string, user: User) {
     const order = await this.ordersRepository
       .createQueryBuilder('order')
       .leftJoinAndSelect('order.items', 'items')
@@ -181,5 +218,25 @@ export class OrdersService {
       throw new Error('Order not found');
     }
     return order;
+  }
+
+  async updateOrder(id: string, user: User, updateOrderDto: UpdateOrderDto) {
+    const order = await this.ordersRepository.findOne({
+      where: {
+        id,
+        userId: user.id,
+      },
+    });
+    if (!order) {
+      throw new Error('Order not found');
+    }
+    if (updateOrderDto?.status && order.status !== EOrderStatus.PENDING) {
+      throw new Error('Order status cannot be updated');
+    }
+    const updatedOrder = await this.ordersRepository.save({
+      ...order,
+      ...updateOrderDto,
+    });
+    return updatedOrder;
   }
 }

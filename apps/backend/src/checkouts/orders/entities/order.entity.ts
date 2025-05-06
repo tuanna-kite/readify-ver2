@@ -5,6 +5,7 @@ import { EOrderStatus } from '../enums/order-status.enum';
 import User from '../../../identity/users/user.entity';
 import { Exclude, Expose } from 'class-transformer';
 import { Payment } from 'src/checkouts/payments/entities/payment.entity';
+import { PromotionUsageLog } from '../../../promotions/entities/promotion-usage-log.entity';
 
 @Entity('orders')
 export class Order extends EntityWithTimestamp {
@@ -19,6 +20,9 @@ export class Order extends EntityWithTimestamp {
 
   @OneToOne(() => Payment, (payment) => payment.order, { cascade: true })
   payment?: Payment;
+
+  @OneToMany(() => PromotionUsageLog, (log) => log.order, { cascade: true })
+  promotionUsageLogs?: PromotionUsageLog[];
 
   @Column({ type: 'varchar' })
   @Exclude()
