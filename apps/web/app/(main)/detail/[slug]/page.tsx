@@ -53,7 +53,7 @@ function DetailProduct() {
         <div className="basis-2/3 flex flex-col gap-12">
           <Details content={detail} reviewData={reviewData}/>
           <About content={detail}/>
-          <Feedback review={reviewData}/>
+          <Feedback content={detail} review={reviewData}/>
         </div>
       </div>
 

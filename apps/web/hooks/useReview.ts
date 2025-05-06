@@ -2,6 +2,7 @@ import { useQuery, UseQueryOptions } from "@tanstack/react-query";
 import API_CLIENT from "@/lib/apis/api-client";
 import { ApiRoutes } from "@/lib/routes/ApiRoutes";
 import { REVIEW_QUERY_KEY } from "@/lib/apis/utils/query-key";
+import { IDataWithPagination, IRequestParams } from '@/lib/apis/interfaces';
 
 export interface IReview {
   "1": number;
@@ -11,6 +12,11 @@ export interface IReview {
   "5": number;
   total: number;
   average: number;
+}
+
+export interface IRequestReview  extends IRequestParams {
+  userId?: string;
+  referenceId?: string
 }
 
 export function useReview() {
@@ -29,7 +35,26 @@ export function useReview() {
       ...options,
     });
 
+  const getReview = (
+    params?: IRequestReview,
+    options?: Omit<UseQueryOptions<IDataWithPagination<IReview[]>, Error>, "queryKey" | "queryFn">,
+  ) =>
+    useQuery({
+      queryKey: [REVIEW_QUERY_KEY.reviews, params],
+      queryFn: async () => {
+        const response = await API_CLIENT.get<IDataWithPagination<IReview[]>>(
+          ApiRoutes.reviews.reviewsPaginate, {
+            params
+          }
+        );
+        return response.data;
+      },
+      ...options,
+    });
+
+
   return {
-    getReviewById,
+    getReview,
+    getReviewById
   };
 }

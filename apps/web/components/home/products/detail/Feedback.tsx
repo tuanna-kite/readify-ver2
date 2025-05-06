@@ -1,16 +1,34 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowDown, ArrowDown2, Edit } from 'iconsax-react';
 import { Progress } from "@/components/ui/progress";
 import { Rating } from 'react-simple-star-rating';
 import Image from 'next/image';
-import { IReview } from '@/hooks/useReview';
+import { IReview, useReview } from '@/hooks/useReview';
+import { IProduct } from '@/hooks/useProduct';
 
 interface IFeedbackProps {
   review?: IReview;
+  content?: IProduct;
 }
 
-const Feedback = ({review}: IFeedbackProps) => {
+const Feedback = ({review, content}: IFeedbackProps) => {
+  const {data, refetch} = useReview().getReview({
+    referenceId: content?.id,
+    page: 1,
+    limit: 10
+  }, {
+    enabled: !!content
+  })
+
+  useEffect(() => {
+    refetch()
+  }, [content]);
+
+  const reviewList = data?.items;
+
+  console.log("reviewList--, ", reviewList);
+
   return (
     <div className="flex flex-col gap-4">
       <div className="text-xl md:text-2xl font-semibold">Đánh giá & nhận xét</div>
