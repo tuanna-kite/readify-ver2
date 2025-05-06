@@ -25,6 +25,7 @@ export class ApiRoutes {
     exclusive: "/products/exclusive",
     flashSale: "/products/on-sale",
     productBySlug: (slug: string) => `/products/slug/${slug}`,
+    searchTerm: (searchTerm: string) => `/products/search/${searchTerm}`,
   }
 
   static reviews = {

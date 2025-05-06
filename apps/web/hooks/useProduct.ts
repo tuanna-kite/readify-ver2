@@ -144,6 +144,15 @@ export function useProducts() {
     ...options
   })
 
+  const searchProduct = (searchTerm: string, options?: Omit<UseQueryOptions<IProduct[], Error>, 'queryKey' | 'queryFn'>) => useQuery({
+    queryKey: [PRODUCT_QUERY_KEY.products, searchTerm],
+    queryFn: async () => {
+      const response = await API_CLIENT.get<IProduct[]>(ApiRoutes.products.searchTerm(searchTerm));
+      return response.data;
+    },
+    ...options
+  });
+
   const getFlashSale = ( options?: Omit<UseQueryOptions<IProduct[], Error>, 'queryKey' | 'queryFn'>) => useQuery({
     queryKey: [PRODUCT_QUERY_KEY.flashSale],
     queryFn: async () => {
@@ -163,6 +172,7 @@ export function useProducts() {
     getExclusive,
     getProductBySlug,
     getAllProducts,
-    getFlashSale
+    getFlashSale,
+    searchProduct
   };
 }
