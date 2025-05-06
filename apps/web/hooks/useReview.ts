@@ -14,6 +14,18 @@ export interface IReview {
   average: number;
 }
 
+export interface IFeedback {
+  id: string
+  createdAt: string
+  updatedAt: string
+  deletedAt: any
+  userId: string
+  type: string
+  referenceId: string
+  rating: number
+  content: string
+}
+
 export interface IRequestReview  extends IRequestParams {
   userId?: string;
   referenceId?: string
@@ -35,14 +47,14 @@ export function useReview() {
       ...options,
     });
 
-  const getReview = (
+  const getFeedback = (
     params?: IRequestReview,
-    options?: Omit<UseQueryOptions<IDataWithPagination<IReview[]>, Error>, "queryKey" | "queryFn">,
+    options?: Omit<UseQueryOptions<IDataWithPagination<IFeedback[]>, Error>, "queryKey" | "queryFn">,
   ) =>
     useQuery({
       queryKey: [REVIEW_QUERY_KEY.reviews, params],
       queryFn: async () => {
-        const response = await API_CLIENT.get<IDataWithPagination<IReview[]>>(
+        const response = await API_CLIENT.get<IDataWithPagination<IFeedback[]>>(
           ApiRoutes.reviews.reviewsPaginate, {
             params
           }
@@ -54,7 +66,7 @@ export function useReview() {
 
 
   return {
-    getReview,
+    getFeedback,
     getReviewById
   };
 }
