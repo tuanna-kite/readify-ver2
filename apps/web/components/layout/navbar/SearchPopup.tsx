@@ -14,6 +14,8 @@ import { Input } from '@/components/ui/input';
 import { useProducts } from '@/hooks/useProduct';
 import BookCard from '@/components/common/BookItem';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import { Routes } from '@/lib/routes/routes';
 
 interface ISearchProps {
   open: boolean;
@@ -27,6 +29,7 @@ function SearchPopup(
   }: ISearchProps) {
 
   const [valueSearch, setValueSearch] = useState('');
+  const router = useRouter();
 
   const debounceSearch = _.debounce((value: string) => {
     setValueSearch(value);
@@ -44,9 +47,9 @@ function SearchPopup(
     refetch()
   }, [valueSearch]);
 
-  console.log("data----", data);
-
-  console.log("valueSearch---", valueSearch);
+  const handleNavigateToDetail = (slug: string) => () => {
+    router.push(Routes.detailSlug(slug))
+  }
 
   return (
     <Dialog open={open} onOpenChange={() => setOpen(false)}>
@@ -71,6 +74,7 @@ function SearchPopup(
               data.map(item => (
                 <div
                   className="flex items-center cursor-pointer mb-3"
+                  onClick={handleNavigateToDetail(item.slug)}
                 >
                   <div className="h-full relative">
                     <Image
