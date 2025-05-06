@@ -36,6 +36,7 @@ export interface Item extends IProduct{
   createdAt: string
   updatedAt: string
   deletedAt: any
+  product: IProduct
 }
 
 export interface Payment {

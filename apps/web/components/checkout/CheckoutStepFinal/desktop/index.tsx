@@ -1,14 +1,13 @@
 import React, { useMemo } from "react";
 import { formatCurrency, isMobile } from "@/ultils";
 import { Button } from "@/components/ui/button";
-import { IProduct, useProducts } from '@/hooks/useProduct';
 import ImageBook from "@/components/common/ImageBook";
-import { useRouter } from 'next/navigation';
-import { Routes } from '@/lib/routes/routes';
-import { ICart } from '@/hooks/useCart';
-import { useOrders } from '@/hooks/useOrders';
-import { useCartStore } from '@/store/useCartStore';
-import { useAuthStore } from '@/store/useAuthStore';
+import { useRouter } from "next/navigation";
+import { Routes } from "@/lib/routes/routes";
+import { ICart } from "@/hooks/useCart";
+import { useOrders } from "@/hooks/useOrders";
+import { useCartStore } from "@/store/useCartStore";
+import { useAuthStore } from "@/store/useAuthStore";
 
 interface ICheckoutStep {
   cartData?: ICart[];
@@ -22,7 +21,7 @@ export default function CheckoutStepFinalDesktop({ cartData }: ICheckoutStep) {
 
   const handleNavigateToHome = () => {
     router.push(Routes.home);
-  }
+  };
 
   const totalPrice = useMemo(() => {
     return cartData?.reduce((total, item) => {
@@ -100,7 +99,10 @@ export default function CheckoutStepFinalDesktop({ cartData }: ICheckoutStep) {
             </div>
           </div>
         </div>
-        <Button onClick={handleNavigateToHome} className="text-white px-4 py-2 rounded-lg">
+        <Button
+          onClick={handleNavigateToHome}
+          className="text-white px-4 py-2 rounded-lg"
+        >
           Tiếp tục mua sắm
         </Button>
       </div>

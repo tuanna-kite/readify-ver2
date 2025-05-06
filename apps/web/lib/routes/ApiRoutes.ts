@@ -48,6 +48,12 @@ export class ApiRoutes {
     cartById: (id?: string) => `/carts/${id}`,
   }
 
+  static payment = {
+    payment: "/payments",
+    paymentById: (id?: string) => `/payments/${id}`,
+    paymentPaginate: '/payments/paginate',
+  }
+
   static orders = {
     orders: "/orders",
     ordersPaginate: "/orders/paginate",
