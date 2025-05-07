@@ -1,16 +1,35 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowDown, ArrowDown2, Edit } from 'iconsax-react';
 import { Progress } from "@/components/ui/progress";
 import { Rating } from 'react-simple-star-rating';
 import Image from 'next/image';
-import { IReview } from '@/hooks/useReview';
+import { IReview, useReview } from '@/hooks/useReview';
+import { IProduct } from '@/hooks/useProduct';
+import moment from 'moment';
 
 interface IFeedbackProps {
   review?: IReview;
+  content?: IProduct;
 }
 
-const Feedback = ({review}: IFeedbackProps) => {
+const Feedback = ({review, content}: IFeedbackProps) => {
+  const {data, refetch} = useReview().getFeedback({
+    referenceId: content?.id,
+    page: 1,
+    limit: 3,
+  }, {
+    enabled: !!content
+  })
+
+  useEffect(() => {
+    refetch()
+  }, [content]);
+
+  const reviewList = data?.items;
+
+  console.log("reviewList--, ", reviewList);
+
   return (
     <div className="flex flex-col gap-4">
       <div className="text-xl md:text-2xl font-semibold">Đánh giá & nhận xét</div>
@@ -112,23 +131,23 @@ const Feedback = ({review}: IFeedbackProps) => {
         </div>
       </div>
       {
-        [1,2,3].map((item, index) => (
+        reviewList?.map((item, index) => (
           <div className="bg-zinc-100 rounded-2xl p-6">
             <div className="flex gap-3 items-start">
               <Image src="/images/avatar-author.png" alt="avatar" width={40} height={40} className="rounded-full"/>
               <div className="flex flex-1 flex-col">
                 <div className="flex-1 flex justify-between">
                   <div className="text-base font-semibold">Nguyễn Anh Tuấn</div>
-                  <div className="text-text-secondary text-sm">28/02/2024</div>
+                  <div className="text-text-secondary text-sm">{moment(item.createdAt).format('DD/MM/YYYY')}</div>
                 </div>
                 <div className="flex flex-1 justify-between items-end gap-2">
-                  <div className="text-base font-light">NLorem ipsum dolor sit amet consectetur. Eu bibendum rutrum sed ut augue laoreet id vitae blandit.. Laoreet blandit sodales rutrum non luctus..</div>
+                  <div className="text-base font-light">{item?.content}</div>
                   <Rating
                     className="flex items-center"
                     style={{ display: "flex", alignItems: "center" }}
                     readonly
                     size={14}
-                    initialValue={5}
+                    initialValue={item.rating}
                     allowFraction
                     emptyStyle={{ display: "flex" }}
                     fillStyle={{ display: "-webkit-inline-box" }}

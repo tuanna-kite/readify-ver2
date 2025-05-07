@@ -78,6 +78,7 @@ const Details = ({content, reviewData}: IDetailsProps) => {
         >
           {listClassify?.map((item) => (
             <ToggleGroupItem
+              key={item.id}
               variant="custom-outline"
               value="bold1"
               aria-label="Toggle bold"
