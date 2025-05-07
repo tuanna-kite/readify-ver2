@@ -19,15 +19,18 @@ export default function TabHistory() {
     limit: 10,
   };
 
-  const { data } = usePayment().getPayment(params);
+  const { data, refetch } = usePayment().getPayment(params);
   const dataTransactions = data?.items || [];
 
   const { data: orderDetail } = useOrders().getOrderById(orderId, {
     enabled: !!orderId,
   });
 
-  const handleBackToList = () => {
+  const handleBackToList = (refresh?: boolean) => {
     setOrderId('');
+    if (refresh) {
+      refetch();
+    }
   }
 
   return (

@@ -4,7 +4,7 @@ import {
   formatStatusPayment,
   renderColorStatusPayment,
 } from "@/ultils";
-import { IOrderResponse } from "@/hooks/useOrders";
+import { IOrderResponse, useOrders } from '@/hooks/useOrders';
 import ImageBook from "@/components/common/ImageBook";
 import {
   Tooltip,
@@ -15,14 +15,36 @@ import {
 import { ArrowLeft2 } from "iconsax-react";
 import moment from "moment";
 import { useAuthStore } from "@/store/useAuthStore";
+import { Button } from '@/components/ui/button';
+import toast from 'react-hot-toast';
 
 interface IDetailProps {
   order?: IOrderResponse;
-  handleBackToList: () => void;
+  handleBackToList: (refresh?: boolean) => void;
 }
 
 export function DetailTransaction({ order, handleBackToList }: IDetailProps) {
   const { user } = useAuthStore();
+
+  const {updateOrder} = useOrders()
+
+  const handleUpdateOrder = () => {
+    console.log("order?.id---", order?.id);
+    updateOrder.mutate(
+      {
+        orderId: order?.id,
+        data: {
+          status: "CANCELLED",
+          note: "",
+          metadata: null,
+        }}, {
+        onSuccess: (res) => {
+          toast.success("Huỷ đơn hàng thành công")
+          handleBackToList(true);
+        },
+      }
+    )
+  }
 
   return (
     <div className="w-full">
@@ -108,7 +130,7 @@ export function DetailTransaction({ order, handleBackToList }: IDetailProps) {
       </div>
       <div className="block lg:hidden">
         {order?.items?.map((tr, index) => (
-            <div className="py-3 px-4 bg-zinc-100 rounded-xl flex gap-[20px] items-center font-semibold">
+            <div key={index} className="py-3 px-4 bg-zinc-100 rounded-xl flex gap-[20px] items-center font-semibold">
               <ImageBook url={tr?.product.thumbnail} />
               <div className="flex-1">{tr?.product.name}</div>
             </div>
@@ -208,6 +230,10 @@ export function DetailTransaction({ order, handleBackToList }: IDetailProps) {
             {formatCurrency(Number(order?.payment.amount))}đ
           </div>
         </div>
+      </div>
+
+      <div className="flex justify-end">
+        <Button onClick={handleUpdateOrder} variant="default" className="bg-red-500">Huỷ đơn hàng</Button>
       </div>
     </div>
   );

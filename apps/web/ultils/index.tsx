@@ -24,6 +24,8 @@ export function renderColorStatusPayment(status?: string) {
       return "bg-green-100 text-green-600";
     case EStatus.failed:
       return "bg-red-100 text-red-600";
+    case EStatus.cancelled:
+      return "bg-red-100 text-red-600";
     default:
       return "";
   }
@@ -37,6 +39,8 @@ export function formatStatusPayment(status?: string) {
       return "Hoàn thành";
     case EStatus.failed:
       return "Thất bại";
+    case EStatus.cancelled:
+      return "Đã huỷ";
     default:
       return "";
   }

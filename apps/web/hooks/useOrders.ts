@@ -5,6 +5,7 @@ import { CART_QUERY_KEY, ORDER_QUERY_KEY, PRODUCT_QUERY_KEY, REVIEW_QUERY_KEY } 
 import { ISignUpData, ISignUpResponse } from '@/lib/apis/interfaces';
 import { useCartStore } from '@/store/useCartStore';
 import { IProduct } from '@/hooks/useProduct';
+import { ICart } from '@/hooks/useCart';
 
 interface IOrderData {
   items: {
@@ -56,6 +57,12 @@ export interface Payment {
   deletedAt: any
 }
 
+export interface IUpdateOrder {
+  status: string;
+  note: string;
+  metadata: any
+}
+
 
 export function useOrders() {
 
@@ -82,8 +89,19 @@ export function useOrders() {
     ...options
   })
 
+  const updateOrder = useMutation<IOrderResponse, Error, { orderId?: string; data: Partial<IUpdateOrder> }>({
+    mutationFn: async ({ orderId, data }) => {
+      const response = await API_CLIENT.patch<IOrderResponse>(
+        ApiRoutes.orders.orderById(orderId),
+        data,
+      );
+      return response.data;
+    },
+  });
+
   return {
     ordersMutation,
-    getOrderById
+    getOrderById,
+    updateOrder
   };
 }

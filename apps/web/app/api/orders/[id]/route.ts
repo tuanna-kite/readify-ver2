@@ -11,9 +11,6 @@ export async function GET(
 ) {
   try {
     const { id } = params;
-
-    console.log("id--->", id);
-    
     if (!id) {
       throw new Error('Id is required');
     }
@@ -24,6 +21,22 @@ export async function GET(
     const API = await getServerAxios();
     const res = await API.get(ApiRoutes.orders.orderById(id));
     
+    return handleSuccessResponse(res.data);
+  } catch (error: unknown) {
+    return handleApiError(error);
+  }
+}
+
+export async function PATCH(
+  data: Request,
+  { params }: { params: { id: string } }
+) {
+  try {
+    const { id } = params;
+    const body = await data.json();
+    const API = await getServerAxios();
+    const res = await API.patch(ApiRoutes.orders.orderById(id), body);
+
     return handleSuccessResponse(res.data);
   } catch (error: unknown) {
     return handleApiError(error);

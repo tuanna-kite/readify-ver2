@@ -42,6 +42,7 @@ export enum EStatus {
   pending = 'PENDING',
   success = 'success',
   failed = 'failed',
+  cancelled = 'CANCELLED'
 }
 
 export function usePayment() {
