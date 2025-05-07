@@ -1,6 +1,7 @@
 import { Column, Entity, JoinColumn, OneToOne } from 'typeorm';
 import { EntityWithTimestamp } from '../../../common/entities/entity-with-timestamp.entity';
 import { Order } from 'src/checkouts/orders/entities/order.entity';
+import { EPaymentStatus } from '../constants/payment-status.enum';
 
 @Entity('payments')
 export class Payment extends EntityWithTimestamp {
@@ -32,7 +33,7 @@ export class Payment extends EntityWithTimestamp {
   @Column({ type: 'varchar', nullable: true })
   deeplinkMiniApp?: string;
 
-  @Column({ type: 'varchar', nullable: true })
+  @Column({ type: 'varchar', nullable: true, default: EPaymentStatus.PENDING })
   status?: string;
 
   @Column({ type: 'jsonb', nullable: true })

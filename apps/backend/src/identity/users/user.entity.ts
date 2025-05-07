@@ -6,6 +6,7 @@ import { EntityWithTimestamp } from '../../common/entities/entity-with-timestamp
 import { VerificationCode } from '../verifications/verification-code.entity';
 import { Review } from '../../interactions/reviews/entities/review.entity';
 import { EGender } from '../auth/enums/gender.enum';
+import { ReadProgress } from '../../interactions/read-progress/entities/read-progress.entity';
 
 @Entity('users')
 class User extends EntityWithTimestamp {
@@ -90,6 +91,9 @@ class User extends EntityWithTimestamp {
 
   @OneToMany(() => Review, (review) => review.user)
   reviews: Review[];
+
+  @OneToMany(() => ReadProgress, (readProgress) => readProgress.user)
+  readProgresses: ReadProgress[];
 }
 
 export default User;
