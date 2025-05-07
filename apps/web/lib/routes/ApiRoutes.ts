@@ -24,6 +24,7 @@ export class ApiRoutes {
     popular: "/products/popular",
     exclusive: "/products/exclusive",
     flashSale: "/products/on-sale",
+    read: (slug?: string) => `/products/${slug}/read`,
     productBySlug: (slug: string) => `/products/slug/${slug}`,
     searchTerm: (searchTerm: string) => `/products/search/${searchTerm}`,
   }

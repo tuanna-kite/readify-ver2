@@ -22,7 +22,7 @@ export const ActionBook = ({ content }: IActionProps) => {
 
   const router = useRouter();
   const handleClickRead = () => {
-    router.push(Routes.readBook);
+    router.push(`${Routes.readBook}?slug=${content?.slug}`);
   };
   const handleClickBuy = () => {
     if (!isAuthenticated) {

@@ -1,58 +1,50 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
-import { CarouselApi } from "@/components/ui/carousel";
+import React, { useRef, useState } from "react";
 import { Progress } from "@/components/ui/progress";
 import { ReactReader } from "react-reader";
 import type { Contents, Rendition } from "epubjs";
 
 interface ContentBookProps {
   location: string | number;
+  book?: any;
   setLocation: React.Dispatch<React.SetStateAction<string | number>>;
   toc: React.MutableRefObject<any>;
 }
 
-const ContentBook = (
-  {
-    location,
-    setLocation,
-    toc,
-  }: ContentBookProps) => {
-  const [api, setApi] = React.useState<CarouselApi>();
-  const [current, setCurrent] = React.useState(0);
-  const [count, setCount] = React.useState(0);
+const ContentBook = ({
+  location,
+  setLocation,
+  toc,
+  book,
+}: ContentBookProps) => {
   const [page, setPage] = useState<{ page: number; total: number } | null>(
     null,
   );
   const rendition = useRef<Rendition | undefined>(undefined);
+  const [totalLocations, setTotalLocations] = useState(0);
+  const [progress, setProgress] = useState(0);
 
-  const progress = useMemo(() => {
-    if (page) {
-      return (page?.page * 100) / page?.total;
-    }
-    return 0;
-  }, [page]);
+  console.log("page---", page);
+  console.log("location---", toc.current);
 
-  React.useEffect(() => {
-    if (!api) {
-      return;
-    }
-    setCount(api.scrollSnapList().length);
-    setCurrent(api.selectedScrollSnap() + 1);
-    api.on("select", () => {
-      setCurrent(api.selectedScrollSnap() + 1);
-    });
-  }, [api]);
   return (
     <div className="lg:mx-auto lg:w-[calc(100vw-300px)] w-full flex flex-col justify-between">
       <ReactReader
-        url="test.epub"
-        title="Alice in wonderland'"
+        url={book}
         location={location}
         showToc={false}
         tocChanged={(_toc) => (toc.current = _toc)}
         locationChanged={(loc: string) => {
           setLocation(loc);
+          if (totalLocations > 0) {
+            // Lấy phần trăm tiến độ từ book.locations
+            const percentage =
+              rendition.current?.book.locations.percentageFromCfi(loc);
+            if (percentage) {
+              setProgress(Math.round(percentage * 100));
+            }
+          }
           if (rendition.current && toc.current) {
             const { displayed, href } = rendition.current.location.start;
             setPage({
@@ -63,6 +55,12 @@ const ContentBook = (
         }}
         getRendition={(_rendition: Rendition) => {
           rendition.current = _rendition;
+          _rendition.book.ready.then(() => {
+            _rendition.book.locations.generate(1000).then(() => {
+              // @ts-ignore
+              setTotalLocations(_rendition.book.locations.total);
+            });
+          });
           _rendition.hooks.content.register((contents: Contents) => {
             // @ts-ignore - manager type is missing in epubjs Rendition
             _rendition.manager.container.style["scroll-behavior"] = "smooth";

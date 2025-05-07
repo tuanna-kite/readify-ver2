@@ -16,6 +16,10 @@ export interface ISeries {
   description: any
 }
 
+export interface IBook {
+  file: string;
+}
+
 export interface IProduct {
   id: string
   createdAt: string
@@ -153,6 +157,15 @@ export function useProducts() {
     ...options
   });
 
+  const readProduct = (id?: string, options?: Omit<UseQueryOptions<IBook, Error>, 'queryKey' | 'queryFn'>) => useQuery({
+    queryKey: [PRODUCT_QUERY_KEY.products, id],
+    queryFn: async () => {
+      const response = await API_CLIENT.get<IBook>(ApiRoutes.products.read(id));
+      return response.data;
+    },
+    ...options
+  });
+
   const getFlashSale = ( options?: Omit<UseQueryOptions<IProduct[], Error>, 'queryKey' | 'queryFn'>) => useQuery({
     queryKey: [PRODUCT_QUERY_KEY.flashSale],
     queryFn: async () => {
@@ -173,6 +186,7 @@ export function useProducts() {
     getProductBySlug,
     getAllProducts,
     getFlashSale,
-    searchProduct
+    searchProduct,
+    readProduct
   };
 }

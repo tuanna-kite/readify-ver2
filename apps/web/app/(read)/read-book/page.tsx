@@ -28,17 +28,40 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs";
-import { useRouter } from 'next/navigation';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import type { NavItem } from 'epubjs';
+import { useProducts } from '@/hooks/useProduct';
+import WakaUpgradeModal from '@/components/common/WakaUpgradeModal';
 
 const ReadBook = () => {
   const router = useRouter();
   const [openDrawer, setOpenDrawer] = React.useState(false);
   const [location, setLocation] = useState<string | number>(0);
   const toc = useRef<NavItem[]>([])
+  const [openWakaModal, setOpenWakaModal] = useState(false);
+
+  const searchParams = useSearchParams()
+  const slug = searchParams.get('slug') || '';
+  const indexOpen = [0,1,2];
+
+
+  const {data: detailBook} = useProducts().getProductBySlug(slug);
+  const {data: book} = useProducts().readProduct(detailBook?.id, {
+    enabled: !!detailBook
+  })
 
   const handleOpenDrawer = () => {
     setOpenDrawer(true);
+  }
+
+  const handleOpenHref = (item: any, index: number) => {
+    if (indexOpen.includes(index)) {
+      setLocation(item.href);
+      setOpenDrawer(false);
+    } else {
+      setOpenDrawer(false);
+      setOpenWakaModal(true);
+    }
   }
 
     return (
@@ -47,7 +70,7 @@ const ReadBook = () => {
               <div className="p-2 cursor-pointer" onClick={() => router.back()}>
                 <ArrowLeft2 color="#27272A" size={24} />
               </div>
-              <div className="text-lg font-semibold">Mười năm tuổi hai mươi</div>
+              <div className="text-lg font-semibold">{detailBook?.name}</div>
               <div className="flex items-center gap-1">
                 <div onClick={handleOpenDrawer} className="p-2 cursor-pointer">
                   <TableDocument size={24} color="#27272A" />
@@ -61,8 +84,9 @@ const ReadBook = () => {
               </div>
             </div>
             <div className="flex h-[calc(100vh-72px)]">
-              <NavbarBook />
+              <NavbarBook content={detailBook}/>
               <ContentBook
+                book={book?.file}
                 location={location}
                 setLocation={setLocation}
                 toc={toc}
@@ -84,21 +108,16 @@ const ReadBook = () => {
                   </TabsList>
                   <TabsContent value="account" className="h-full">
                     <div className="pt-4 flex flex-col gap-1 h-full overflow-scroll">
-                      <div className="p-2 cursor-pointer">
-                        <div className="text-base font-light">Lời mở đầu</div>
-                        <div className="text-sm text-text-secondary">Miễn phí</div>
-                      </div>
-                      <div className="p-2 cursor-pointer">
-                        <div className="text-base font-light">Chương I: Đại học</div>
-                        <div className="text-sm text-text-secondary">Miễn phí</div>
-                      </div>
-                      {toc?.current?.map((item) => (
+                      {toc?.current?.map((item, index) => (
                         <div className="p-2 cursor-pointer">
                           <div className="text-base font-light" onClick={() => {
-                            setLocation(item.href);
-                            setOpenDrawer(false);
+                            handleOpenHref(item, index)
                           }}>{item?.label}</div>
-                          <Lock1 color="#E7000B" size={20}/>
+                          {
+                            !indexOpen.includes(index) && (
+                              <Lock1 color="#E7000B" size={20}/>
+                            )
+                          }
                         </div>
                       ))}
                     </div>
@@ -108,6 +127,7 @@ const ReadBook = () => {
               </SheetHeader>
             </SheetContent>
           </Sheet>
+          <WakaUpgradeModal open={openWakaModal} onClose={() => setOpenWakaModal(false)} thumbnail={detailBook?.thumbnail || "/images/books/book2.jpeg"} />
         </div>
     )
 }
