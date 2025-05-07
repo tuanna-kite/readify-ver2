@@ -11,7 +11,7 @@ import {
 import { PaymentService } from '../payment.service';
 import { EPaymentProvider } from '../constants/payment-method.enum';
 import { JwtAuthGuard } from '../../../identity/auth/guards/jwt-auth.guard';
-import { ApiBearerAuth } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiBody, ApiParam } from '@nestjs/swagger';
 import { IRequestWithUser } from '../../../identity/auth/interfaces/request-with-user.interface';
 import { IPaginationResult } from '../../../common/interfaces/pagination-result.interface';
 import { Payment } from '../entities/payment.entity';
@@ -22,8 +22,17 @@ export class PaymentController {
   constructor(private readonly paymentService: PaymentService) {}
 
   @Post(':provider/ipn')
+  @ApiParam({
+    name: 'provider',
+    enum: EPaymentProvider,
+    description: 'Payment provider',
+  })
+  @ApiBody({
+    description: 'IPN data',
+    type: 'object',
+  })
   async handleIpn(
-    @Param() provider: EPaymentProvider,
+    @Param('provider') provider: EPaymentProvider,
     @Body() body: any,
   ): Promise<any> {
     return this.paymentService.handleIpn(provider, body);
