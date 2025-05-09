@@ -24,6 +24,7 @@ import { Response } from 'express';
 import { IAuthToken } from './interfaces/auth-tokens.interface';
 import User from '../users/user.entity';
 import { SendEmailVerificationDto } from './dto/send-email-verification.dto';
+import { SingInWithFirebaseDto } from './dto/sign-in-with-firebase.dto';
 
 @Controller('auth')
 export class AuthController {
@@ -36,6 +37,36 @@ export class AuthController {
   // ============================================================
   // Authentication Routes
   // ============================================================
+
+  @Post('firebase')
+  @ApiOperation({
+    summary: 'Firebase Authentication',
+    description: 'Authenticates a user using Firebase credentials.',
+  })
+  @ApiBody({
+    type: SingInWithFirebaseDto,
+    description: 'Firebase authentication credentials',
+  })
+  @ApiOkResponse({
+    description: 'User successfully authenticated with Firebase',
+    schema: {
+      example: {
+        accessToken: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
+        refreshToken: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
+      },
+    },
+  })
+  @ApiUnauthorizedResponse({
+    description: 'Invalid Firebase credentials or authentication failed',
+  })
+  @ApiBadRequestResponse({
+    description: 'Malformed request payload',
+  })
+  public signInWithFirebase(
+    @Body() singInDto: SingInWithFirebaseDto,
+  ): Promise<IAuthToken> {
+    return this.authService.signInWithFirebase(singInDto);
+  }
 
   /**
    * Authenticates a user with email and password.

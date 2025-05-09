@@ -30,6 +30,7 @@ import { InteractionModule } from './interactions/interaction.module';
 import { APP_INTERCEPTOR } from '@nestjs/core';
 import UploadConfig from './configs/upload.config';
 import MomoConfig from './configs/momo.config';
+import firebaseConfig from './configs/firebase.config';
 
 const ENV = process.env.NODE_ENV;
 
@@ -45,6 +46,7 @@ const ENV = process.env.NODE_ENV;
         HttpConfig,
         UploadConfig,
         MomoConfig,
+        firebaseConfig,
       ],
       validationSchema: environmentValidation,
     }),

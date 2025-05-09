@@ -31,6 +31,16 @@ export class ReadProgressService extends BaseEntityService<
     return this.repository.upsertOne(data);
   }
 
+  async getReadProgressByProductId(
+    productId: string,
+    userId: string,
+  ): Promise<ReadProgress | null> {
+    return this.repository.findOneBy({
+        productId,
+        userId,
+    });
+  }
+
   protected createSearchOptions(
     searchTerm: string,
   ): FindManyOptions<ReadProgress> {

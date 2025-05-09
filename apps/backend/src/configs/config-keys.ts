@@ -8,4 +8,5 @@ export enum EConfigKeys {
   Http = 'Http',
   Upload = 'Upload',
   Momo = 'Momo',
+  Firebase = 'Firebase',
 }
