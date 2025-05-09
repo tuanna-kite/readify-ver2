@@ -10,6 +10,7 @@ import {
   Controller,
   Get,
   HttpStatus,
+  Param,
   Post,
   Req,
   UseGuards,
@@ -103,5 +104,25 @@ export class ReadProgressController {
   ) {
     createReadProgress.userId = req.user.id;
     return await this.readProgressService.upsertOne(createReadProgress);
+  }
+
+  /**
+   * Retrieves read progress by product ID
+   * @param productId - Product ID
+   * @param req - Request object
+   * @returns The read progress entity
+   */
+  @Get(':productId')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Get read progress by product ID' })
+  async getReadProgressByProductId(
+    @Param('productId') productId: string,
+    @Req() req: IRequestWithUser,
+  ): Promise<ReadProgress | null> {
+    return await this.readProgressService.getReadProgressByProductId(
+      productId,
+      req.user.id,
+    );
   }
 }

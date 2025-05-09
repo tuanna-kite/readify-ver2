@@ -9,6 +9,7 @@ import { EmailVerificationProvider } from './email-verification.provider';
 import { IAuthToken } from '../interfaces/auth-tokens.interface';
 import { Response } from 'express';
 import { SendEmailVerificationDto } from '../dto/send-email-verification.dto';
+import { SingInWithFirebaseDto } from '../dto/sign-in-with-firebase.dto';
 
 @Injectable()
 export class AuthService {
@@ -18,6 +19,12 @@ export class AuthService {
     private readonly signUpProvider: SignUpProvider,
     private readonly emailVerificationProvider: EmailVerificationProvider,
   ) {}
+
+  public signInWithFirebase(
+    signInDto: SingInWithFirebaseDto,
+  ): Promise<IAuthToken> {
+    return this.signInProvider.signInWithFirebase(signInDto);
+  }
 
   public signIn(signInDto: SignInDto) {
     return this.signInProvider.signIn(signInDto);
