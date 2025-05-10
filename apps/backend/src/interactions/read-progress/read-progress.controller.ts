@@ -11,7 +11,7 @@ import {
   Get,
   HttpStatus,
   Param,
-  Post,
+  Post, Query,
   Req,
   UseGuards,
 } from '@nestjs/common';
