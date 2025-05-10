@@ -36,9 +36,13 @@ export class ReadProgressService extends BaseEntityService<
     userId: string,
   ): Promise<ReadProgress | null> {
     return this.repository.findOneBy({
-        productId,
-        userId,
+      productId,
+      userId,
     });
+  }
+
+  protected getRelations(): string[] {
+    return ['product'];
   }
 
   protected createSearchOptions(

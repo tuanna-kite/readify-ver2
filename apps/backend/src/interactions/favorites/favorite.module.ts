@@ -8,19 +8,17 @@ import { FavoriteController } from './favorite.controller';
 import { FavoriteService } from './services/favorite.service';
 import { Favorite } from './entities/favorite.entity';
 import { FavoriteRepository } from './repositories/favorite.repository';
+import { ProductsModule } from '../../catalogs/products/products.module';
 
 @Module({
   imports: [
     JwtModule.registerAsync(JwtConfig.asProvider()),
     UsersModule,
     TypeOrmModule.forFeature([Favorite]),
+    ProductsModule,
   ],
   controllers: [FavoriteController],
-  providers: [
-    FavoriteService,
-    FavoriteRepository,
-    PaginationService,
-  ],
+  providers: [FavoriteService, FavoriteRepository, PaginationService],
   exports: [FavoriteService],
 })
 export class FavoriteModule {}
