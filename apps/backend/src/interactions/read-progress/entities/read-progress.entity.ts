@@ -24,6 +24,9 @@ export class ReadProgress extends EntityWithTimestamp {
   @Column({ type: 'varchar', default: EReadProgressStatus.IN_PROGRESS })
   status: EReadProgressStatus;
 
+  @Column({ type: 'json', nullable: true })
+  metadata: Record<string, any>;
+
   @ManyToOne(() => User, (user) => user.readProgresses)
   @JoinColumn()
   user?: User;
