@@ -5,6 +5,8 @@ import toast from 'react-hot-toast';
 import { ELabel, IDataWithPagination, IRequestParams } from '@/lib/apis/interfaces';
 import { CATEGORY_QUERY_KEY, PRODUCT_QUERY_KEY } from '@/lib/apis/utils/query-key';
 import { IAuthor } from '@/hooks/useAuthors';
+import { IOrderResponse } from '@/hooks/useOrders';
+import { IFavorites, IReadData } from '@/hooks/useReadProgress';
 
 export interface ISeries {
   id: string
@@ -175,6 +177,24 @@ export function useProducts() {
     ...options
   });
 
+  const favoriteMutation = useMutation<IOrderResponse, Error, Partial<IFavorites>>({
+    mutationFn: async (data) => {
+      const response = await API_CLIENT.post<IOrderResponse>(
+        ApiRoutes.products.favorite,
+        data,
+      );
+      return response.data;
+    }
+  });
+
+  const getFavorite = (params: IRequestProduct, options?: Omit<UseQueryOptions<IDataWithPagination<IProduct[]>, Error>, 'queryKey' | 'queryFn'>) => useQuery({
+    queryKey: [PRODUCT_QUERY_KEY.flashSale],
+    queryFn: async () => {
+      const response = await API_CLIENT.get<IDataWithPagination<IProduct[]>>(ApiRoutes.products.favoritePaginate);
+      return response.data;
+    },
+    ...options
+  })
   return {
     getProducts,
     getRecommended,
@@ -187,6 +207,8 @@ export function useProducts() {
     getAllProducts,
     getFlashSale,
     searchProduct,
-    readProduct
+    readProduct,
+    getFavorite,
+    favoriteMutation
   };
 }

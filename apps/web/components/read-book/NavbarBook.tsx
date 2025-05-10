@@ -6,7 +6,7 @@ import { formatCurrency } from '@/ultils';
 
 const NavbarBook = ({content}: {content?: IProduct}) => {
   return (
-    <div className="hidden lg:block w-[300px] p-6 bg-zinc-100 h-full">
+    <div className="hidden w-[300px] p-6 bg-zinc-100 h-full lg:flex flex-col">
       <div className="flex items-center gap-3">
         <Image
          className="rounded-lg"
@@ -18,7 +18,16 @@ const NavbarBook = ({content}: {content?: IProduct}) => {
       </div>
       <div className="my-8 h-[1px] w-full bg-zinc-200"></div>
       <Button className="w-full">{formatCurrency(content?.price)}đ</Button>
-      <div className="my-8 text-base text-justify">
+      <div 
+        className="mt-8 text-base text-justify overflow-hidden flex-1 pb-20"
+        style={{
+          display: '-webkit-box',
+          WebkitLineClamp: 'unset',
+          WebkitBoxOrient: 'vertical',
+          textOverflow: 'ellipsis',
+          overflow: 'hidden'
+        }}
+      >
         {content?.description}
       </div>
     </div>

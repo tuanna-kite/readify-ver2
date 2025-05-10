@@ -1,5 +1,7 @@
 'use client'
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { IProduct, useProducts } from '@/hooks/useProduct';
+import { useReadProgress } from '@/hooks/useReadProgress';
 
 const tabs = [
   { id: 'reading', label: 'Đang đọc' },
@@ -14,6 +16,41 @@ const books = [
 ];
 export default function TabLibrary() {
   const [activeTab, setActiveTab] = useState('reading');
+  const [listBook, setListBook] = useState<IProduct[]>([]);
+  const [params, setParams] = useState({
+    page: 1,
+    limit: 12,
+  })
+
+  const {refetch: favoritesRefetch} = useProducts().getFavorite(params, {
+    enabled: false
+  });
+
+  const {refetch: readingRefetch} = useReadProgress().getRead(params, {
+    enabled: false
+  })
+
+  useEffect(() => {
+    switch (activeTab) {
+      case 'reading':
+        // Fetch reading books
+        readingRefetch().then((res) => setListBook(res?.data?.items ?? []))
+
+        break;
+      case 'purchased':
+        // Fetch purchased books
+        break;
+      case 'favorites':
+        // Fetch favorite books
+        favoritesRefetch().then((res) => setListBook(res.data?.items ?? []))
+        break;
+      default:
+        favoritesRefetch().then((res) => setListBook(res.data?.items ?? []))
+        break;
+    }
+  }, [activeTab]);
+
+  console.log("listBook---", listBook);
 
   return (
     <div className="">

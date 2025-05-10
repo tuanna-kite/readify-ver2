@@ -10,6 +10,7 @@ import { useReview } from '@/hooks/useReview';
 import About from '@/components/home/products/detail/About';
 import Feedback from '@/components/home/products/detail/Feedback';
 import Favorite from '@/components/home/products/detail/Favorite';
+import { useOpenDialogStore } from '@/store/useOpenDialog';
 
 function DetailProduct() {
   const params = useParams();
