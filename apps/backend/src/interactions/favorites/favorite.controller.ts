@@ -11,6 +11,7 @@ import {
   Get,
   HttpStatus,
   Post,
+  Query,
   Req,
   UseGuards,
 } from '@nestjs/common';
@@ -98,8 +99,8 @@ export class FavoriteController {
     },
   })
   async paginate(
-    paginationOptions: PaginationOptionsDto,
-    filter: FilterFavoriteDto,
+    @Query() paginationOptions: PaginationOptionsDto,
+    @Query() filter: FilterFavoriteDto,
   ): Promise<IPaginationResult<Favorite>> {
     const { page = 1, limit = 10 } = paginationOptions;
     return this.favoriteService.paginate({ page, limit }, filter);

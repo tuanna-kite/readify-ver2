@@ -63,8 +63,8 @@ export class ReadProgressController {
     },
   })
   async paginate(
-    paginationOptions: PaginationOptionsDto,
-    filter: FilterReadProgressDto,
+    @Query() paginationOptions: PaginationOptionsDto,
+    @Query() filter: FilterReadProgressDto,
   ): Promise<IPaginationResult<ReadProgress>> {
     const { page = 1, limit = 10 } = paginationOptions;
     return this.readProgressService.paginate({ page, limit }, filter);
