@@ -11,6 +11,7 @@ import {
   HttpCode,
   HttpStatus,
   BadRequestException,
+  Req,
 } from '@nestjs/common';
 import {
   ApiTags,
@@ -31,6 +32,7 @@ import { IPaginationResult } from '../../common/interfaces/pagination-result.int
 import { UpdateProductDto } from './dto/update-product.dto';
 import { EProductLabel } from './enums/product-label.enum';
 import { ESortOrder } from '../../common/enums/sort-order.enum';
+import { IRequestWithUser } from '../../identity/auth/interfaces/request-with-user.interface';
 
 /**
  * Controller responsible for handling product-related endpoints
@@ -312,7 +314,7 @@ export class ProductsController {
     @Query() filterDto: FilterProductDto,
   ): Promise<IPaginationResult<Product>> {
     // TODO: productsService.getNewReleases
-    filterDto.sortBy ='createdAt';
+    filterDto.sortBy = 'createdAt';
     filterDto.sortOrder = ESortOrder.DESC;
     const { page = 1, limit = 10 } = paginationDto;
     return this.productsService.paginate({ page, limit }, filterDto);
@@ -474,6 +476,40 @@ export class ProductsController {
   })
   async findContentProduct(@Param('id') id: string): Promise<Product | null> {
     return this.productsService.readContentEbook(id);
+  }
+
+  /**
+   * Retrieves a product by its slug
+   *
+   * @param slug - Product slug
+   * @returns The requested product
+   */
+  @Get('id/check-buyer')
+  @ApiOperation({
+    summary: 'Check if user is a buyer of the product',
+    description: 'Checks if the user is a buyer of the product by its ID.',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'Product ID (UUID)',
+    type: String,
+  })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    description: 'The product details',
+    type: Product,
+  })
+  @ApiResponse({
+    status: HttpStatus.NOT_FOUND,
+    description: 'Product not found',
+  })
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  checkBuyer(
+    @Param('id') id: string,
+    @Req() req: IRequestWithUser,
+  ): Promise<boolean | null> {
+    return this.productsService.checkBuyer(id, req.user.id);
   }
 
   /**

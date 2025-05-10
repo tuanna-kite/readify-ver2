@@ -2,6 +2,7 @@ import { Column, Entity, Index, JoinColumn, ManyToOne } from 'typeorm';
 import { EntityWithTimestamp } from '../../../common/entities/entity-with-timestamp.entity';
 import User from '../../../identity/users/user.entity';
 import { EReadProgressStatus } from '../enums/read-progress.status.enum';
+import { Product } from '../../../catalogs/products/entities/product.entity';
 
 @Entity('read_progress')
 @Index(['userId', 'productId'], { unique: true })
@@ -30,4 +31,8 @@ export class ReadProgress extends EntityWithTimestamp {
   @ManyToOne(() => User, (user) => user.readProgresses)
   @JoinColumn()
   user?: User;
+
+  @ManyToOne(() => Product)
+  @JoinColumn()
+  product?: Product;
 }

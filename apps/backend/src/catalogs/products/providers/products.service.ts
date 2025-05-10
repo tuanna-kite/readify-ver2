@@ -244,4 +244,9 @@ export class ProductsService extends BaseCatalogService<
     const product = await this.findById(id);
     return this.repository.readContentEbook(product.id);
   }
+
+  async checkBuyer(id: string, userId: string): Promise<boolean | null> {
+    const product = await this.findById(id);
+    return this.repository.checkBuyer(product.id, userId);
+  }
 }
