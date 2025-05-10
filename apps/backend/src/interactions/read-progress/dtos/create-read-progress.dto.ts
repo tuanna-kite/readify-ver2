@@ -1,5 +1,14 @@
 import { ApiHideProperty, ApiProperty } from '@nestjs/swagger';
-import { IsEnum, IsIn, IsInt, IsNotEmpty, IsOptional, IsPositive, IsString } from 'class-validator';
+import {
+  IsEnum,
+  IsIn,
+  IsInt,
+  IsNotEmpty,
+  IsObject,
+  IsOptional,
+  IsPositive,
+  IsString,
+} from 'class-validator';
 import { EReadProgressStatus } from '../enums/read-progress.status.enum';
 
 /**
@@ -66,4 +75,16 @@ export class CreateReadProgressDto {
   @IsOptional()
   @IsEnum(EReadProgressStatus)
   status?: EReadProgressStatus;
+
+  /**
+   * Metadata related to the read progress.
+   */
+  @ApiProperty({
+    description: 'Metadata related to the read progress',
+    example: { notes: 'Interesting chapter!' },
+    required: false,
+  })
+  @IsObject()
+  @IsOptional()
+  metadata?: Record<string, any>;
 }
