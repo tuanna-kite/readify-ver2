@@ -8,7 +8,7 @@ import {
 } from '@nestjs/common';
 import User from '../user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
-import { In, Repository } from 'typeorm';
+import { FindOptionsWhere, In, Repository } from 'typeorm';
 import { HashingProvider } from '../../auth/providers/hashing.provider';
 import { CreateUserDto } from '../dto/create-user.dto';
 import { EmailQueueService } from '../../../common/modules/email/queue/email-queue.service';
@@ -29,6 +29,10 @@ export class UsersService {
     private readonly hashingProvider: HashingProvider,
     private readonly emailQueueService: EmailQueueService,
   ) {}
+
+  async findOneBy(where: FindOptionsWhere<User>): Promise<User | null> {
+    return this.usersRepository.findOne({ where });
+  }
 
   /**
    * Finds a user by ID.

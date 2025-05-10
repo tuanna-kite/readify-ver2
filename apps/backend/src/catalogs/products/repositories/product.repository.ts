@@ -6,6 +6,7 @@ import { PaginationService } from '../../../common/services/pagination.service';
 import { CatalogRepository } from '../../core/repositories/catalog.repository';
 import { OrderItem } from '../../../checkouts/orders/entities/order-item.entity';
 import { EOrderItemType } from '../../../checkouts/orders/enums/order-item.type.enum';
+import { EOrderStatus } from '../../../checkouts/orders/enums/order-status.enum';
 
 @Injectable()
 export class ProductRepository extends CatalogRepository<Product> {
@@ -86,7 +87,7 @@ export class ProductRepository extends CatalogRepository<Product> {
       where: {
         referenceId: productId,
         type: EOrderItemType.PRODUCT,
-        order: { userId: buyerId },
+        order: { userId: buyerId, status: EOrderStatus.COMPLETED },
       },
     });
     return !!orderItem;

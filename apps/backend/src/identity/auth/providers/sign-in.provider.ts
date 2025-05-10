@@ -50,7 +50,9 @@ export class SignInProvider {
     if (!decoded.email) {
       throw new UnauthorizedException('Firebase token does not contain email');
     }
-    const user = await this.usersService.findOneByEmail(decoded.email);
+    const user = await this.usersService.findOneBy({
+      email: decoded.email,
+    });
     if (!user) {
       const parts = (decoded.name as string).trim().split(/\s+/);
       const firstName = parts.pop();
