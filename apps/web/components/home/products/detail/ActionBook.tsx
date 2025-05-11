@@ -12,9 +12,10 @@ import { useOpenDialogStore } from "@/store/useOpenDialog";
 
 interface IActionProps {
   content?: IProduct;
+  checkBuy?: boolean;
 }
 
-export const ActionBook = ({ content }: IActionProps) => {
+export const ActionBook = ({ content, checkBuy }: IActionProps) => {
   const { pushToCart } = useCartStore();
   const { cartMutation } = useCart();
   const { isAuthenticated } = useAuthStore();
@@ -122,25 +123,29 @@ export const ActionBook = ({ content }: IActionProps) => {
           <Share size="32" color="#71717B" />
         </Button>
       </div>
-      <div className="flex gap-4">
-        <Button
-          onClick={handleClickAddCart}
-          variant="outline"
-          className="flex items-center justify-center gap-2 rounded-lg border-primary-light hover:border-primary-light flex-1"
-        >
-          <BagHappy size="24" color="#D2A96E" />
-          <div className="font-semibold text-primary text-base">
-            Thêm vào giỏ hàng
+      {
+        !checkBuy && (
+          <div className="flex gap-4">
+            <Button
+              onClick={handleClickAddCart}
+              variant="outline"
+              className="flex items-center justify-center gap-2 rounded-lg border-primary-light hover:border-primary-light flex-1"
+            >
+              <BagHappy size="24" color="#D2A96E" />
+              <div className="font-semibold text-primary text-base">
+                Thêm vào giỏ hàng
+              </div>
+            </Button>
+            <Button
+              onClick={handleClickBuy}
+              variant="outline"
+              className="text-base font-semibold text-white hover:bg-primary-700 flex items-center justify-center gap-2 rounded-lg bg-primary hover:border-primary-light flex-1"
+            >
+              Mua ngay
+            </Button>
           </div>
-        </Button>
-        <Button
-          onClick={handleClickBuy}
-          variant="outline"
-          className="text-base font-semibold text-white hover:bg-primary-700 flex items-center justify-center gap-2 rounded-lg bg-primary hover:border-primary-light flex-1"
-        >
-          Mua ngay
-        </Button>
-      </div>
+        )
+      }
     </div>
   );
 };

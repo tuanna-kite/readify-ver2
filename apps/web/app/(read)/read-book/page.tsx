@@ -23,6 +23,7 @@ import type { NavItem } from "epubjs";
 import { useProducts } from "@/hooks/useProduct";
 import WakaUpgradeModal from "@/components/common/WakaUpgradeModal";
 import { useReadProgress } from '@/hooks/useReadProgress';
+import { Routes } from '@/lib/routes/routes';
 
 const ReadBook = () => {
   const router = useRouter();
@@ -30,7 +31,6 @@ const ReadBook = () => {
   const [location, setLocation] = useState<string | number>(0);
   const toc = useRef<NavItem[]>([]);
   const [openWakaModal, setOpenWakaModal] = useState(false);
-
   const searchParams = useSearchParams();
   const slug = searchParams.get("slug") || "";
   const indexOpen = [0, 1, 2];
@@ -43,6 +43,10 @@ const ReadBook = () => {
   const {data: readBook} = useReadProgress().getReadById(detailBook?.id, {
     enabled: !!detailBook?.id
   })
+
+  const handleNavigateToDetail = () => {
+    router.push(Routes.detailSlug(detailBook?.slug as any));
+  }
 
   const handleOpenDrawer = () => {
     setOpenDrawer(true);
@@ -117,7 +121,7 @@ const ReadBook = () => {
               <TabsContent value="account" className="h-full">
                 <div className="pt-4 flex flex-col gap-1 h-full overflow-scroll">
                   {toc?.current?.map((item, index) => (
-                    <div className="p-2 cursor-pointer">
+                    <div className="p-2 cursor-pointer flex flex-row-reverse justify-end items-center gap-2">
                       <div
                         className="text-base font-light"
                         onClick={() => {
@@ -139,6 +143,7 @@ const ReadBook = () => {
       </Sheet>
       <WakaUpgradeModal
         open={openWakaModal}
+        handleNavigateToDetail={handleNavigateToDetail}
         onClose={() => setOpenWakaModal(false)}
         thumbnail={detailBook?.thumbnail || "/images/books/book2.jpeg"}
       />
