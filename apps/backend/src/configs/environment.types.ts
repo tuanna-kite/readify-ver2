@@ -57,4 +57,10 @@ export type EnvironmentConfig = NodeJS.ProcessEnv & {
   MOMO_ACCESS_KEY: string;
   MOMO_SECRET_KEY: string;
   MOMO_EXPIRE_TIME: number;
+
+  // Firebase Config
+  FIREBASE_PROJECT_ID: string;
+  FIREBASE_CLIENT_EMAIL: string;
+  FIREBASE_PRIVATE_KEY: string;
+
 };

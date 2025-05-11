@@ -11,6 +11,7 @@ import {
   Get,
   HttpStatus,
   Post,
+  Query,
   Req,
   UseGuards,
 } from '@nestjs/common';
@@ -22,11 +23,17 @@ import { FilterFavoriteDto } from './dtos/filter-favorite.dto';
 import { IPaginationResult } from '../../common/interfaces/pagination-result.interface';
 import { IRequestWithUser } from '../../identity/auth/interfaces/request-with-user.interface';
 import { Favorite } from './entities/favorite.entity';
+import { ProductsService } from '../../catalogs/products/providers/products.service';
+import { ECartItemType } from '../carts/enums/cart-item.type.enum';
+import { EFavoriteType } from './enums/favorite.type.enum';
 
 @ApiTags('Favorites')
 @Controller('favorites')
 export class FavoriteController {
-  constructor(private readonly favoriteService: FavoriteService) {}
+  constructor(
+    private readonly favoriteService: FavoriteService,
+    private readonly productsService: ProductsService,
+  ) {}
 
   /**
    * Creates a new favorite
@@ -98,10 +105,34 @@ export class FavoriteController {
     },
   })
   async paginate(
-    paginationOptions: PaginationOptionsDto,
-    filter: FilterFavoriteDto,
+    @Query() paginationOptions: PaginationOptionsDto,
+    @Query() filter: FilterFavoriteDto,
   ): Promise<IPaginationResult<Favorite>> {
     const { page = 1, limit = 10 } = paginationOptions;
-    return this.favoriteService.paginate({ page, limit }, filter);
+    const { items, meta, links } = await this.favoriteService.paginate(
+      { page, limit },
+      filter,
+    );
+    const productIds = items
+      .filter((item) => item.type === EFavoriteType.PRODUCT)
+      .map((item) => item.referenceId);
+    const products = await this.productsService.findByIds(productIds);
+    const productMap = new Map(
+      products.map((product) => [product.id, product]),
+    );
+    const data = items.map((item) => {
+      if (item.type === EFavoriteType.PRODUCT) {
+        return {
+          ...item,
+          product: productMap.get(item.referenceId),
+        };
+      }
+      return item;
+    });
+    return {
+      items: data,
+      meta,
+      links,
+    };
   }
 }

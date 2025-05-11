@@ -28,7 +28,10 @@ export class ReviewService extends BaseEntityService<
     return this.repository.update(id, data);
   }
 
-  async aggregateReview(referenceId: string, type: EReviewType): Promise<{
+  async aggregateReview(
+    referenceId: string,
+    type: EReviewType,
+  ): Promise<{
     1: number;
     2: number;
     3: number;
@@ -38,6 +41,27 @@ export class ReviewService extends BaseEntityService<
     total: number;
   }> {
     return this.repository.aggregateReview(referenceId, type);
+  }
+
+  /**
+   * Helper function to create find options from filter DTO
+   */
+  protected override customizeFilterOptions(
+    options: FindManyOptions<Review>,
+    filterDto: FilterReviewDto,
+  ): FindManyOptions<Review> {
+    const where = options.where as FindOptionsWhere<Review>;
+
+    if (filterDto.referenceId && filterDto.type) {
+      where.referenceId = filterDto.referenceId;
+      where.type = filterDto.type;
+    }
+
+    return options;
+  }
+
+  protected getRelations(): string[] {
+    return ['user'];
   }
 
   protected createSearchOptions(searchTerm: string): FindManyOptions<Review> {

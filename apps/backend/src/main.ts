@@ -11,10 +11,23 @@ import { join } from 'path';
 import { ConfigService } from '@nestjs/config';
 import { EConfigKeys } from './configs/config-keys';
 import * as express from 'express';
+import * as firebase from 'firebase-admin';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const configService = app.get(ConfigService);
+
+  firebase.initializeApp({
+    credential: firebase.credential.cert({
+      projectId: configService.get<string>(`${EConfigKeys.Firebase}.projectId`),
+      clientEmail: configService.get<string>(
+        `${EConfigKeys.Firebase}.clientEmail`,
+      ),
+      privateKey: configService.get<string>(
+        `${EConfigKeys.Firebase}.privateKey`,
+      ),
+    }),
+  });
 
   const logger = app.get(PinoLoggerService);
   app.useLogger(logger);

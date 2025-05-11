@@ -14,6 +14,9 @@ import { IAuthToken } from '../interfaces/auth-tokens.interface';
 import { EmailQueueService } from '../../../common/modules/email/queue/email-queue.service';
 import User from '../../users/user.entity';
 import { EmailVerificationProvider } from './email-verification.provider';
+import { SingInWithFirebaseDto } from '../dto/sign-in-with-firebase.dto';
+import { App, getApp } from 'firebase-admin/app';
+import * as firebase from 'firebase-admin';
 
 @Injectable()
 export class SignInProvider {
@@ -25,6 +28,47 @@ export class SignInProvider {
     private readonly emailQueueService: EmailQueueService,
     private readonly emailVerificationProvider: EmailVerificationProvider,
   ) {}
+
+  public async signInWithFirebase(
+    signInDto: SingInWithFirebaseDto,
+  ): Promise<IAuthToken> {
+    const { idToken } = signInDto;
+    const otherApp: App = getApp();
+    const decoded: firebase.auth.DecodedIdToken = await firebase
+      .auth(otherApp)
+      .verifyIdToken(idToken);
+    if (!decoded) {
+      throw new UnauthorizedException('Invalid Firebase token');
+    }
+    if (!decoded.email) {
+      const user = await firebase.auth(otherApp).getUser(decoded.uid);
+      decoded.email =
+        user.email ??
+        user.providerData[0].email ??
+        decoded.uid + '@firebase.com';
+    }
+    if (!decoded.email) {
+      throw new UnauthorizedException('Firebase token does not contain email');
+    }
+    const user = await this.usersService.findOneBy({
+      email: decoded.email,
+    });
+    if (!user) {
+      const parts = (decoded.name as string).trim().split(/\s+/);
+      const firstName = parts.pop();
+      const lastName = parts.join(' ');
+      const newUser = await this.usersService.createUser({
+        email: decoded.email,
+        firstName: firstName || '',
+        lastName: lastName,
+        password: `no-password-${decoded.uid}`,
+      });
+      await this.usersService.verifyEmail(newUser.id, newUser.email);
+      return this.generateTokensProvider.generateTokens(newUser);
+    }
+
+    return this.generateTokensProvider.generateTokens(user);
+  }
 
   /**
    * Handles user authentication by verifying email and password.
