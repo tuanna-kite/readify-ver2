@@ -10,6 +10,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAuthContext } from '@/context/AuthProvider';
 import { useUsers } from '@/hooks/useUsers';
+import { useAuthStore } from '@/store/useAuthStore';
 
 const InformationSchema = z.object({
   name: z.string().min(1, { message: 'Tên không được để trống' }),
@@ -24,7 +25,8 @@ const InformationSchema = z.object({
 
 export default function TabInformation() {
   const { user, isAuthenticated, signOut } = useAuthContext();
-  const [avatar, setAvatar] = useState<string | null>('/images/avatar-author.png');
+  const {setUser} = useAuthStore();
+  const [avatar, setAvatar] = useState<string | null>(user?.avatarUrl);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const {
     register, setValue,
@@ -43,11 +45,25 @@ export default function TabInformation() {
     },
   });
 
+  const {changeAvatarMutation} = useUsers();
+
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
       const imageUrl = URL.createObjectURL(file);
-      setAvatar(imageUrl); // Cập nhật ảnh hiển thị
+
+      const formData = new FormData();
+      formData.append('file', file)
+
+      changeAvatarMutation.mutate(formData, {
+        onSuccess: (data) => {
+          setUser(data);
+          setAvatar(imageUrl); // Cập nhật ảnh hiển thị
+        },
+        onError: (error) => {
+          console.error('Cập nhật ảnh thất bại', error);
+        },
+      });
     }
   };
 
@@ -59,8 +75,11 @@ export default function TabInformation() {
 
   const onSubmit = (data: any) => {
     console.log('Cập nhật thông tin', data);
-
-    patchUserMutation.mutate(data);
+    patchUserMutation.mutate(data, {
+      onSuccess: (res) => {
+        setUser(res);
+      }
+    });
   };
 
   return (

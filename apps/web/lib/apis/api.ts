@@ -22,12 +22,18 @@ const setTokens = async (accessToken: string, refreshToken: string) => {
   });
 };
 
-export async function getServerAxios() {
+export async function getServerAxios(config?: {
+  contentType?: 'text/html' | 'text/plain' | 'multipart/form-data' | 'application/json' | 'application/x-www-form-urlencoded' | 'application/octet-stream';
+}
+) {
   const token = (await cookies()).get("accessToken")?.value;
 
   const API = axios.create({
     baseURL: Env.NEST_API_BASE_URL,
-    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    headers: {
+      Authorization: token ? `Bearer ${token}` : "",
+      contentType: config?.contentType ?? 'application/json',
+    },
     withCredentials: true,
     timeout: 30000,
   });

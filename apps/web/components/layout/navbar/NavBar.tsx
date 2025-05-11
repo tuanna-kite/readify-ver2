@@ -282,7 +282,7 @@ function Navbar() {
                     alt="Avatar"
                     width={40}
                     height={40}
-                    className="cursor-pointer rounded-full"
+                    className="cursor-pointer rounded-full h-[40px] w-[40px]"
                   />
                 </div>
               ) : (

@@ -67,16 +67,13 @@ export default function Profile() {
       }
     }
   ]
-
-  console.log("user---", user);
-
   return (
     <div className="pt-[100px] flex justify-center items-center w-full">
       <div className="flex flex-col md:flex-row p-6 md:pr-[10%] md:pl-[10%] bg-white rounded-lg w-full mx-auto">
         {/* Sidebar */}
         <div className="md:w-1/4 w-full md:border-none p-4">
           <div className="flex items-center space-x-3">
-            <Image width={48} height={48} className="rounded-full object-cover" src="/images/avatar-author.png" alt="avatar" />
+            <Image width={48} height={48} className="rounded-full object-cover w-[48px] h-[48px]" src={user?.avatarUrl ?? "/images/avatar-author.png"} alt="avatar" />
             <div>
               <h2 className="text-lg font-semibold">{`${user?.firstName} ${user?.lastName}`}</h2>
               <p className="text-sm text-gray-500">Người dùng</p>
