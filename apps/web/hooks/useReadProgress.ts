@@ -13,7 +13,9 @@ export interface IReadData {
   chapter: number
   page: number
   status: string
-  location: string;
+  metadata: {
+    note: string;
+  }
 }
 
 export interface IFavorites {

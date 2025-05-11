@@ -177,6 +177,15 @@ export function useProducts() {
     ...options
   });
 
+  const getCheckBuy = (id?: string, options?: Omit<UseQueryOptions<IProduct, Error>, 'queryKey' | 'queryFn'>) => useQuery({
+    queryKey: [PRODUCT_QUERY_KEY.flashSale],
+    queryFn: async () => {
+      const response = await API_CLIENT.get<IProduct>(ApiRoutes.products.checkBuyId(id as any));
+      return response.data;
+    },
+    ...options
+  });
+
   const favoriteMutation = useMutation<IOrderResponse, Error, Partial<IFavorites>>({
     mutationFn: async (data) => {
       const response = await API_CLIENT.post<IOrderResponse>(
@@ -190,7 +199,9 @@ export function useProducts() {
   const getFavorite = (params: IRequestProduct, options?: Omit<UseQueryOptions<IDataWithPagination<IProduct[]>, Error>, 'queryKey' | 'queryFn'>) => useQuery({
     queryKey: [PRODUCT_QUERY_KEY.flashSale],
     queryFn: async () => {
-      const response = await API_CLIENT.get<IDataWithPagination<IProduct[]>>(ApiRoutes.products.favoritePaginate);
+      const response = await API_CLIENT.get<IDataWithPagination<IProduct[]>>(ApiRoutes.products.favoritePaginate, {
+        // params: params
+      });
       return response.data;
     },
     ...options
@@ -209,6 +220,7 @@ export function useProducts() {
     searchProduct,
     readProduct,
     getFavorite,
-    favoriteMutation
+    favoriteMutation,
+    getCheckBuy
   };
 }

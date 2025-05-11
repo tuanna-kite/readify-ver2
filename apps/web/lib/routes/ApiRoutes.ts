@@ -1,7 +1,9 @@
 export class ApiRoutes {
   static auth = {
     signIn: "/auth/sign-in",
+    signInGoogle: "/auth/firebase",
     signUp: "/auth/sign-up",
+    signOut: "/auth/sign-out",
     forgotPassword: '/auth/forgot-password',
     sendEmailVerification: "/auth/send-email-verification",
     verification: "/auth/verification",
@@ -24,6 +26,7 @@ export class ApiRoutes {
     popular: "/products/popular",
     exclusive: "/products/exclusive",
     flashSale: "/products/on-sale",
+    checkBuyId: (slug: string) => `/products/${slug}/check-buyer`,
     favorite: 'favorites',
     favoritePaginate: '/favorites/paginate',
     read: (slug?: string) => `/products/${slug}/read`,

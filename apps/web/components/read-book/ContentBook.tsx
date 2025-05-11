@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from 'react';
 import { Progress } from "@/components/ui/progress";
 import type { Contents, Rendition } from "epubjs";
 import { ReactReader } from '@/ultils/lib';
@@ -35,12 +35,21 @@ const ContentBook = ({
 
   const {readProgressMutation} = useReadProgress();
 
+  useEffect(() => {
+    if (readBook) {
+      renditionRef.current?.display(readBook.metadata.note)
+      locationChanged(readBook.metadata.note)
+    }
+  }, [readBook]);
+
   const handleSaveLocationBook = (location: string) => {
     if (isAuthenticated) {
       readProgressMutation.mutate({
         productId: detailBook?.id,
         status: "IN_PROGRESS",
-        location: location
+        metadata: {
+          note: location,
+        }
       });
     }
   }
@@ -62,13 +71,6 @@ const ContentBook = ({
   const getRendition = (rendition: any) => {
     renditionRef.current = rendition;
     bookRef.current = rendition.book;
-
-    setTimeout(() => {
-      console.log("readBook---", readBook);
-      rendition?.display('epubcfi(/6/8!/4/34/1:269)')
-      locationChanged("epubcfi(/6/8!/4/34/1:269)")
-    }, 200)
-
     // Chặn sự kiện click để next/prev
     rendition.on('click', (event: any) => {
       if (currentChapter >= 2) {

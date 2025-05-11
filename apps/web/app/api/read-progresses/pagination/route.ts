@@ -12,12 +12,12 @@ export async function GET(request: Request) {
 
     const API = await getServerAxios();
     const res = await API.get(ApiRoutes.read.readPagination, {
-      // params: {
-      //   page: params.page || 1,
-      //   limit: params.limit || 10,
-      //   search: params.search || '',
-      //   ...params
-      // }
+      params: {
+        page: params.page || 1,
+        limit: params.limit || 10,
+        search: params.search || '',
+        ...params
+      }
     });
 
     return handleSuccessResponse(res.data);

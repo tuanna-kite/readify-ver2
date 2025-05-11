@@ -1,7 +1,8 @@
 'use client'
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { IProduct, useProducts } from '@/hooks/useProduct';
 import { useReadProgress } from '@/hooks/useReadProgress';
+import ImageBook from '@/components/common/ImageBook';
 
 const tabs = [
   { id: 'reading', label: 'Đang đọc' },
@@ -70,11 +71,11 @@ export default function TabLibrary() {
 
       {/* Books Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 mt-6">
-        {books.map((book) => (
+        {listBook.map((book) => (
           <div key={book.id} className="text-center">
-            <img src={book.image} alt={book.title} className="w-full h-56 object-cover rounded-lg shadow-md" />
-            <p className="mt-2 text-sm font-semibold">{book.title}</p>
-            <p className="text-xs text-gray-500">{book.author}</p>
+            <ImageBook url={book?.thumbnail} />
+            <p className="mt-2 text-sm font-semibold">{book.name}</p>
+            <p className="text-xs text-gray-500">{book.author?.name}</p>
           </div>
         ))}
       </div>

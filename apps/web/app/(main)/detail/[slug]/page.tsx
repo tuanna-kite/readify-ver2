@@ -26,6 +26,12 @@ function DetailProduct() {
     enabled: !!detail
   })
 
+  const {data: checkBuy} = useProducts().getCheckBuy(detail?.id, {
+    enabled: !!detail
+  })
+
+  console.log("checkBuy---", checkBuy);
+
   if (!detail) {
     return <div>Đang tải...</div>;
   }

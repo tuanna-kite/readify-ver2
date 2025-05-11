@@ -11,14 +11,7 @@ export async function GET(request: Request) {
     const params = Object.fromEntries(searchParams.entries());
 
     const API = await getServerAxios();
-    const res = await API.get(ApiRoutes.products.favoritePaginate, {
-      // params: {
-      //   page: params.page || 1,
-      //   limit: params.limit || 10,
-      //   search: params.search || '',
-      //   ...params
-      // }
-    });
+    const res = await API.get(ApiRoutes.products.favoritePaginate);
 
     return handleSuccessResponse(res.data);
   } catch (error: unknown) {

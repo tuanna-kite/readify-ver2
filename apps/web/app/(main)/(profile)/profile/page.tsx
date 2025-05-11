@@ -14,11 +14,19 @@ import TabPassword from '@/components/profile/TabPassword';
 import TabHistory from '@/components/profile/TabHistory';
 import { useAuthContext } from '@/context/AuthProvider';
 import { IconLogOut } from '@/components/icons/tab-profile/IconLougout';
+import { useAuthStore } from '@/store/useAuthStore';
+import { useAuth } from '@/hooks/useAuth';
+import { useRouter } from 'next/navigation';
+import { Routes } from '@/lib/routes/routes';
 
 
 export default function Profile() {
   const [selectedTab, setSelectedTab] = useState('Tổng quan');
-  const { user, isAuthenticated, signOut } = useAuthContext();
+  const { user, isAuthenticated } = useAuthContext();
+  const { signOut } = useAuthStore();
+  const router = useRouter();
+
+  const {signOutMutation} = useAuth();
 
   const listTabs = [
     {
@@ -53,6 +61,8 @@ export default function Profile() {
       onClick: () => {
         if (isAuthenticated) {
           signOut();
+          signOutMutation.mutate();
+          router.push(Routes.home)
         }
       }
     }

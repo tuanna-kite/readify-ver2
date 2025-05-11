@@ -58,6 +58,8 @@ const ReadBook = () => {
     }
   };
 
+  console.log("----", readBook);
+
   return (
     <div>
       <div className="flex items-center justify-between bg-zinc-100 px-6 py-4">
@@ -79,15 +81,19 @@ const ReadBook = () => {
       </div>
       <div className="flex h-[calc(100vh-72px)]">
         <NavbarBook content={detailBook} />
-        <ContentBook
-          readBook={readBook}
-          detailBook={detailBook}
-          setOpenWakaModal={setOpenWakaModal}
-          book={book?.file}
-          location={location}
-          setLocation={setLocation}
-          toc={toc}
-        />
+        {
+          readBook !== undefined && (
+            <ContentBook
+              readBook={readBook}
+              detailBook={detailBook}
+              setOpenWakaModal={setOpenWakaModal}
+              book={book?.file}
+              location={location}
+              setLocation={setLocation}
+              toc={toc}
+            />
+          )
+        }
       </div>
       <Sheet open={openDrawer} onOpenChange={(val) => setOpenDrawer(val)}>
         <SheetContent className="bg-zinc-100 p-6 [&>button]:hidden h-[calc(100vh-72px)] top-[72px]">
