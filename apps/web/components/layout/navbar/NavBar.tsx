@@ -271,11 +271,11 @@ function Navbar() {
                     </Button>
                   </NotificationBadge>
 
-                  <NotificationBadge label="0">
-                    <Button size="lg" type="button" variant="ghost">
-                      <Notification size="24" color="#71717B" />
-                    </Button>
-                  </NotificationBadge>
+                  {/*<NotificationBadge label="0">*/}
+                  {/*  <Button size="lg" type="button" variant="ghost">*/}
+                  {/*    <Notification size="24" color="#71717B" />*/}
+                  {/*  </Button>*/}
+                  {/*</NotificationBadge>*/}
                   <Image
                     onClick={navigateToProfile}
                     src={user?.avatarUrl || "/images/avatar-author.png"} // Đường dẫn đến avatar

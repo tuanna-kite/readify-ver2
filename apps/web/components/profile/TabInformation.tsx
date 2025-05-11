@@ -101,7 +101,7 @@ export default function TabInformation() {
         <div>
           <label className="block text-sm font-medium mb-[8px]">Số điện thoại</label>
           <Input {...register('phone')} placeholder="Nhập số điện thoại" className="border-[#D4D4D8]" />
-          {errors.phone && <p className="text-red-500 text-sm">{errors?.phone?.message}</p>}
+          {errors.phone && <p className="text-red-500 text-sm">{errors?.phone?.message as any}</p>}
         </div>
 
         {/* Ngày sinh & Giới tính: Chuyển thành cột khi mobile */}
@@ -148,7 +148,7 @@ export default function TabInformation() {
                 <SelectItem value="hochiminh">Hồ Chí Minh</SelectItem>
               </SelectContent>
             </Select>
-            {errors.city && <p className="text-red-500 text-sm">{errors.city.message}</p>}
+            {errors.city && <p className="text-red-500 text-sm">{errors.city.message as any}</p>}
           </div>
           <div>
             <label className="block text-sm font-medium mb-[8px]">Quận/Huyện</label>
@@ -162,7 +162,7 @@ export default function TabInformation() {
                 <SelectItem value="district2">Quận 2</SelectItem>
               </SelectContent>
             </Select>
-            {errors.district && <p className="text-red-500 text-sm">{errors.district.message}</p>}
+            {errors.district && <p className="text-red-500 text-sm">{errors.district.message as any}</p>}
           </div>
           <div>
             <label className="block text-sm font-medium mb-[8px]">Phường/Xã/Thị Trấn</label>
@@ -176,14 +176,14 @@ export default function TabInformation() {
                 <SelectItem value="ward2">Phường 2</SelectItem>
               </SelectContent>
             </Select>
-            {errors.address && <p className="text-red-500 text-sm">{errors.address.message}</p>}
+            {errors.address && <p className="text-red-500 text-sm">{errors.address.message as any}</p>}
           </div>
         </div>
 
         <div>
           <label className="block text-sm font-medium mb-[8px]">Địa chỉ chi tiết</label>
           <Input {...register('address')} placeholder="Địa chỉ chi tiết" className="border-[#D4D4D8]" />
-          {errors.address && <p className="text-red-500 text-sm">{errors.address.message}</p>}
+          {errors.address && <p className="text-red-500 text-sm">{errors.address.message as any}</p>}
         </div>
       </div>
 

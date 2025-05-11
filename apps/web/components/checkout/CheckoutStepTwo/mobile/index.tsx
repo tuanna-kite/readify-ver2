@@ -5,6 +5,7 @@ import ExpandItem from '@/components/checkout/CheckoutStepTwo/expand-item';
 import { IProduct } from '@/hooks/useProduct';
 import { formatCurrency } from '@/ultils';
 import { ICart } from '@/hooks/useCart';
+import { useCartStore } from '@/store/useCartStore';
 
 interface ICheckoutStepTwoMobileProps {
   setStep: Dispatch<SetStateAction<number>>
@@ -12,11 +13,27 @@ interface ICheckoutStepTwoMobileProps {
 }
 
 export default function CheckoutStepTwoMobile({setStep, cartData}: ICheckoutStepTwoMobileProps) {
-    const totalPrice = useMemo(() => {
+
+  const {voucher} = useCartStore();
+
+  const totalPrice = useMemo(() => {
     return cartData?.reduce((total, item) => {
       return total + item?.product?.price;
     }, 0);
   }, [cartData]);
+
+  const voucherSale = useMemo(() => {
+    if (voucher?.type === 'PERCENTAGE' && totalPrice) {
+      return totalPrice * voucher.value / 100;
+    }
+  }, [totalPrice, voucher])
+
+  const totalSale = useMemo(() => {
+    if (voucherSale && totalPrice) {
+      return totalPrice - voucherSale
+    }
+    return totalPrice;
+  }, [voucherSale, totalPrice])
 
   return (
     <div className="w-full px-[24px] mb-[50px]">
@@ -75,11 +92,11 @@ export default function CheckoutStepTwoMobile({setStep, cartData}: ICheckoutStep
         </div>
         <div className="flex justify-between my-2 border-b border-[#E4E4E7] py-[10px]">
           <span className="text-[#71717B]">Voucher</span>
-          <span>0đ</span>
+          <span>{formatCurrency(voucherSale)}đ</span>
         </div>
         <div className="flex justify-between mt-2">
           <span className="text-[#71717B]">Tổng tiền</span>
-          <span className="text-[#FF6900] font-semibold">{formatCurrency(totalPrice)}0đ</span>
+          <span className="text-[#FF6900] font-semibold">{formatCurrency(totalSale)}đ</span>
         </div>
         <div className="flex flex-col mt-[16px]">
           <Button className="text-white px-4 py-2 rounded-lg" onClick={() => setStep(2)}>

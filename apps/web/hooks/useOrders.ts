@@ -13,6 +13,7 @@ interface IOrderData {
     type: string;
   }[];
   isCart: boolean;
+  promotionIds?: string[]
 }
 export interface IOrderResponse {
   note: string

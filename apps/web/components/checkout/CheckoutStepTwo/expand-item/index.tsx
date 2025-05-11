@@ -8,7 +8,7 @@ import { useCartStore } from '@/store/useCartStore';
 import { QRCodeSVG } from 'qrcode.react';
 
 export default function ExpandItem({totalPrice}: { totalPrice?: number }) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(true);
   const { qrCodeUrl } = useCartStore();
 
   return (
@@ -84,10 +84,10 @@ export default function ExpandItem({totalPrice}: { totalPrice?: number }) {
           </div>
         </div>
       </div>
-      <div className={`border border-[#D4D4D8] p-[12px] rounded-lg flex items-center cursor-pointer ${isOpen ? 'mt-6' : ''}`}>
-        <IconPaypal />
-        <div>Thanh toán trực tuyến qua PayPal</div>
-      </div>
+      {/*<div className={`border border-[#D4D4D8] p-[12px] rounded-lg flex items-center cursor-pointer ${isOpen ? 'mt-6' : ''}`}>*/}
+      {/*  <IconPaypal />*/}
+      {/*  <div>Thanh toán trực tuyến qua PayPal</div>*/}
+      {/*</div>*/}
     </div>
   );
 }

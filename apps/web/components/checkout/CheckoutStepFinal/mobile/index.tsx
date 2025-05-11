@@ -7,13 +7,14 @@ import { ICart } from "@/hooks/useCart";
 import { useCartStore } from '@/store/useCartStore';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useOrders } from '@/hooks/useOrders';
+import { QRCodeSVG } from 'qrcode.react';
 
 interface ICheckoutStep {
   cartData?: ICart[];
 }
 
 export default function CheckoutStepFinalMobile({ cartData }: ICheckoutStep) {
-  const { orderId } = useCartStore();
+  const { orderId, qrCodeUrl } = useCartStore();
   const { user } = useAuthStore();
   const { data } = useOrders().getOrderById(orderId);const router = useRouter();
 
@@ -36,7 +37,7 @@ export default function CheckoutStepFinalMobile({ cartData }: ICheckoutStep) {
         <div className="text-sm">
           <div className="flex gap-[20px] items-center mb-2">
             <div className="w-[100px] text-[#71717B]">Tên</div>
-            <div className="font-semibold">{user?.username}</div>
+            <div className="font-semibold">{`${user?.firstName} ${user?.lastName}`}</div>
           </div>
           <div className="flex items-center gap-[20px] mb-2">
             <div className="w-[100px] text-[#71717B]">Điện thoại</div>
@@ -73,17 +74,17 @@ export default function CheckoutStepFinalMobile({ cartData }: ICheckoutStep) {
             <div key={index} className="flex justify-between items-center mb-2">
               <div className="flex gap-2 items-center font-semibold">
                 <img
-                  src={it?.thumbnail}
-                  alt={it?.id}
+                  src={it?.product?.thumbnail}
+                  alt={it?.product?.id}
                   className="w-[60px] h-[90px] object-cover rounded-lg shadow-md"
                 />
-                <div className="text-sm">{it?.name}</div>
+                <div className="text-sm">{it?.product?.name}</div>
               </div>
               <div className="py-3 px-4 font-semibold text-[#27272A] text-sm">
                 <div>
-                  <div>{formatCurrency(it?.price)}</div>
+                  <div>{formatCurrency(it?.product?.price)}</div>
                   <div className="font-normal text-[#71717B] line-through">
-                    {formatCurrency(it?.originalPrice)}
+                    {formatCurrency(it?.product?.originalPrice)}
                   </div>
                 </div>
               </div>
@@ -113,26 +114,38 @@ export default function CheckoutStepFinalMobile({ cartData }: ICheckoutStep) {
             <span className="font-bold">Quét mã</span>
           </span>
           <div className="flex gap-[32px] mt-4 items-center flex-col md:flex-row">
-            <img
-              src="/images/books/qr_bank.png"
-              alt="qr bank"
-              className="w-max h-[140px] object-cover rounded-lg shadow-md"
-            />
-            <div className="flex flex-col gap-2">
-              <span>
-                Tài khoản VP Bank:{" "}
-                <span className="font-semibold">03363826286</span>
-              </span>
-              <span>
-                Tên: <span className="font-semibold">Readify</span>
-              </span>
-              <span>
-                Số tiền: <span className="font-semibold">198.000đ</span>
-              </span>
-              <span>
-                Lời nhắn: <span className="font-semibold">YZ6GJ</span>
-              </span>
-            </div>
+            {            qrCodeUrl && (
+              <QRCodeSVG
+                value={qrCodeUrl}
+                size={128}
+                bgColor={"#ffffff"}
+                fgColor={"#000000"}
+                level={"L"}
+                minVersion={4}
+                imageSettings={{
+                  src: "https://upload.wikimedia.org/wikipedia/vi/f/fe/MoMo_Logo.png",
+                  height: 24,
+                  width: 24,
+                  opacity: 1,
+                  excavate: true,
+                }}
+              />
+            )}
+            {/*<div className="flex flex-col gap-2">*/}
+            {/*  <span>*/}
+            {/*    Tài khoản VP Bank:{" "}*/}
+            {/*    <span className="font-semibold">03363826286</span>*/}
+            {/*  </span>*/}
+            {/*  <span>*/}
+            {/*    Tên: <span className="font-semibold">Readify</span>*/}
+            {/*  </span>*/}
+            {/*  <span>*/}
+            {/*    Số tiền: <span className="font-semibold">198.000đ</span>*/}
+            {/*  </span>*/}
+            {/*  <span>*/}
+            {/*    Lời nhắn: <span className="font-semibold">YZ6GJ</span>*/}
+            {/*  </span>*/}
+            {/*</div>*/}
           </div>
         </div>
       </div>

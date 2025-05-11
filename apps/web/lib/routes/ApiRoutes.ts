@@ -59,6 +59,7 @@ export class ApiRoutes {
     payment: "/payments",
     paymentById: (id?: string) => `/payments/${id}`,
     paymentPaginate: '/payments/paginate',
+    promotions: '/promotions',
   }
 
   static orders = {
