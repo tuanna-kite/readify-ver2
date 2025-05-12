@@ -484,7 +484,7 @@ export class ProductsController {
    * @param slug - Product slug
    * @returns The requested product
    */
-  @Get('id/check-buyer')
+  @Get(':id/check-buyer')
   @ApiOperation({
     summary: 'Check if user is a buyer of the product',
     description: 'Checks if the user is a buyer of the product by its ID.',
