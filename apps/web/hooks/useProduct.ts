@@ -44,6 +44,10 @@ export interface IProduct {
   series: ISeries
 }
 
+export interface ExtentProduct extends IProduct {
+  product: IProduct;
+}
+
 export interface IRequestProduct extends IRequestParams {
   label?: ELabel
   search?: string
@@ -196,10 +200,10 @@ export function useProducts() {
     }
   });
 
-  const getFavorite = (params: IRequestProduct, options?: Omit<UseQueryOptions<IDataWithPagination<IProduct[]>, Error>, 'queryKey' | 'queryFn'>) => useQuery({
+  const getFavorite = (params: IRequestProduct, options?: Omit<UseQueryOptions<IDataWithPagination<ExtentProduct[]>, Error>, 'queryKey' | 'queryFn'>) => useQuery({
     queryKey: [PRODUCT_QUERY_KEY.flashSale],
     queryFn: async () => {
-      const response = await API_CLIENT.get<IDataWithPagination<IProduct[]>>(ApiRoutes.products.favoritePaginate, {
+      const response = await API_CLIENT.get<IDataWithPagination<ExtentProduct[]>>(ApiRoutes.products.favoritePaginate, {
         // params: params
       });
       return response.data;

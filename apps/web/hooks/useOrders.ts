@@ -2,9 +2,9 @@ import { useMutation, useQuery, UseQueryOptions, useQueryClient } from '@tanstac
 import API_CLIENT from "@/lib/apis/api-client";
 import { ApiRoutes } from "@/lib/routes/ApiRoutes";
 import { CART_QUERY_KEY, ORDER_QUERY_KEY, PRODUCT_QUERY_KEY, REVIEW_QUERY_KEY } from '@/lib/apis/utils/query-key';
-import { ISignUpData, ISignUpResponse } from '@/lib/apis/interfaces';
+import { IDataWithPagination, IRequestParams, ISignUpData, ISignUpResponse } from '@/lib/apis/interfaces';
 import { useCartStore } from '@/store/useCartStore';
-import { IProduct } from '@/hooks/useProduct';
+import { ExtentProduct, IProduct } from '@/hooks/useProduct';
 import { ICart } from '@/hooks/useCart';
 
 interface IOrderData {
@@ -81,6 +81,26 @@ export function useOrders() {
     }
   });
 
+
+  const getOrder = (params: IRequestParams, options?: Omit<UseQueryOptions<IOrderResponse, Error>, 'queryKey' | 'queryFn'>) => useQuery({
+    queryKey: [ORDER_QUERY_KEY.orders, params],
+    queryFn: async () => {
+      const response = await API_CLIENT.get<IOrderResponse>(ApiRoutes.orders.ordersPaginate);
+      return response.data;
+    },
+    ...options
+  })
+
+  const getOrderItems = (params: IRequestParams, options?: Omit<UseQueryOptions<IDataWithPagination<ExtentProduct[]>, Error>, 'queryKey' | 'queryFn'>) => useQuery({
+    queryKey: [ORDER_QUERY_KEY.orders, params],
+    queryFn: async () => {
+      const response = await API_CLIENT.get<IDataWithPagination<ExtentProduct[]>>(ApiRoutes.orders.ordersItemsPaginate);
+      return response.data;
+    },
+    ...options
+  })
+
+
   const getOrderById = (id: string, options?: Omit<UseQueryOptions<IOrderResponse, Error>, 'queryKey' | 'queryFn'>) => useQuery({
     queryKey: [ORDER_QUERY_KEY.orders, id],
     queryFn: async () => {
@@ -103,6 +123,8 @@ export function useOrders() {
   return {
     ordersMutation,
     getOrderById,
-    updateOrder
+    getOrder,
+    updateOrder,
+    getOrderItems
   };
 }

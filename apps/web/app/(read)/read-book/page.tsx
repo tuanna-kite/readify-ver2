@@ -75,12 +75,12 @@ const ReadBook = () => {
           <div onClick={handleOpenDrawer} className="p-2 cursor-pointer">
             <TableDocument size={24} color="#27272A" />
           </div>
-          <div className="p-2 cursor-pointer">
-            <Archive size={24} color="#27272A" />
-          </div>
-          <div className="p-2 cursor-pointer">
-            <Maximize2 size={24} color="#27272A" />
-          </div>
+          {/*<div className="p-2 cursor-pointer">*/}
+          {/*  <Archive size={24} color="#27272A" />*/}
+          {/*</div>*/}
+          {/*<div className="p-2 cursor-pointer">*/}
+          {/*  <Maximize2 size={24} color="#27272A" />*/}
+          {/*</div>*/}
         </div>
       </div>
       <div className="flex h-[calc(100vh-72px)]">

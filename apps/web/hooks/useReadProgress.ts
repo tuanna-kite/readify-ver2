@@ -4,7 +4,7 @@ import { ApiRoutes } from "@/lib/routes/ApiRoutes";
 import { CART_QUERY_KEY, ORDER_QUERY_KEY, PRODUCT_QUERY_KEY, REVIEW_QUERY_KEY } from '@/lib/apis/utils/query-key';
 import { IDataWithPagination, ISignUpData, ISignUpResponse } from '@/lib/apis/interfaces';
 import { useCartStore } from '@/store/useCartStore';
-import { IProduct, IRequestProduct } from '@/hooks/useProduct';
+import { ExtentProduct, IProduct, IRequestProduct } from '@/hooks/useProduct';
 import { IUser } from '@/context/AuthProvider';
 import { IOrderResponse } from '@/hooks/useOrders';
 
@@ -37,10 +37,10 @@ export function useReadProgress() {
     }
   });
 
-  const getRead = (params: IRequestProduct, options?: Omit<UseQueryOptions<IDataWithPagination<IProduct[]>, Error>, 'queryKey' | 'queryFn'>) => useQuery({
+  const getRead = (params: IRequestProduct, options?: Omit<UseQueryOptions<IDataWithPagination<ExtentProduct[]>, Error>, 'queryKey' | 'queryFn'>) => useQuery({
     queryKey: [PRODUCT_QUERY_KEY.exclusive, params],
     queryFn: async () => {
-      const response = await API_CLIENT.get<IDataWithPagination<IProduct[]>>(ApiRoutes.read.readPagination, {
+      const response = await API_CLIENT.get<IDataWithPagination<ExtentProduct[]>>(ApiRoutes.read.readPagination, {
         params: params
       });
       return response.data;

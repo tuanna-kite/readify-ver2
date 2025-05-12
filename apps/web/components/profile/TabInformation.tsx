@@ -11,6 +11,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useAuthContext } from '@/context/AuthProvider';
 import { useUsers } from '@/hooks/useUsers';
 import { useAuthStore } from '@/store/useAuthStore';
+import { useProvinces } from '@/hooks/useLocation';
 
 const InformationSchema = z.object({
   name: z.string().min(1, { message: 'Tên không được để trống' }),
@@ -28,6 +29,11 @@ export default function TabInformation() {
   const {setUser} = useAuthStore();
   const [avatar, setAvatar] = useState<string | null>(user?.avatarUrl);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [provinceQuery, setProvinceQuery] = useState('');
+  const { data: provincesData } = useProvinces(provinceQuery);
+
+  console.log("provincesData---", provincesData);
+
   const {
     register, setValue,
     watch, handleSubmit, formState: { errors, isSubmitting },
@@ -157,14 +163,22 @@ export default function TabInformation() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <label className="block text-sm font-medium mb-[8px]">Tỉnh/Thành Phố</label>
-            <Select onValueChange={(value) => setValue('city', value)}
-                    defaultValue={watch('city')}>
+            <Select 
+              onValueChange={(value) => {
+                setValue('city', value);
+                setProvinceQuery(value);
+              }}
+              defaultValue={watch('city')}
+            >
               <SelectTrigger className="h-[48px] border-[#D4D4D8] text-[#9F9FA9]">
                 <SelectValue placeholder="Tỉnh/Thành Phố" />
               </SelectTrigger>
-              <SelectContent className="bg-white">
-                <SelectItem value="hanoi">Hà Nội</SelectItem>
-                <SelectItem value="hochiminh">Hồ Chí Minh</SelectItem>
+              <SelectContent className="bg-white overflow-scroll">
+                {provincesData?.data.map((province) => (
+                  <SelectItem key={province.id} value={province.id}>
+                    {province.name}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
             {errors.city && <p className="text-red-500 text-sm">{errors.city.message as any}</p>}

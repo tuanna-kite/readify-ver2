@@ -65,6 +65,7 @@ export class ApiRoutes {
   static orders = {
     orders: "/orders",
     ordersPaginate: "/orders/paginate",
+    ordersItemsPaginate: "/order-items/paginate",
     orderById: (id?: string) => `/orders/${id}`,
   }
 
