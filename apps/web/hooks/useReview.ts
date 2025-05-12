@@ -1,8 +1,11 @@
-import { useQuery, UseQueryOptions } from "@tanstack/react-query";
+import { useMutation, useQuery, UseQueryOptions } from '@tanstack/react-query';
 import API_CLIENT from "@/lib/apis/api-client";
 import { ApiRoutes } from "@/lib/routes/ApiRoutes";
 import { REVIEW_QUERY_KEY } from "@/lib/apis/utils/query-key";
 import { IDataWithPagination, IRequestParams } from '@/lib/apis/interfaces';
+import { IOrderResponse } from '@/hooks/useOrders';
+import { IReadData } from '@/hooks/useReadProgress';
+import { IUser } from '@/context/AuthProvider';
 
 export interface IReview {
   "1": number;
@@ -22,6 +25,14 @@ export interface IFeedback {
   userId: string
   type: string
   referenceId: string
+  rating: number
+  content: string
+  user: IUser
+}
+
+export interface IReviewData {
+  referenceId: string
+  type: string
   rating: number
   content: string
 }
@@ -64,9 +75,22 @@ export function useReview() {
       ...options,
     });
 
+  const updateReviewMutation = useMutation<IFeedback, Error, IReviewData>({
+    mutationFn: async (data) => {
+      const response = await API_CLIENT.post<IFeedback>(
+        ApiRoutes.reviews.reviews,
+        data,
+      );
+      return response.data;
+    },
+    onSuccess: (res) => {
+    }
+  });
+
 
   return {
     getFeedback,
-    getReviewById
+    getReviewById,
+    updateReviewMutation
   };
 }
