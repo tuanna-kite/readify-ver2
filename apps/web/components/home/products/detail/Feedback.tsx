@@ -164,7 +164,7 @@ const Feedback = ({review, content, refetchReview}: IFeedbackProps) => {
       </div>
       {
         reviewList?.map((item, index) => (
-          <div className="bg-zinc-100 rounded-2xl p-6">
+          <div key={item.id} className="bg-zinc-100 rounded-2xl p-6">
             <div className="flex gap-3 items-start">
               <Image src={item.user.avatarUrl || "/images/avatar-author.png"} alt="avatar" width={40} height={40} className="h-10 w-10 rounded-full"/>
               <div className="flex flex-1 flex-col">

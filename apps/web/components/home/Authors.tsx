@@ -120,7 +120,7 @@ function Authors() {
                     <CarouselItem key={rowIndex} className="basis-full">
                       <div className="grid grid-cols-2 gap-4">
                         {currentProfiles.map((profile, index) => (
-                          <div className="flex flex-col items-center">
+                          <div key={profile.id} className="flex flex-col items-center">
                             <img
                               src={profile.image}
                               alt={profile.name}
