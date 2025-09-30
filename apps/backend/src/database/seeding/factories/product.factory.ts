@@ -48,5 +48,7 @@ export const productFactory = async (
     categories,
     tags, // Add tags to product
     label: randomLabel,
+    thumbnail: '',
+    file: '',
   };
 };

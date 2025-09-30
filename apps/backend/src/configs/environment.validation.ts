@@ -45,6 +45,11 @@ const environmentValidation = Joi.object({
   REDIS_HOST: Joi.string().required(),
   REDIS_PORT: Joi.string().required(),
   REDIS_PASSWORD: Joi.string().optional(),
+
+  // Firebase Config
+  FIREBASE_PROJECT_ID: Joi.string().required(),
+  FIREBASE_CLIENT_EMAIL: Joi.string().required(),
+  FIREBASE_PRIVATE_KEY: Joi.string().required(),
 });
 
 export default environmentValidation;

@@ -212,14 +212,12 @@ async function clearCatalogTables(dataSource: DataSource): Promise<void> {
 }
 
 // Allow running the seed directly from command line
-if (require.main === module) {
-  seedCatalogs()
-    .then(() => {
-      console.log('Catalog seeding completed.');
-      process.exit(0);
-    })
-    .catch((error) => {
-      console.error('Catalog seeding failed:', error);
-      process.exit(1);
-    });
-}
+seedCatalogs()
+  .then(() => {
+    console.log('Catalog seeding completed.');
+    process.exit(0);
+  })
+  .catch((error) => {
+    console.error('Catalog seeding failed:', error);
+    process.exit(1);
+  });
