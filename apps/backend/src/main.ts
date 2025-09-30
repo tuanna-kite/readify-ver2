@@ -3,7 +3,7 @@ import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import { setupSwagger } from './infrastructure/swagger.config';
 import { PinoLoggerService } from './common/modules/logger/pino-logger.service';
-import { PinoLoggerInterceptor } from './common/interceptors/pino-logger.interceptor';
+// import { PinoLoggerInterceptor } from './common/interceptors/pino-logger.interceptor';
 import { ApiDataResponseInterceptor } from './common/interceptors/api-data-response.interceptor';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { useContainer } from 'class-validator';

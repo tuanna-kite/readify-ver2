@@ -78,15 +78,6 @@ export class VerificationsService {
       throw new BadRequestException('Invalid verification code');
     }
 
-    // Ensure OTP has not expired (5-minute limit)
-    const FIVE_MINUTES = 5 * 60 * 1000;
-    const now = Date.now();
-    const otpCreatedAt = new Date(verificationCode.createdAt).getTime();
-
-    if (now - otpCreatedAt > FIVE_MINUTES) {
-      throw new BadRequestException('OTP has expired');
-    }
-
     // Mark OTP as used
     verificationCode.used = true;
     await this.repository.save(verificationCode);
