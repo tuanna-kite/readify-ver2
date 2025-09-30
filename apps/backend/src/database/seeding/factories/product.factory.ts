@@ -41,6 +41,7 @@ export const productFactory = async (
     summary: faker.commerce.productDescription(),
     description: faker.lorem.paragraphs({ min: 2, max: 5 }),
     price: parseInt(faker.commerce.price({ min: 50, max: 500 })) * 1000, // Price in smallest currency unit
+    originalPrice: parseInt(faker.commerce.price({ min: 500, max: 600 })) * 1000, // Price in smallest currency unit
     year: faker.date
       .between({ from: '2018-01-01', to: '2024-12-31' })
       .getFullYear(),
@@ -48,7 +49,7 @@ export const productFactory = async (
     categories,
     tags, // Add tags to product
     label: randomLabel,
-    thumbnail: '',
+    thumbnail: 'https://cdn1.fahasa.com/media/catalog/product/8/9/8936066696463.jpg',
     file: '',
   };
 };
