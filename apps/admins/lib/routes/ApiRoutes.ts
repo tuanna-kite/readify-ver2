@@ -1,0 +1,75 @@
+export class ApiRoutes {
+  static auth = {
+    signIn: "/auth/sign-in",
+    signUp: "/auth/sign-up",
+    forgotPassword: '/auth/forgot-password',
+    sendEmailVerification: "/auth/send-email-verification",
+    verification: "/auth/verification",
+    me: "/auth/me",
+    refresh: "/auth/refresh-token",
+  };
+
+  static verification = {
+    sendOtp: "/verification/send-otp",
+    verifyOtp: "/verification/verify-otp",
+  }
+
+  static products = {
+    productsPaginate: "/products/paginate",
+    products: "/products",
+    recommended: "/products/recommended",
+    trending: "/products/trending",
+    bestSeller: "/products/best-sellers",
+    newRelease: "/products/new-releases",
+    popular: "/products/popular",
+    exclusive: "/products/exclusive",
+    flashSale: "/products/on-sale",
+    read: (slug?: string) => `/products/${slug}/read`,
+    productBySlug: (slug: string) => `/products/slug/${slug}`,
+    searchTerm: (searchTerm: string) => `/products/search/${searchTerm}`,
+  }
+
+  static reviews = {
+    reviews: "/reviews",
+    reviewsPaginate: "/reviews/paginate",
+    reviewById: (id?: string) => `/reviews/aggregate/${id}`,
+  }
+
+  static author = {
+    authors: "/authors",
+    authorsPaginate: '/authors/paginate',
+  }
+  
+  static categories = {
+    categories: "/categories",
+    categoriesPaginate: "/categories/paginate",
+  }
+
+  static cart = {
+    cart: "/carts",
+    cartById: (id?: string) => `/carts/${id}`,
+  }
+
+  static payment = {
+    payment: "/payments",
+    paymentById: (id?: string) => `/payments/${id}`,
+    paymentPaginate: '/payments/paginate',
+  }
+
+  static orders = {
+    orders: "/orders",
+    ordersPaginate: "/orders/paginate",
+    orderById: (id?: string) => `/orders/${id}`,
+  }
+
+  static users = {
+    users: "/users",
+    usersPaginate: "/users/paginate",
+    userById: (id?: string) => `/users/${id}`,
+    userMe: '/users/me',
+    changePassword: '/users/change-password',
+    changeAvatar: '/users/me/avatar',
+  }
+
+  // Dynamic routes using methods
+}
