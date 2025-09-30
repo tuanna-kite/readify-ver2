@@ -33,7 +33,7 @@ async function bootstrap() {
   app.useLogger(logger);
 
   // ✅ Apply Pino Logger Interceptor globally
-  app.useGlobalInterceptors(new PinoLoggerInterceptor(logger));
+  // app.useGlobalInterceptors(new PinoLoggerInterceptor(logger));
 
   app.useGlobalInterceptors(new ApiDataResponseInterceptor());
 
