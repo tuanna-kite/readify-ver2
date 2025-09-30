@@ -11,7 +11,7 @@ export async function GET(request: Request) {
     const params = Object.fromEntries(searchParams.entries());
     
     const API = await getServerAxios();
-    const res = await API.get(ApiRoutes.products.products, {
+    const res = await API.get(ApiRoutes.payment.payment, {
       params: {
         search: params.search || '',
         ...params

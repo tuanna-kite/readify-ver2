@@ -2,7 +2,6 @@
 import { createContext, useContext, ReactNode } from "react";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useAuth } from "@/hooks/useAuth";
-
 export interface IUser {
   id: string
   createdAt: string
@@ -56,7 +55,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         user,
         isAuthenticated,
         isLoading: userQuery.isLoading,
-        signOut: () => {
+        signOut: async () => {
+          // Call the signOut function from the auth hook
           signOutMutation.mutate();
         },
       }}

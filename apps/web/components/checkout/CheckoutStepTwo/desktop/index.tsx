@@ -4,6 +4,7 @@ import ExpandItem from "@/components/checkout/CheckoutStepTwo/expand-item";
 import ImageBook from "@/components/common/ImageBook";
 import { formatCurrency } from "@/ultils";
 import { ICart } from "@/hooks/useCart";
+import { useCartStore } from '@/store/useCartStore';
 
 interface ICheckoutStepTwoDesktopProps {
   setStep: Dispatch<SetStateAction<number>>;
@@ -14,11 +15,27 @@ export default function CheckoutStepTwoDesktop({
   setStep,
   cartData,
 }: ICheckoutStepTwoDesktopProps) {
+
+  const {voucher} = useCartStore();
+
   const totalPrice = useMemo(() => {
     return cartData?.reduce((total, item) => {
       return total + item?.product?.price;
     }, 0);
   }, [cartData]);
+
+  const voucherSale = useMemo(() => {
+    if (voucher?.type === 'PERCENTAGE' && totalPrice) {
+      return totalPrice * voucher.value / 100;
+    }
+  }, [totalPrice, voucher])
+
+  const totalSale = useMemo(() => {
+    if (voucherSale && totalPrice) {
+      return totalPrice - voucherSale
+    }
+    return totalPrice;
+  }, [voucherSale, totalPrice])
 
   return (
     <div className="flex gap-[40px] w-full px-[5%] mb-[100px]">
@@ -51,7 +68,7 @@ export default function CheckoutStepTwoDesktop({
           <ExpandItem totalPrice={totalPrice} />
         </div>
       </div>
-      <div>
+      <div className="flex-1">
         {/*<div className="bg-[#F4F4F5] p-[24px] mb-6 flex justify-between rounded-xl">*/}
         {/*  <div className="flex gap-2 items-center">*/}
         {/*    <IconVoucher />*/}
@@ -74,12 +91,12 @@ export default function CheckoutStepTwoDesktop({
           </div>
           <div className="flex justify-between my-2 border-b border-[#E4E4E7] py-[10px]">
             <span className="text-[#71717B]">Voucher</span>
-            <span>0đ</span>
+            <span>{formatCurrency(voucherSale)}đ</span>
           </div>
           <div className="flex justify-between mt-2">
             <span className="text-[#71717B]">Tổng tiền</span>
             <span className="text-[#FF6900] font-semibold">
-              {formatCurrency(totalPrice)}đ
+              {formatCurrency(totalSale)}đ
             </span>
           </div>
           <div className="flex flex-col mt-[16px]">

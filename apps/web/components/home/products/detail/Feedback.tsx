@@ -1,19 +1,28 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowDown, ArrowDown2, Edit } from 'iconsax-react';
 import { Progress } from "@/components/ui/progress";
 import { Rating } from 'react-simple-star-rating';
 import Image from 'next/image';
 import { IReview, useReview } from '@/hooks/useReview';
-import { IProduct } from '@/hooks/useProduct';
+import { IProduct, useProducts } from '@/hooks/useProduct';
 import moment from 'moment';
+import { ReviewDialog } from "./ReviewDialog";
+import toast from 'react-hot-toast';
 
 interface IFeedbackProps {
   review?: IReview;
   content?: IProduct;
+  refetchReview?: any
 }
 
-const Feedback = ({review, content}: IFeedbackProps) => {
+const Feedback = ({review, content, refetchReview}: IFeedbackProps) => {
+  const [openReview, setOpenReview] = useState(false);
+
+  const {data: checkBuy} = useProducts().getCheckBuy(content?.id, {
+    enabled: !!content
+  })
+
   const {data, refetch} = useReview().getFeedback({
     referenceId: content?.id,
     page: 1,
@@ -21,6 +30,27 @@ const Feedback = ({review, content}: IFeedbackProps) => {
   }, {
     enabled: !!content
   })
+
+  const { updateReviewMutation } = useReview();
+
+  const handleUpdateReview = (rating: number, review: string) => {
+    updateReviewMutation.mutate({
+      referenceId: content?.id as any,
+      type: 'product',
+      rating: rating,
+      content: review,
+    }, {
+      onSuccess: () => {
+        refetch();
+        refetchReview();
+        setOpenReview(false);
+        toast.success('Cảm ơn bạn đã gửi đánh giá');
+      },
+      onError: (error) => {
+        console.error("Error updating review:", error);
+      }
+    })
+  }
 
   useEffect(() => {
     refetch()
@@ -39,10 +69,12 @@ const Feedback = ({review, content}: IFeedbackProps) => {
             <div className="md:text-6xl font-semibold text-4xl">{review?.average}</div>
             <div className="text-sx shrink-0 md:text-sm text-text-secondary pb-2">{review?.total} đánh giá</div>
           </div>
-          <Button className="flex py-2.5 px-4" size="lg" variant="outline">
-            <Edit size="20" color="#27272A"/>
-            <div className="text-sm font-semibold">Viết đánh giá</div>
-          </Button>
+          { checkBuy &&
+            <Button onClick={() => setOpenReview(true)} className="flex py-2.5 px-4" size="lg" variant="outline">
+              <Edit size="20" color="#27272A"/>
+              <div className="text-sm font-semibold">Viết đánh giá</div>
+            </Button>
+          }
         </div>
         <div className="flex items-center gap-4 pt-3">
           <Rating
@@ -132,12 +164,12 @@ const Feedback = ({review, content}: IFeedbackProps) => {
       </div>
       {
         reviewList?.map((item, index) => (
-          <div className="bg-zinc-100 rounded-2xl p-6">
+          <div key={item.id} className="bg-zinc-100 rounded-2xl p-6">
             <div className="flex gap-3 items-start">
-              <Image src="/images/avatar-author.png" alt="avatar" width={40} height={40} className="rounded-full"/>
+              <Image src={item.user.avatarUrl || "/images/avatar-author.png"} alt="avatar" width={40} height={40} className="h-10 w-10 rounded-full"/>
               <div className="flex flex-1 flex-col">
                 <div className="flex-1 flex justify-between">
-                  <div className="text-base font-semibold">Nguyễn Anh Tuấn</div>
+                  <div className="text-base font-semibold">{`${item.user.firstName} ${item.user.lastName}`}</div>
                   <div className="text-text-secondary text-sm">{moment(item.createdAt).format('DD/MM/YYYY')}</div>
                 </div>
                 <div className="flex flex-1 justify-between items-end gap-2">
@@ -164,6 +196,14 @@ const Feedback = ({review, content}: IFeedbackProps) => {
          <ArrowDown2 size={20} color="#71717B" />
        </Button>
      </div>
+     <ReviewDialog
+        open={openReview}
+        onOpenChange={setOpenReview}
+        onSubmit={(rating, comment) => {
+          // Xử lý gửi đánh giá ở đây
+          handleUpdateReview(rating, comment)
+        }}
+      />
     </div>
   )
 }

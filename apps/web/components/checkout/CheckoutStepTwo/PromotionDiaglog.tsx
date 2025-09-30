@@ -7,45 +7,36 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import React, { useState } from "react";
+import { usePayment } from '@/hooks/usePayment';
+import _ from 'lodash';
 
-export default function PromotionDialog() {
-  const [selectedVoucher, setSelectedVoucher] = useState<number | null>(null);
+export default function PromotionDialog({setSelectedVoucher, selectedVoucher, open, setOpen}: any) {
   const [promoCode, setPromoCode] = useState("");
+  const {data: voucherData, refetch} = usePayment().getPromotions({
+    code: promoCode,
+  });
+  const [value, setValue] = useState<any>({})
 
-  const vouchers = [
-    {
-      id: 1,
-      discount: "10%",
-      minOrder: "199k",
-      expiry: "31/12/2025",
-      used: "89%",
-    },
-    {
-      id: 2,
-      discount: "10%",
-      minOrder: "199k",
-      expiry: "31/12/2025",
-      used: "89%",
-    },
-    {
-      id: 3,
-      discount: "10%",
-      minOrder: "199k",
-      expiry: "31/12/2025",
-      used: "89%",
-    },
-  ];
+  const debounceSearch = _.debounce((value: string) => {
+    setPromoCode(value);
+  }, 500);
+
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    debounceSearch(e.target.value);
+  };
 
   const handleApply = () => {
-    // Xử lý logic áp dụng mã
+    setSelectedVoucher(value);
+    setOpen(false);
   };
 
   const handleCancel = () => {
     setSelectedVoucher(null);
     setPromoCode("");
+    setOpen(false);
   };
   return (
-    <Dialog>
+    <Dialog  open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="outline" className="h-[30px] text-sm">
           Chọn mã
@@ -62,8 +53,7 @@ export default function PromotionDialog() {
               type="text"
               placeholder="Nhập mã khuyến mãi"
               className="w-full p-2.5 pr-24 border border-zinc-300 rounded-md"
-              value={promoCode}
-              onChange={(e) => setPromoCode(e.target.value)}
+              onChange={handleSearchChange}
             />
             <button className="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1.5 text-white bg-green-600 rounded-md text-sm">
               Áp dụng
@@ -76,25 +66,36 @@ export default function PromotionDialog() {
             hàng của bạn.
           </p>
           <div className="space-y-3">
-            {vouchers.map((voucher) => (
+            {voucherData?.map((voucher) => (
               <div
-                key={voucher.id}
+                key={voucher?.id}
                 className="flex items-center border-zinc-300 justify-between p-4 border rounded-lg"
-                onClick={() => setSelectedVoucher(voucher.id)}
+                onClick={() => {
+                  setValue({
+                    id: voucher?.id,
+                    value: voucher?.value,
+                    type: voucher?.type,
+                    name: voucher?.name
+                  })
+                }}
               >
                 <div>
                   <div className="font-medium">
-                    Giảm {voucher.discount}, đơn hàng tối thiểu{" "}
-                    {voucher.minOrder}
-                  </div>
-                  <div className="text-sm text-gray-600">
-                    Ngày hết hạn: {voucher.expiry}. Đã dùng {voucher.used}
+                    {voucher?.name}, đơn hàng tối thiểu{" "}
+                    {voucher?.minimumOrderAmount || 0}đ
                   </div>
                 </div>
                 <input
                   type="radio"
-                  checked={selectedVoucher === voucher.id}
-                  onChange={() => setSelectedVoucher(voucher.id)}
+                  checked={value?.id === voucher?.id}
+                  onChange={() => {
+                    setValue({
+                      id: voucher?.id,
+                      value: voucher?.value,
+                      type: voucher?.type,
+                      name: voucher?.name
+                    })
+                  }}
                   className="w-5 h-5"
                 />
               </div>
@@ -102,9 +103,7 @@ export default function PromotionDialog() {
           </div>
 
           <div className="text-sm text-gray-600 mt-4">
-            {selectedVoucher
-              ? "1 Voucher đã được chọn"
-              : "0 Voucher đã được chọn"}
+            {value ? 1 : 0} Voucher đã được chọn
           </div>
 
           <div className="flex gap-3 mt-4">

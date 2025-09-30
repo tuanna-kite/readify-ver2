@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function ImageBook({url}: {url: string}) {
+export default function ImageBook({url, className}: {url: string; className?: string}) {
 
   return (
     <div className="relative">
@@ -8,7 +8,7 @@ export default function ImageBook({url}: {url: string}) {
         <img
           src={url}
           alt={url}
-          className="w-[60px] h-[90px] aspect-[3/4] object-cover"
+          className={`w-[60px] h-[90px] aspect-[3/4] object-cover ${className}`}
         />
       </div>
       <div style={{

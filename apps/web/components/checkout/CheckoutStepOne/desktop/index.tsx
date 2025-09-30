@@ -1,4 +1,4 @@
-import React, { Dispatch, SetStateAction, useMemo, useRef } from 'react';
+import React, { Dispatch, SetStateAction, useMemo, useRef, useState } from 'react';
 import IconTrash from "@/components/icons/IconTrash";
 import IconVoucher from "@/components/icons/IconVoucher";
 import { Button } from "@/components/ui/button";
@@ -28,10 +28,13 @@ export default function CheckoutStepOneDesktop({
 }: ICheckoutStepOneDesktopProps) {
   const { deleteCart } = useCart();
   const { ordersMutation } = useOrders();
-  const { setQrCodeUrl, setOrderId } = useCartStore();
+  const { setQrCodeUrl, setOrderId, setVoucher } = useCartStore();
   const params = useSearchParams();
   const slug = params.get('slug') as string;
   const router = useRouter();
+  const [selectedVoucher, setSelectedVoucher] = useState<any | null>(null);
+  const [open, setOpen] = useState(false);
+
   const handleNavigateToHome = () => {
     router.push(Routes.home);
   };
@@ -56,18 +59,21 @@ export default function CheckoutStepOneDesktop({
 
     ordersMutation.mutate({
       items: orderData || [],
-      isCart: !slug
+      isCart: !slug,
+      promotionIds: selectedVoucher ? [selectedVoucher.id] : []
     }, {
       onSuccess: (res) => {
         console.log("Order placed successfully:", res);
         setOrderId(res?.id);
         setQrCodeUrl(res?.payment?.qrCodeUrl);
-        setStep(1)
+        setStep(1);
+        setVoucher(selectedVoucher);
 
       },
       onError: (error) => {
         setQrCodeUrl('');
         setOrderId('');
+        setVoucher(null)
         console.error("Error placing order:", error);
       },
     });
@@ -78,6 +84,19 @@ export default function CheckoutStepOneDesktop({
       return total + item?.product?.price;
     }, 0);
   }, [cartData]);
+
+  const voucher = useMemo(() => {
+    if (selectedVoucher?.type === 'PERCENTAGE' && totalPrice) {
+      return totalPrice * selectedVoucher.value / 100;
+    }
+  }, [totalPrice, selectedVoucher])
+
+  const totalSale = useMemo(() => {
+    if (voucher && totalPrice) {
+      return totalPrice - voucher
+    }
+    return totalPrice;
+  }, [voucher, totalPrice])
 
   return (
     <div className="flex gap-[40px] w-full px-[5%]">
@@ -159,7 +178,7 @@ export default function CheckoutStepOneDesktop({
               </div>
             </div>
           </div>
-          <PromotionDialog />
+          <PromotionDialog open={open} setOpen={setOpen} setSelectedVoucher={setSelectedVoucher} selectedVoucher={selectedVoucher}/>
         </div>
         <div className="mt-6 pt-4 bg-[#F4F4F5] p-[24px] rounded-xl text-sm">
           <h3 className="font-bold text-lg">Thông tin thanh toán</h3>
@@ -173,19 +192,19 @@ export default function CheckoutStepOneDesktop({
           </div>
           <div className="flex justify-between mt-2">
             <span className="text-[#71717B]">Giảm giá</span>
-            <span>0đ</span>
+            <span>{formatCurrency(voucher)}đ</span>
           </div>
           <div className="flex justify-between mt-[12px]">
             <span className="text-[#71717B]">Voucher</span>
-            <span>0đ</span>
+            <span>{selectedVoucher?.name}</span>
           </div>
           <div className="flex justify-between my-2 border-t border-b border-[#E4E4E7] py-[10px]">
             <span className="text-[#71717B]">Tiết kiệm</span>
-            <span>0đ</span>
+            <span>{formatCurrency(voucher)}đ</span>
           </div>
           <div className="flex justify-between mt-2">
             <span className="text-[#71717B]">Tổng tiền</span>
-            <span>{formatCurrency(totalPrice)}đ</span>
+            <span>{formatCurrency(totalSale)}đ</span>
           </div>
           <div className="flex flex-col mt-[16px]">
             <Button

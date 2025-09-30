@@ -45,6 +45,30 @@ export enum EStatus {
   cancelled = 'CANCELLED'
 }
 
+export interface IPromotion {
+  id: string
+  createdAt: string
+  updatedAt: string
+  deletedAt: any
+  name: string
+  code: string
+  description: any
+  type: string
+  value: number
+  validFrom: any
+  validTo: any
+  usageLimit: any
+  usageCount: number
+  minimumOrderAmount: any
+  status: string
+  isForNewCustomers: boolean
+  isCombinable: boolean
+  products: any[]
+  categories: any[]
+  rules: any[]
+}
+
+
 export function usePayment() {
   const getPayment = (params: IRequestParams, options?: Omit<UseQueryOptions<IDataWithPagination<IPayment[]>, Error>, 'queryKey' | 'queryFn'>) => useQuery({
     queryKey: [PRODUCT_QUERY_KEY.products, params],
@@ -57,7 +81,19 @@ export function usePayment() {
     ...options
   });
 
+  const getPromotions = (params?: any, options?: Omit<UseQueryOptions<IPromotion[], Error>, 'queryKey' | 'queryFn'>) => useQuery({
+    queryKey: [PRODUCT_QUERY_KEY.products, params],
+    queryFn: async () => {
+      const response = await API_CLIENT.get<IPromotion[]>(ApiRoutes.payment.promotions, {
+        params: params
+      });
+      return response.data;
+    },
+    ...options
+  });
+
   return {
-    getPayment
+    getPayment,
+    getPromotions
   };
 }

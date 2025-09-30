@@ -6,14 +6,12 @@ import {
 import { ApiRoutes } from "@/lib/routes/ApiRoutes";
 
 async function PATCH(
-  data: Request,
-  { params }: { params: { id: string } }
+  data: Request
 ) {
   try {
-    const { id } = params;
-    const body = await data.json();
-    const API = await getServerAxios();
-    const res = await API.patch(ApiRoutes.users.userMe, body);
+    const formData = await data.formData();
+    const API = await getServerAxios({contentType: 'multipart/form-data'});
+    const res = await API.patch(ApiRoutes.users.changeAvatar, formData);
     
     return handleSuccessResponse(res.data);
   } catch (error: unknown) {

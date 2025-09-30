@@ -1,7 +1,9 @@
 export class ApiRoutes {
   static auth = {
     signIn: "/auth/sign-in",
+    signInGoogle: "/auth/firebase",
     signUp: "/auth/sign-up",
+    signOut: "/auth/sign-out",
     forgotPassword: '/auth/forgot-password',
     sendEmailVerification: "/auth/send-email-verification",
     verification: "/auth/verification",
@@ -24,6 +26,9 @@ export class ApiRoutes {
     popular: "/products/popular",
     exclusive: "/products/exclusive",
     flashSale: "/products/on-sale",
+    checkBuyId: (slug: string) => `/products/${slug}/check-buyer`,
+    favorite: 'favorites',
+    favoritePaginate: '/favorites/paginate',
     read: (slug?: string) => `/products/${slug}/read`,
     productBySlug: (slug: string) => `/products/slug/${slug}`,
     searchTerm: (searchTerm: string) => `/products/search/${searchTerm}`,
@@ -54,12 +59,20 @@ export class ApiRoutes {
     payment: "/payments",
     paymentById: (id?: string) => `/payments/${id}`,
     paymentPaginate: '/payments/paginate',
+    promotions: '/promotions',
   }
 
   static orders = {
     orders: "/orders",
     ordersPaginate: "/orders/paginate",
+    ordersItemsPaginate: "/order-items/paginate",
     orderById: (id?: string) => `/orders/${id}`,
+  }
+
+  static read = {
+    read: '/read-progresses',
+    readPagination: '/read-progresses/paginate',
+    readById: (id?: string) => `/read-progresses/${id}`,
   }
 
   static users = {

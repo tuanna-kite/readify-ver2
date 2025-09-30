@@ -1,8 +1,6 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import API_CLIENT from "@/lib/apis/api-client";
 import { useAuthStore } from "@/store/useAuthStore";
-import { useRouter } from "next/navigation";
-import { Routes } from "@/lib/routes/routes";
 import { ApiRoutes } from "@/lib/routes/ApiRoutes";
 import { queryClient } from "@/context/QueryBuilder";
 import { ISignUpData, ISignUpResponse } from "@/lib/apis/interfaces";
@@ -13,7 +11,27 @@ import { useCartStore } from '@/store/useCartStore';
 export function useAuth() {
   const { setUser, signOut } = useAuthStore();
   const {clearCart} = useCartStore();
-  const router = useRouter();
+
+  const signInGoogleMutation = useMutation({
+    mutationFn: async (idToken: string) => {
+      // Login and save tokens in HttpCookies
+      await API_CLIENT.post(ApiRoutes.auth.signInGoogle, {
+        idToken
+      });
+
+      // Get User and forward to onSuccess
+      const getUserRes = await API_CLIENT.get(ApiRoutes.auth.me);
+      return getUserRes.data;
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: [USER_QUERY_KEY.user] });
+      // ✅ Store user in Zustand
+      // router.push(Routes.home); // ✅ Redirect after login
+    },
+    onError: () => {
+      toast.error("Thông tin đăng nhập không hợp lệ");
+    },
+  });
 
   // ✅ Mutation for sign in
   const signInMutation = useMutation({
@@ -70,7 +88,6 @@ export function useAuth() {
       await queryClient.invalidateQueries({ queryKey: [USER_QUERY_KEY.user] }); // ✅ Clear React Query cache
       signOut(); // ✅ Clear Zustand store
       clearCart()
-      router.push(Routes.home); // ✅ Redirect to login page
       toast.success("Đăng xuất thành công");
     },
   });
@@ -116,6 +133,7 @@ export function useAuth() {
     userQuery,
     signUpMutation,
     sendEmailVerificationMutation,
-    forgotPasswordMutation
+    forgotPasswordMutation,
+    signInGoogleMutation
   };
 }

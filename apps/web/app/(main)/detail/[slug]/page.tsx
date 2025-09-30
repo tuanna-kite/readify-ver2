@@ -10,6 +10,7 @@ import { useReview } from '@/hooks/useReview';
 import About from '@/components/home/products/detail/About';
 import Feedback from '@/components/home/products/detail/Feedback';
 import Favorite from '@/components/home/products/detail/Favorite';
+import { useOpenDialogStore } from '@/store/useOpenDialog';
 
 function DetailProduct() {
   const params = useParams();
@@ -21,7 +22,7 @@ function DetailProduct() {
 
   const {data: detail} = useProducts().getProductBySlug(slug);
 
-  const {data: reviewData} = useReview().getReviewById(detail?.id, {
+  const {data: reviewData, refetch: refetchReview} = useReview().getReviewById(detail?.id, {
     enabled: !!detail
   })
 
@@ -53,7 +54,7 @@ function DetailProduct() {
         <div className="basis-2/3 flex flex-col gap-12">
           <Details content={detail} reviewData={reviewData}/>
           <About content={detail}/>
-          <Feedback content={detail} review={reviewData}/>
+          <Feedback content={detail} refetchReview={refetchReview} review={reviewData}/>
         </div>
       </div>
 

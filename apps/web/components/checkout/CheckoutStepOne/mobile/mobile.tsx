@@ -1,6 +1,6 @@
 import IconVoucher from "@/components/icons/IconVoucher";
 import { Button } from "@/components/ui/button";
-import React, { Dispatch, SetStateAction, useMemo } from "react";
+import React, { Dispatch, SetStateAction, useMemo, useState } from 'react';
 import IconTrash from "@/components/icons/IconTrash";
 import { IProduct } from "@/hooks/useProduct";
 import { ICart, useCart } from '@/hooks/useCart';
@@ -16,6 +16,7 @@ import {
 import { formatCurrency } from "@/ultils";
 import { useOrders } from '@/hooks/useOrders';
 import { useCartStore } from '@/store/useCartStore';
+import PromotionDialog from '@/components/checkout/CheckoutStepTwo/PromotionDiaglog';
 
 interface ICheckoutStepOneMobileProps {
   setStep: Dispatch<SetStateAction<number>>;
@@ -32,6 +33,9 @@ export default function CheckoutStepOneMobile({
   const params = useSearchParams();
   const slug = params.get('slug') as string;
   const router = useRouter();
+  const [selectedVoucher, setSelectedVoucher] = useState<any | null>(null);
+  const [open, setOpen] = useState(false);
+
 
   const handleNavigateToHome = () => {
     router.push(Routes.home);
@@ -57,7 +61,8 @@ export default function CheckoutStepOneMobile({
 
     ordersMutation.mutate({
       items: orderData || [],
-      isCart: !slug
+      isCart: !slug,
+      promotionIds: selectedVoucher ? [selectedVoucher.id] : []
     }, {
       onSuccess: (res) => {
         console.log("Order placed successfully:", res);
@@ -77,6 +82,19 @@ export default function CheckoutStepOneMobile({
       return total + item?.product.price;
     }, 0);
   }, [cartData]);
+
+  const voucher = useMemo(() => {
+    if (selectedVoucher?.type === 'PERCENTAGE' && totalPrice) {
+      return totalPrice * selectedVoucher.value / 100;
+    }
+  }, [totalPrice, selectedVoucher])
+
+  const totalSale = useMemo(() => {
+    if (voucher && totalPrice) {
+      return totalPrice - voucher
+    }
+    return totalPrice;
+  }, [voucher, totalPrice])
 
   return (
     <div className="w-full px-[24px]">
@@ -136,9 +154,7 @@ export default function CheckoutStepOneMobile({
               </div>
             </div>
           </div>
-          <Button variant="outline" className="h-[30px] text-sm">
-            Chọn mã
-          </Button>
+          <PromotionDialog open={open} setOpen={setOpen} setSelectedVoucher={setSelectedVoucher} selectedVoucher={selectedVoucher}/>
         </div>
         <div className="mt-6 pt-4 bg-[#F4F4F5] p-[24px] rounded-xl text-sm">
           <h3 className="font-bold text-lg">Thông tin thanh toán</h3>
@@ -152,15 +168,15 @@ export default function CheckoutStepOneMobile({
           </div>
           <div className="flex justify-between mt-2">
             <span className="text-[#71717B]">Giảm giá</span>
-            <span>0đ</span>
+            <span>{formatCurrency(voucher)}đ</span>
           </div>
           <div className="flex justify-between mt-[12px]">
             <span className="text-[#71717B]">Voucher</span>
-            <span>0đ</span>
+            <span>{selectedVoucher?.name}</span>
           </div>
           <div className="flex justify-between my-2 border-t border-b border-[#E4E4E7] py-[10px]">
             <span className="text-[#71717B]">Tiết kiệm</span>
-            <span>0đ</span>
+            <span>{formatCurrency(voucher)}đ</span>
           </div>
           <div className="flex justify-between mt-2">
             <span className="text-[#71717B]">Tổng tiền</span>

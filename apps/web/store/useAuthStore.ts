@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { IUser } from '@/context/AuthProvider';
+import { deleteCookie } from 'cookies-next';
 
 interface AuthState {
   user: IUser | null;
@@ -12,5 +13,11 @@ export const useAuthStore = create<AuthState>((set) => ({
   user: null,
   isAuthenticated: false,
   setUser: (user) => set({ user, isAuthenticated: !!user }),
-  signOut: () => set({ user: null, isAuthenticated: false }),
+  signOut: async () => {
+    // Xóa cookies ở phía client
+    deleteCookie('accessToken');
+    deleteCookie('refreshToken');
+    
+    set({ user: null, isAuthenticated: false })
+  },
 }));

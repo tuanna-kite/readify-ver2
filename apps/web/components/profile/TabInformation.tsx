@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -10,6 +10,9 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAuthContext } from '@/context/AuthProvider';
 import { useUsers } from '@/hooks/useUsers';
+import { useAuthStore } from '@/store/useAuthStore';
+import { useProvinces, useDistricts, useWards } from '@/hooks/useLocation';
+import toast from 'react-hot-toast';
 
 const InformationSchema = z.object({
   name: z.string().min(1, { message: 'Tên không được để trống' }),
@@ -24,8 +27,12 @@ const InformationSchema = z.object({
 
 export default function TabInformation() {
   const { user, isAuthenticated, signOut } = useAuthContext();
-  const [avatar, setAvatar] = useState<string | null>('/images/avatar-author.png');
+  const {setUser} = useAuthStore();
+  const [avatar, setAvatar] = useState<string | null>(user?.avatarUrl);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [provinceQuery, setProvinceQuery] = useState('');
+  const [districtQuery, setDistrictQuery] = useState('');
+
   const {
     register, setValue,
     watch, handleSubmit, formState: { errors, isSubmitting },
@@ -43,11 +50,29 @@ export default function TabInformation() {
     },
   });
 
+  const { data: provincesData } = useProvinces();
+  const { data: districtsData } = useDistricts(provinceQuery);
+  const { data: wardsData } = useWards(districtQuery);
+
+  const {changeAvatarMutation} = useUsers();
+
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
       const imageUrl = URL.createObjectURL(file);
-      setAvatar(imageUrl); // Cập nhật ảnh hiển thị
+
+      const formData = new FormData();
+      formData.append('file', file)
+
+      changeAvatarMutation.mutate(formData, {
+        onSuccess: (data) => {
+          setUser(data);
+          setAvatar(imageUrl); // Cập nhật ảnh hiển thị
+        },
+        onError: (error) => {
+          console.error('Cập nhật ảnh thất bại', error);
+        },
+      });
     }
   };
 
@@ -59,9 +84,31 @@ export default function TabInformation() {
 
   const onSubmit = (data: any) => {
     console.log('Cập nhật thông tin', data);
-
-    patchUserMutation.mutate(data);
+    patchUserMutation.mutate(data, {
+      onSuccess: (res) => {
+        setUser(res);
+        toast.success('Cập nhật thông tin thành công');
+      }
+    });
   };
+
+  useEffect(() => {
+    if (user?.city && provincesData?.data?.length) {
+      const selectedProvince = provincesData.data.find((province) => province.name === user.city);
+      if (selectedProvince) {
+        setProvinceQuery(selectedProvince.id);
+      }
+    }
+  }, [user?.city, provincesData]);
+
+  useEffect(() => {
+    if (user?.district && districtsData?.data?.length) {
+      const selectedDistrict = districtsData.data.find((district) => district.name === user.district);
+      if (selectedDistrict) {
+        setDistrictQuery(selectedDistrict.id);
+      }
+    }
+  }, [user?.district, districtsData]);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
@@ -86,9 +133,9 @@ export default function TabInformation() {
           <Button variant="outline" className="rounded-full" onClick={handleUploadClick}>
             Tải lên hình ảnh mới
           </Button>
-          <Button className="rounded-full bg-[#F4F4F5] text-black w-[80px]" onClick={() => setAvatar(null)}>
-            Xóa
-          </Button>
+          {/*<Button className="rounded-full bg-[#F4F4F5] text-black w-[80px]" onClick={() => setAvatar(null)}>*/}
+          {/*  Xóa*/}
+          {/*</Button>*/}
         </div>
       </div>
 
@@ -101,7 +148,7 @@ export default function TabInformation() {
         <div>
           <label className="block text-sm font-medium mb-[8px]">Số điện thoại</label>
           <Input {...register('phone')} placeholder="Nhập số điện thoại" className="border-[#D4D4D8]" />
-          {errors.phone && <p className="text-red-500 text-sm">{errors?.phone?.message}</p>}
+          {errors.phone && <p className="text-red-500 text-sm">{errors?.phone?.message as any}</p>}
         </div>
 
         {/* Ngày sinh & Giới tính: Chuyển thành cột khi mobile */}
@@ -138,52 +185,82 @@ export default function TabInformation() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <label className="block text-sm font-medium mb-[8px]">Tỉnh/Thành Phố</label>
-            <Select onValueChange={(value) => setValue('city', value)}
-                    defaultValue={watch('city')}>
+            <Select 
+              onValueChange={(value) => {
+                setValue('city', value);
+                const selectedProvince = provincesData?.data.find((province) => province.name === value);
+                setProvinceQuery(selectedProvince?.id as any);
+                setDistrictQuery('');
+                setValue('district', '');
+                setValue('ward', '');
+              }}
+              defaultValue={watch('city')}
+            >
               <SelectTrigger className="h-[48px] border-[#D4D4D8] text-[#9F9FA9]">
                 <SelectValue placeholder="Tỉnh/Thành Phố" />
               </SelectTrigger>
-              <SelectContent className="bg-white">
-                <SelectItem value="hanoi">Hà Nội</SelectItem>
-                <SelectItem value="hochiminh">Hồ Chí Minh</SelectItem>
+              <SelectContent position="popper" sideOffset={10} className="bg-white overflow-y-auto max-h-[50vh] overflow-scroll">
+                {provincesData?.data.map((province) => (
+                  <SelectItem key={province.id} value={province.name}>
+                    {province.name}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
-            {errors.city && <p className="text-red-500 text-sm">{errors.city.message}</p>}
+            {errors.city && <p className="text-red-500 text-sm">{errors.city.message as any}</p>}
           </div>
           <div>
             <label className="block text-sm font-medium mb-[8px]">Quận/Huyện</label>
-            <Select onValueChange={(value) => setValue('district', value)}
-                    defaultValue={watch('district')}>
+            <Select
+              disabled={!provinceQuery}
+              onValueChange={(value) => {
+                setValue('district', value);
+                const selectedDistrict = districtsData?.data.find((district) => district.name === value);
+                setDistrictQuery(selectedDistrict?.id as any);
+                setValue('ward', '');
+              }}
+              defaultValue={watch('district')}
+            >
               <SelectTrigger className="h-[48px] border-[#D4D4D8] text-[#9F9FA9]">
                 <SelectValue placeholder="Quận/Huyện" />
               </SelectTrigger>
               <SelectContent className="bg-white">
-                <SelectItem value="district1">Quận 1</SelectItem>
-                <SelectItem value="district2">Quận 2</SelectItem>
+                {districtsData?.data.map((district: { id: string; name: string }) => (
+                  <SelectItem key={district.id} value={district.name}>
+                    {district.name}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
-            {errors.district && <p className="text-red-500 text-sm">{errors.district.message}</p>}
+            {errors.district && <p className="text-red-500 text-sm">{errors.district.message as any}</p>}
           </div>
           <div>
             <label className="block text-sm font-medium mb-[8px]">Phường/Xã/Thị Trấn</label>
-            <Select onValueChange={(value) => setValue('ward', value)}
+            <Select
+              disabled={!districtQuery}
+              onValueChange={(value) => {
+              setValue('ward', value);
+            }}
                     defaultValue={watch('ward')}>
               <SelectTrigger className="h-[48px] border-[#D4D4D8] text-[#9F9FA9]">
                 <SelectValue placeholder="Phường/Xã/Thị Trấn" />
               </SelectTrigger>
               <SelectContent className="bg-white">
-                <SelectItem value="ward1">Phường 1</SelectItem>
-                <SelectItem value="ward2">Phường 2</SelectItem>
+                {wardsData?.data.map((ward: { id: string; name: string }) => (
+                  <SelectItem key={ward.id} value={ward.name}>
+                    {ward.name}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
-            {errors.address && <p className="text-red-500 text-sm">{errors.address.message}</p>}
+            {errors.address && <p className="text-red-500 text-sm">{errors.address.message as any}</p>}
           </div>
         </div>
 
         <div>
           <label className="block text-sm font-medium mb-[8px]">Địa chỉ chi tiết</label>
           <Input {...register('address')} placeholder="Địa chỉ chi tiết" className="border-[#D4D4D8]" />
-          {errors.address && <p className="text-red-500 text-sm">{errors.address.message}</p>}
+          {errors.address && <p className="text-red-500 text-sm">{errors.address.message as any}</p>}
         </div>
       </div>
 

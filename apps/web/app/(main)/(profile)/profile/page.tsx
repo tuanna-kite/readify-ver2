@@ -14,11 +14,19 @@ import TabPassword from '@/components/profile/TabPassword';
 import TabHistory from '@/components/profile/TabHistory';
 import { useAuthContext } from '@/context/AuthProvider';
 import { IconLogOut } from '@/components/icons/tab-profile/IconLougout';
+import { useAuthStore } from '@/store/useAuthStore';
+import { useAuth } from '@/hooks/useAuth';
+import { useRouter } from 'next/navigation';
+import { Routes } from '@/lib/routes/routes';
 
 
 export default function Profile() {
   const [selectedTab, setSelectedTab] = useState('Tổng quan');
-  const { user, isAuthenticated, signOut } = useAuthContext();
+  const { isAuthenticated } = useAuthContext();
+  const { signOut, user } = useAuthStore();
+  const router = useRouter();
+
+  const {signOutMutation} = useAuth();
 
   const listTabs = [
     {
@@ -53,20 +61,21 @@ export default function Profile() {
       onClick: () => {
         if (isAuthenticated) {
           signOut();
+          signOutMutation.mutate();
+          router.push(Routes.home)
         }
       }
     }
   ]
-
   return (
     <div className="pt-[100px] flex justify-center items-center w-full">
       <div className="flex flex-col md:flex-row p-6 md:pr-[10%] md:pl-[10%] bg-white rounded-lg w-full mx-auto">
         {/* Sidebar */}
         <div className="md:w-1/4 w-full md:border-none p-4">
           <div className="flex items-center space-x-3">
-            <Image width={48} height={48} className="rounded-full object-cover" src="/images/avatar-author.png" alt="avatar" />
+            <Image width={48} height={48} className="rounded-full object-cover w-[48px] h-[48px]" src={user?.avatarUrl ?? "/images/avatar-author.png"} alt="avatar" />
             <div>
-              <h2 className="text-lg font-semibold">Trần Lâm</h2>
+              <h2 className="text-lg font-semibold">{`${user?.firstName} ${user?.lastName}`}</h2>
               <p className="text-sm text-gray-500">Người dùng</p>
             </div>
           </div>
