@@ -1,5 +1,4 @@
 import { create } from "zustand";
-import { IProduct } from '@/hooks/useProduct';
 
 interface DialogState {
   openSignIn: boolean;

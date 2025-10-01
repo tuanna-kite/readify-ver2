@@ -2,7 +2,7 @@
   "name": "admins",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack --port 3001",
+    "dev": "next dev --turbopack --port 3333",
     "build": "next build",
     "start": "next start",
     "lint": "next lint --max-warnings 0",
