@@ -8,7 +8,8 @@ export enum EPaymentMethod {
 
 export enum EPaymentProvider {
   MOMO = 'MOMO',
-  VNPAY  = 'VNPAY  ',
+  VNPAY  = 'VNPAY',
+  MANUAL  = 'MANUAL',
 }
 
 export const EPaymentMethodMapProvider: Record<EPaymentMethod, EPaymentProvider[]> = {

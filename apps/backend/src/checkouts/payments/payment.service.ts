@@ -15,6 +15,7 @@ import { Request } from 'express';
 import { InjectRepository } from '@nestjs/typeorm';
 import { PaginationService } from '../../common/services/pagination.service';
 import { ListPaymentDto } from './dtos/list-payment.dto';
+ 
 
 @Injectable()
 export class PaymentService {
@@ -126,5 +127,43 @@ export class PaymentService {
       limit,
       request,
     );
+  }
+
+  async approveManual(paymentId: string) {
+    const queryRunner = this.entityManager.connection.createQueryRunner();
+    await queryRunner.connect();
+    await queryRunner.startTransaction();
+    try {
+      const paymentRepository = queryRunner.manager.getRepository(Payment);
+      const orderRepository = queryRunner.manager.getRepository(Order);
+
+      const payment = await paymentRepository.findOne({
+        where: { id: paymentId },
+      });
+      if (!payment) {
+        throw new Error('Payment not found');
+      }
+
+      const order = await orderRepository.findOne({
+        where: { id: payment.orderId },
+      });
+      if (!order) {
+        throw new Error('Order not found');
+      }
+
+      order.status = EOrderStatus.COMPLETED;
+      payment.status = EPaymentStatus.COMPLETED;
+
+      await orderRepository.save(order);
+      await paymentRepository.save(payment);
+
+      await queryRunner.commitTransaction();
+      return payment;
+    } catch (error) {
+      await queryRunner.rollbackTransaction();
+      throw error;
+    } finally {
+      await queryRunner.release();
+    }
   }
 }
