@@ -12,7 +12,7 @@
   --primary-300: #e7ceb3;
   --primary-400: #e0c09c;
   --primary-500: #d9b485;
-  --primary-600: #d2a96e;
+  --primary-600: #800020;
   --primary-700: #a88758;
   --primary-800: #7e6542;
   --primary-900: #54442c;
@@ -30,6 +30,7 @@
 
   /*Custom*/
   --all-zinc-900: #18181B;
+  --dark-5: #6B7280
 }
 
 .dark {

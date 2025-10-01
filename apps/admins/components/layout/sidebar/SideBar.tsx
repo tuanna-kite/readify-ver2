@@ -1,36 +1,41 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import {
-  LayoutDashboard,
-  ShoppingBag,
-  List,
-  Package,
-  ShoppingCart,
-  Truck,
-  Users,
-  UserCircle,
-  FileText,
-  Settings,
-  LogOut,
-  ChevronRight,
-  ChevronDown,
-} from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
+import type { IconProps as IconsaxIconProps } from "iconsax-react";
+import {
+  BagHappy,
+  Box,
+  Chart,
+  Convertshape,
+  Document,
+  Grid4,
+  Layer,
+  LogoutCurve,
+  Setting2,
+  User,
+  UserAdd,
+} from "iconsax-react";
 
-type LucideIconComponent = React.ComponentType<{ className?: string }>;
+type IconComponent = React.ComponentType<{
+  className?: string;
+  size?: number | string;
+  color?: string;
+  variant?: IconsaxIconProps["variant"];
+}>;
 
 type SidebarLink = { label: string; href: string };
-type SidebarItem = { icon: LucideIconComponent; label: string; href: string };
+type SidebarItem = { icon: IconComponent; label: string; href: string };
 type ExpandedMenus = Record<
-  | "sanPham"
-  | "danhMuc"
-  | "thuocTinh"
-  | "donHang"
-  | "giaoDich"
-  | "nguoiDung"
-  | "vaiTro",
+  | "products"
+  | "categories"
+  | "attributes"
+  | "orders"
+  | "transactions"
+  | "users"
+  | "roles",
   boolean
 >;
 
@@ -39,13 +44,13 @@ export default function ReadifySidebar(): React.ReactElement {
   const currentPath = usePathname();
 
   const [expandedMenus, setExpandedMenus] = useState<ExpandedMenus>({
-    sanPham: false,
-    danhMuc: false,
-    thuocTinh: false,
-    donHang: false,
-    giaoDich: false,
-    nguoiDung: false,
-    vaiTro: false,
+    products: false,
+    categories: false,
+    attributes: false,
+    orders: false,
+    transactions: false,
+    users: false,
+    roles: false,
   });
 
   const isActive = (href: string): boolean => currentPath === href;
@@ -57,13 +62,13 @@ export default function ReadifySidebar(): React.ReactElement {
   // Auto expand menu nếu có submenu active
   useEffect(() => {
     setExpandedMenus({
-      sanPham: hasActiveSubmenu(sanPhamSubmenu),
-      danhMuc: hasActiveSubmenu(danhMucSubmenu),
-      thuocTinh: hasActiveSubmenu(thuocTinhSubmenu),
-      donHang: hasActiveSubmenu(donHangSubmenu),
-      giaoDich: hasActiveSubmenu(giaoDichSubmenu),
-      nguoiDung: hasActiveSubmenu(nguoiDungSubmenu),
-      vaiTro: hasActiveSubmenu(vaiTroSubmenu),
+      products: hasActiveSubmenu(productsSubmenu),
+      categories: hasActiveSubmenu(categoriesSubmenu),
+      attributes: hasActiveSubmenu(attributesSubmenu),
+      orders: hasActiveSubmenu(ordersSubmenu),
+      transactions: hasActiveSubmenu(transactionsSubmenu),
+      users: hasActiveSubmenu(usersSubmenu),
+      roles: hasActiveSubmenu(rolesSubmenu),
     });
   }, [currentPath]);
 
@@ -83,51 +88,51 @@ export default function ReadifySidebar(): React.ReactElement {
   };
 
   const menuItems: SidebarItem[] = [
-    { icon: LayoutDashboard, label: "Bảng điều khiển", href: "/dashboard" },
+    { icon: Grid4, label: "Bảng điều khiển", href: "/dashboard" },
   ];
 
-  const sanPhamSubmenu: SidebarLink[] = [
+  const productsSubmenu: SidebarLink[] = [
     { label: "Danh sách", href: "/products" },
     { label: "Thêm sản phẩm", href: "/create-product" },
   ];
 
-  const danhMucSubmenu: SidebarLink[] = [
+  const categoriesSubmenu: SidebarLink[] = [
     { label: "Danh sách", href: "/category" },
     { label: "Thêm danh mục", href: "/create-category" },
   ];
 
-  const thuocTinhSubmenu: SidebarLink[] = [
+  const attributesSubmenu: SidebarLink[] = [
     { label: "Danh sách", href: "/property" },
     { label: "Thêm thuộc tính", href: "/create-property" },
   ];
 
-  const donHangSubmenu: SidebarLink[] = [
+  const ordersSubmenu: SidebarLink[] = [
     { label: "Danh sách", href: "/orders" },
     { label: "Chi tiết đơn hàng", href: "/order-detail" },
   ];
 
-  const giaoDichSubmenu: SidebarLink[] = [
+  const transactionsSubmenu: SidebarLink[] = [
     { label: "Danh sách", href: "/transactions" },
     { label: "Chi tiết giao dịch", href: "/transaction-detail" },
   ];
 
-  const nguoiDungSubmenu: SidebarLink[] = [
+  const usersSubmenu: SidebarLink[] = [
     { label: "Quản trị viên", href: "/admins" },
     { label: "Khách hàng", href: "/customer" },
     { label: "Thêm người dùng", href: "/add-customer" },
   ];
 
-  const vaiTroSubmenu: SidebarLink[] = [
+  const rolesSubmenu: SidebarLink[] = [
     { label: "Danh sách", href: "/role" },
     { label: "Thêm vai trò", href: "/create-role" },
   ];
 
-  const taiChinhItems: SidebarItem[] = [
-    { icon: FileText, label: "Báo cáo", href: "/report" },
+  const financeItems: SidebarItem[] = [
+    { icon: Chart, label: "Báo cáo", href: "/report" },
   ];
 
-  const caiDatItems: SidebarItem[] = [
-    { icon: Settings, label: "Cài đặt", href: "/settings" },
+  const settingsItems: SidebarItem[] = [
+    { icon: Setting2, label: "Cài đặt", href: "/settings" },
   ];
 
   const MenuItemWithSubmenu = ({
@@ -136,7 +141,7 @@ export default function ReadifySidebar(): React.ReactElement {
     submenu,
     menuKey,
   }: {
-    icon: LucideIconComponent;
+    icon: IconComponent;
     label: string;
     submenu: SidebarLink[];
     menuKey: keyof ExpandedMenus;
@@ -150,23 +155,29 @@ export default function ReadifySidebar(): React.ReactElement {
           onClick={() => toggleMenu(menuKey)}
           className={`w-full flex items-center justify-between px-3 py-2 rounded-lg transition-colors ${
             hasActive
-              ? "bg-red-50 text-red-600 hover:bg-red-100"
-              : "text-gray-700 hover:bg-gray-100"
+              ? "bg-primary/8 text-primary hover:bg-red-100"
+              : "text-dark-5 hover:bg-gray-100"
           }`}
         >
           <div className="flex items-center gap-3">
-            <Icon className={`w-5 h-5 ${hasActive ? "text-red-600" : ""}`} />
-            <span className={`text-sm ${hasActive ? "font-medium" : ""}`}>
+            <Icon
+              size={24}
+              color={hasActive ? "#800020" : "#6B7280"}
+              variant={hasActive ? "Bold" : undefined}
+            />
+            <span
+              className={`text-sm ${hasActive ? "font-medium text-primary" : "text-[#6B7280]"}`}
+            >
               {label}
             </span>
           </div>
           {isExpanded ? (
             <ChevronDown
-              className={`w-4 h-4 ${hasActive ? "text-red-600" : "text-gray-400"}`}
+              className={`w-4 h-4 ${hasActive ? "text-primary" : "text-[#9CA3AF]"}`}
             />
           ) : (
             <ChevronRight
-              className={`w-4 h-4 ${hasActive ? "text-red-600" : "text-gray-400"}`}
+              className={`w-4 h-4 ${hasActive ? "text-primary" : "text-[#9CA3AF]"}`}
             />
           )}
         </button>
@@ -179,8 +190,8 @@ export default function ReadifySidebar(): React.ReactElement {
                 onClick={() => handleNavigation(item.href)}
                 className={`w-full text-left px-3 py-2 text-sm rounded-lg transition-colors ${
                   isActive(item.href)
-                    ? "bg-red-50 text-red-600 font-medium"
-                    : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+                    ? "text-primary font-medium"
+                    : "text-[#6B7280] hover:text-gray-900 hover:bg-gray-50"
                 }`}
               >
                 {item.label}
@@ -197,7 +208,6 @@ export default function ReadifySidebar(): React.ReactElement {
       {/* Logo */}
       <div className="p-6">
         <Image src="icons/logo.svg" alt="Logo" width={204} height={48} />
-
       </div>
       {/* Menu Items */}
       <div className="flex-1 overflow-y-auto py-4">
@@ -209,98 +219,102 @@ export default function ReadifySidebar(): React.ReactElement {
               onClick={() => handleNavigation(item.href)}
               className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
                 isActive(item.href)
-                  ? "bg-red-50 text-red-600 font-medium"
-                  : "text-gray-700 hover:bg-gray-100"
+                  ? "bg-primary/8 text-primary font-medium"
+                  : "text-dark-5 hover:bg-gray-100"
               }`}
             >
               <item.icon
-                className={`w-5 h-5 ${isActive(item.href) ? "text-red-600" : ""}`}
+                size={24}
+                color={isActive(item.href) ? "#800020" : "#6B7280"}
+                variant={isActive(item.href) ? "Bold" : undefined}
               />
-              <span className="text-sm">{item.label}</span>
+              <span className="text-[#6B7280]">{item.label}</span>
             </button>
           ))}
         </div>
 
         {/* BÁN HÀNG */}
         <div className="px-3 mb-4">
-          <div className="text-xs font-semibold text-gray-400 px-3 mb-2">
+          <div className="text-xs font-semibold text-[#9CA3AF] px-3 mb-2">
             BÁN HÀNG
           </div>
 
           <MenuItemWithSubmenu
-            icon={ShoppingBag}
+            icon={BagHappy}
             label="Sản phẩm"
-            submenu={sanPhamSubmenu}
-            menuKey="sanPham"
+            submenu={productsSubmenu}
+            menuKey="products"
           />
 
           <MenuItemWithSubmenu
-            icon={List}
+            icon={Layer}
             label="Danh mục"
-            submenu={danhMucSubmenu}
-            menuKey="danhMuc"
+            submenu={categoriesSubmenu}
+            menuKey="categories"
           />
 
           <MenuItemWithSubmenu
-            icon={Package}
+            icon={Box}
             label="Thuộc tính"
-            submenu={thuocTinhSubmenu}
-            menuKey="thuocTinh"
+            submenu={attributesSubmenu}
+            menuKey="attributes"
           />
 
           <MenuItemWithSubmenu
-            icon={ShoppingCart}
+            icon={Document}
             label="Đơn hàng"
-            submenu={donHangSubmenu}
-            menuKey="donHang"
+            submenu={ordersSubmenu}
+            menuKey="orders"
           />
 
           <MenuItemWithSubmenu
-            icon={Truck}
+            icon={Convertshape}
             label="Giao dịch"
-            submenu={giaoDichSubmenu}
-            menuKey="giaoDich"
+            submenu={transactionsSubmenu}
+            menuKey="transactions"
           />
         </div>
 
         {/* NGƯỜI DÙNG */}
         <div className="px-3 mb-4">
-          <div className="text-xs font-semibold text-gray-400 px-3 mb-2">
+          <div className="text-xs font-semibold text-[#9CA3AF] px-3 mb-2">
             NGƯỜI DÙNG
           </div>
 
           <MenuItemWithSubmenu
-            icon={Users}
+            icon={User}
             label="Người dùng"
-            submenu={nguoiDungSubmenu}
-            menuKey="nguoiDung"
+            submenu={usersSubmenu}
+            menuKey="users"
           />
 
           <MenuItemWithSubmenu
-            icon={UserCircle}
+            icon={UserAdd}
             label="Vai trò"
-            submenu={vaiTroSubmenu}
-            menuKey="vaiTro"
+            submenu={rolesSubmenu}
+            menuKey="roles"
           />
         </div>
 
         {/* TÀI CHÍNH */}
         <div className="px-3 mb-4">
-          <div className="text-xs font-semibold text-gray-400 px-3 mb-2">
+          <div className="text-xs font-semibold text-[#9CA3AF] px-3 mb-2">
             TÀI CHÍNH
           </div>
-          {taiChinhItems.map((item, index) => (
+          {financeItems.map((item, index) => (
             <button
               key={index}
               onClick={() => handleNavigation(item.href)}
               className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
                 isActive(item.href)
-                  ? "bg-red-50 text-red-600 font-medium"
-                  : "text-gray-700 hover:bg-gray-100"
+                  ? "bg-primary/8 text-primary font-medium"
+                  : "text-[#6B7280] hover:bg-gray-100"
               }`}
             >
               <item.icon
-                className={`w-5 h-5 ${isActive(item.href) ? "text-red-600" : ""}`}
+                size={24}
+                color={isActive(item.href) ? "#800020" : "#6B7280"}
+                variant={isActive(item.href) ? "Bold" : undefined}
               />
               <span className="text-sm">{item.label}</span>
             </button>
@@ -309,21 +323,23 @@ export default function ReadifySidebar(): React.ReactElement {
 
         {/* CÀI ĐẶT */}
         <div className="px-3">
-          <div className="text-xs font-semibold text-gray-400 px-3 mb-2">
+          <div className="text-xs font-semibold text-[#9CA3AF] px-3 mb-2">
             CÀI ĐẶT
           </div>
-          {caiDatItems.map((item, index) => (
+          {settingsItems.map((item, index) => (
             <button
               key={index}
               onClick={() => handleNavigation(item.href)}
               className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
                 isActive(item.href)
-                  ? "bg-red-50 text-red-600 font-medium"
-                  : "text-gray-700 hover:bg-gray-100"
+                  ? "bg-primary/8 text-primary font-medium"
+                  : "text-[#6B7280] hover:bg-gray-100"
               }`}
             >
               <item.icon
-                className={`w-5 h-5 ${isActive(item.href) ? "text-red-600" : ""}`}
+                size={24}
+                color={isActive(item.href) ? "#800020" : "#6B7280"}
+                variant={isActive(item.href) ? "Bold" : undefined}
               />
               <span className="text-sm">{item.label}</span>
             </button>
@@ -331,10 +347,10 @@ export default function ReadifySidebar(): React.ReactElement {
 
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+            className="w-full flex items-center gap-3 px-3 py-2 text-dark-5 hover:bg-gray-100 rounded-lg transition-colors"
           >
-            <LogOut className="w-5 h-5" />
-            <span className="text-sm">Đăng xuất</span>
+            <LogoutCurve size={24} color={"#6B7280"} />
+            <span className="text-sm text-[#6B7280]">Đăng xuất</span>
           </button>
         </div>
       </div>
