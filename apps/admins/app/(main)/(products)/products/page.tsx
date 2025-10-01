@@ -154,7 +154,7 @@ function ProductStatus({ status }: { status: Product["status"] }) {
   const isInStock = status === "Còn hàng";
   return (
     <span
-      className={`px-3 py-1.5 rounded-lg text-xs font-medium ${
+      className={`px-3 py-1.5 rounded-xl text-xs font-medium ${
         isInStock ? "bg-emerald-50 text-emerald-600" : "bg-red-50 text-red-600"
       }`}
     >
@@ -168,24 +168,23 @@ const ProductsPage = () => {
     <div className="space-y-6 p-6">
       {/* Header with Breadcrumb */}
       <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Danh Sách Sản Phẩm</h1>
-          <div className="flex items-center gap-2 mt-2 text-sm text-gray-500">
-            <span>Bảng điều khiển</span>
-            <ArrowRight2 size={16} />
-            <span>Sản phẩm</span>
-            <ArrowRight2 size={16} />
-            <span className="text-red-600 font-medium">Danh sách</span>
-          </div>
+        <h1 className="text-2xl font-bold text-gray-900">Danh Sách Sản Phẩm</h1>
+        <div className="flex items-center gap-2 mt-2 text-sm text-gray-500">
+          <span>Bảng điều khiển</span>
+          <ArrowRight2 size="16" color="#6B7280" />
+          <span>Sản phẩm</span>
+          <ArrowRight2 size="16" color="#6B7280" />
+          <span className="text-primary-600 font-medium">Danh sách</span>
         </div>
       </div>
 
       {/* Main Card */}
-      <Card className="shadow-sm bg-white">
+      <Card className="border-none bg-white rounded-3xl">
         {/* Search and Add Button */}
         <div className="p-6 flex items-center justify-between gap-4">
           <div className="relative flex-1 max-w-md">
             <SearchNormal1
+              color="#9CA3AF"
               size={20}
               className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
             />
@@ -194,17 +193,17 @@ const ProductsPage = () => {
               className="pl-10 h-11 rounded-lg border-gray-200"
             />
           </div>
-          <Button className="h-11 px-6 bg-[#7C0F1C] hover:bg-[#6A0D18] text-white rounded-lg">
-            <Add size={20} className="mr-2" />
+          <Button className="h-11 px-6 bg-primary-600 hover:bg-[#6A0D18] text-white rounded-xl">
+            <Add size="20" color="white" className="mr-2" />
             Thêm mới
           </Button>
         </div>
 
         {/* Table */}
-        <CardContent className="p-0">
+        <CardContent className="p-6">
           <Table>
             <TableHeader>
-              <TableRow className="hover:bg-transparent bg-gray-50/50 border-b">
+              <TableRow className="hover:bg-transparent bg-gray-50/50">
                 <TableHead className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
                   Sản phẩm
                 </TableHead>
@@ -231,14 +230,14 @@ const ProductsPage = () => {
             </TableHeader>
             <TableBody>
               {products.map((product) => (
-                <TableRow key={product.id} className="border-b last:border-b-0">
+                <TableRow key={product.id}>
                   <TableCell>
                     <div className="flex items-center gap-3">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={product.imageUrl}
                         alt={product.title}
-                        className="size-12 rounded-lg object-cover flex-shrink-0"
+                        className="w-[28px] h-[42px] rounded-lg object-cover flex-shrink-0"
                       />
                       <div className="min-w-0">
                         <div className="text-sm font-semibold text-gray-900 line-clamp-1">
@@ -269,10 +268,10 @@ const ProductsPage = () => {
                   <TableCell>
                     <div className="flex items-center justify-end gap-1">
                       <button className="p-1.5 hover:bg-gray-100 rounded-lg transition-colors">
-                        <Edit2 size={18} className="text-emerald-600" />
+                        <Edit2 size={18} color="#22AD5C" />
                       </button>
                       <button className="p-1.5 hover:bg-red-50 rounded-lg transition-colors">
-                        <Trash size={18} className="text-red-600" />
+                        <Trash size={18} color="#F23030" />
                       </button>
                     </div>
                   </TableCell>
@@ -283,22 +282,22 @@ const ProductsPage = () => {
         </CardContent>
 
         {/* Pagination */}
-        <div className="px-6 py-4 border-t flex items-center justify-between">
+        <div className="px-6 py-4 flex items-center justify-between">
           <span className="text-sm text-gray-600">1-10 of 20</span>
           <div className="flex items-center gap-2">
             <Button
               variant="outline"
               size="sm"
-              className="h-9 w-9 p-0 rounded-lg border-gray-200"
+              className="h-9 w-9 p-0 rounded-lg border-0"
             >
-              <ArrowLeft2 size={16} />
+              <ArrowLeft2 size="16" color="#1F2A37" />
             </Button>
             <Button
               variant="outline"
               size="sm"
-              className="h-9 w-9 p-0 rounded-lg border-gray-200"
+              className="h-9 w-9 p-0 rounded-lg border-0"
             >
-              <ArrowRight2 size={16} />
+              <ArrowRight2 size="16" color="#1F2A37" />
             </Button>
           </div>
         </div>
