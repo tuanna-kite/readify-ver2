@@ -343,7 +343,7 @@ function CustomTooltip({ active, payload }: any) {
 
 function ChartComponent({ data }: { data: ChartPoint[] }) {
   return (
-    <ResponsiveContainer width="100%" height={300}>
+    <ResponsiveContainer width="100%" height={300} className="bg-white">
       <BarChart
         data={data}
         margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
@@ -414,7 +414,7 @@ const DashboardPage = () => {
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         {/* Chart Card */}
-        <Card className="xl:col-span-2 shadow-sm border-0">
+        <Card className="xl:col-span-2 shadow-sm border-0 bg-white">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <div className="space-y-2">
               <CardTitle className="text-base font-semibold">Thống kê</CardTitle>
@@ -425,7 +425,7 @@ const DashboardPage = () => {
               <ArrowRight2 size="16" color="#800020" className="rotate-90 ml-1" />
             </Button>
           </CardHeader>
-          <CardContent className="pt-4">
+          <CardContent className="pt-4 bg-white">
             <ChartComponent data={chartData} />
           </CardContent>
         </Card>
@@ -600,7 +600,7 @@ const DashboardPage = () => {
         <CardContent className="p-0">
           <Table>
             <TableHeader>
-              <TableRow className="hover:bg-transparent bg-muted/30 border-b">
+              <TableRow className="hover:bg-transparent bg-muted/30 border-b border-b-gray-100">
                 <TableHead className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
                   Sản phẩm
                 </TableHead>
@@ -629,7 +629,7 @@ const DashboardPage = () => {
             </TableHeader>
             <TableBody>
               {orders.map((o) => (
-                <TableRow key={o.id} className="border-b last:border-b-0">
+                <TableRow key={o.id} className="">
                   <TableCell>
                     <div className="flex items-center gap-3 min-w-[200px]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}

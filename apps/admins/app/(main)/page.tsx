@@ -1,7 +1,9 @@
+import DashboardPage from "@/app/(main)/dashboard/page";
+
 const Dashboard = () => {
   return (
     <div>
-      Dashboard Page
+      <DashboardPage />
     </div>
   )
 }
