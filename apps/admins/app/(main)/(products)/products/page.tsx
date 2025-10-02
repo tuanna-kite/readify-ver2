@@ -14,6 +14,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Input } from "web/components/ui/input";
+import { useRouter } from "next/navigation";
 
 type Product = {
   id: string;
@@ -261,6 +262,8 @@ function ProductDetailDialog({
 const ProductsPage = () => {
   const [open, setOpen] = React.useState(false);
   const [selected, setSelected] = React.useState<Product | null>(null);
+  const router = useRouter();
+
   return (
     <div className="space-y-6 p-6">
       {/* Header with Breadcrumb */}
@@ -290,7 +293,7 @@ const ProductsPage = () => {
               className="pl-10 h-11 rounded-lg border-gray-200"
             />
           </div>
-          <Button className="h-11 px-6 bg-primary-600 hover:bg-[#6A0D18] text-white rounded-xl">
+          <Button onClick={() => router.push('/create-product')} className="h-11 px-6 bg-primary-600 hover:bg-[#6A0D18] text-white rounded-xl">
             <Add size="20" color="white" className="mr-2" />
             Thêm mới
           </Button>
