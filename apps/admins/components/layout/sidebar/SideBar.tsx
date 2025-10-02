@@ -88,7 +88,7 @@ export default function ReadifySidebar(): React.ReactElement {
   };
 
   const menuItems: SidebarItem[] = [
-    { icon: Grid4, label: "Bảng điều khiển", href: "/dashboard" },
+    { icon: Grid4, label: "Bảng điều khiển", href: "/" },
   ];
 
   const productsSubmenu: SidebarLink[] = [

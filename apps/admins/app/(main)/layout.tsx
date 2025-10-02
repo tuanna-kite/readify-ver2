@@ -15,7 +15,7 @@ export default function MainLayout({
       {/* Vùng nội dung có padding-left bằng width sidebar */}
       <div className="flex flex-col min-h-screen pl-[280px]">
         <Navbar />
-        <main className="flex-1 overflow-y-auto mt-16 p-10 bg-[#F5F5F5]">
+        <main className="flex-1 overflow-y-auto mt-20 p-10 bg-[#F5F5F5]">
           {children}
         </main>
       </div>
