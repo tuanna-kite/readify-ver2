@@ -42,10 +42,17 @@ export function DataTable<TData, TValue>({
               className="border-b-0 border-gray-200"
             >
               {headerGroup.headers.map((header) => {
+                const meta = (header.column.columnDef.meta as {
+                  headerClassName?: string;
+                  cellClassName?: string;
+                }) || {};
                 return (
                   <TableHead
                     key={header.id}
-                    className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"
+                    className={cn(
+                      "px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider",
+                      meta.headerClassName ?? "text-left",
+                    )}
                   >
                     {header.isPlaceholder
                       ? null
@@ -70,11 +77,17 @@ export function DataTable<TData, TValue>({
                   index % 2 === 0 ? "bg-[#F9FAFB]" : "bg-white",
                 )}
               >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id} className="px-3 py-3">
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
+                {row.getVisibleCells().map((cell) => {
+                  const meta = (cell.column.columnDef.meta as {
+                    headerClassName?: string;
+                    cellClassName?: string;
+                  }) || {};
+                  return (
+                    <TableCell key={cell.id} className={cn("px-3 py-3", meta.cellClassName)}>
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  );
+                })}
               </TableRow>
             ))
           ) : (
