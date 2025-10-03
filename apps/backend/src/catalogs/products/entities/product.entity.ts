@@ -27,10 +27,10 @@ export class Product extends BaseCatalogEntity {
   @Column({ default: 0 })
   stock: number;
 
-  @Column()
+  @Column({ nullable: true })
   code: string;
 
-  @Column()
+  @Column({ nullable: true })
   publisher: string;
 
   @Column({ default: 0 })
