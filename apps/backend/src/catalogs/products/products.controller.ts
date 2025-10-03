@@ -33,6 +33,9 @@ import { UpdateProductDto } from './dto/update-product.dto';
 import { EProductLabel } from './enums/product-label.enum';
 import { ESortOrder } from '../../common/enums/sort-order.enum';
 import { IRequestWithUser } from '../../identity/auth/interfaces/request-with-user.interface';
+import { Roles } from '../../identity/auth/decorators/roles.decorator';
+import { ERole } from '../../identity/auth/enums/role.enum';
+import { RolesGuard } from '../../identity/auth/guards/roles.guard';
 
 /**
  * Controller responsible for handling product-related endpoints
@@ -42,65 +45,7 @@ import { IRequestWithUser } from '../../identity/auth/interfaces/request-with-us
 export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
-  /**
-   * Creates a new product
-   *
-   * @param createProductDto - DTO containing product information
-   * @returns The created product
-   */
-  @Post()
-  @UseGuards(JwtAuthGuard)
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Create a new product',
-    description:
-      'Creates a new product with the provided data. Requires admin role.',
-  })
-  @ApiBody({
-    type: CreateProductDto,
-    description: 'Product data to create',
-    examples: {
-      example1: {
-        value: {
-          title: 'Sample Book',
-          slug: 'sample-book',
-          shortDescription: 'A brief overview of the book',
-          description: 'Detailed description of the book content',
-          price: 150000,
-          year: 2024,
-          author: 'author-uuid',
-          categories: ['category-uuid-1', 'category-uuid-2'],
-          tags: ['tag-uuid-1', 'tag-uuid-2'],
-          series: 'series-uuid',
-          label: 'NEW',
-        },
-      },
-    },
-  })
-  @ApiResponse({
-    status: HttpStatus.CREATED,
-    description: 'The product has been successfully created.',
-    type: Product,
-  })
-  @ApiResponse({
-    status: HttpStatus.BAD_REQUEST,
-    description: 'Invalid input data.',
-  })
-  @ApiResponse({
-    status: HttpStatus.CONFLICT,
-    description: 'Product with this slug already exists.',
-  })
-  @ApiResponse({
-    status: HttpStatus.UNAUTHORIZED,
-    description: 'Unauthorized.',
-  })
-  @ApiResponse({
-    status: HttpStatus.FORBIDDEN,
-    description: 'Forbidden - requires admin role.',
-  })
-  async create(@Body() createProductDto: CreateProductDto): Promise<Product> {
-    return this.productsService.createOne(createProductDto);
-  }
+  
 
   /**
    * Retrieves all products with optional filtering
@@ -542,180 +487,7 @@ export class ProductsController {
     return this.productsService.findBySlug(slug);
   }
 
-  /**
-   * Updates a product
-   *
-   * @param id - Product ID
-   * @param updateProductDto - Updated product data
-   * @returns The updated product
-   */
-  @Patch(':id')
-  @UseGuards(JwtAuthGuard)
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Update a product',
-    description:
-      'Updates an existing product with the provided data. Requires admin role.',
-  })
-  @ApiParam({
-    name: 'id',
-    description: 'Product ID to update',
-    type: String,
-  })
-  @ApiBody({
-    type: UpdateProductDto,
-    description: 'Product data to update (partial)',
-  })
-  @ApiResponse({
-    status: HttpStatus.OK,
-    description: 'The product has been successfully updated.',
-    type: Product,
-  })
-  @ApiResponse({
-    status: HttpStatus.NOT_FOUND,
-    description: 'Product not found',
-  })
-  @ApiResponse({
-    status: HttpStatus.BAD_REQUEST,
-    description: 'Invalid input data',
-  })
-  @ApiResponse({
-    status: HttpStatus.CONFLICT,
-    description: 'Product with this slug already exists',
-  })
-  @ApiResponse({
-    status: HttpStatus.UNAUTHORIZED,
-    description: 'Unauthorized',
-  })
-  @ApiResponse({
-    status: HttpStatus.FORBIDDEN,
-    description: 'Forbidden - requires admin role',
-  })
-  async update(
-    @Param('id') id: string,
-    @Body() updateProductDto: UpdateProductDto,
-  ): Promise<Product> {
-    return this.productsService.updateOne(id, updateProductDto);
-  }
-
-  /**
-   * Deletes a product
-   *
-   * @param id - Product ID
-   * @returns Success message
-   */
-  @Delete(':id')
-  @HttpCode(HttpStatus.NO_CONTENT)
-  @UseGuards(JwtAuthGuard)
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Delete a product',
-    description: 'Permanently deletes a product. Requires admin role.',
-  })
-  @ApiParam({
-    name: 'id',
-    description: 'Product ID to delete',
-    type: String,
-  })
-  @ApiResponse({
-    status: HttpStatus.NO_CONTENT,
-    description: 'The product has been successfully deleted.',
-  })
-  @ApiResponse({
-    status: HttpStatus.NOT_FOUND,
-    description: 'Product not found',
-  })
-  @ApiResponse({
-    status: HttpStatus.UNAUTHORIZED,
-    description: 'Unauthorized',
-  })
-  @ApiResponse({
-    status: HttpStatus.FORBIDDEN,
-    description: 'Forbidden - requires admin role',
-  })
-  async remove(@Param('id') id: string): Promise<boolean> {
-    return this.productsService.remove(id);
-  }
-
-  /**
-   * Soft deletes a product (marks as deleted without removing from database)
-   *
-   * @param id - Product ID
-   * @returns The soft-deleted product
-   */
-  @Delete(':id/soft')
-  @UseGuards(JwtAuthGuard)
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Soft delete a product',
-    description:
-      'Marks a product as deleted without removing it from the database. Requires admin role.',
-  })
-  @ApiParam({
-    name: 'id',
-    description: 'Product ID to soft delete',
-    type: String,
-  })
-  @ApiResponse({
-    status: HttpStatus.OK,
-    description: 'The product has been successfully marked as deleted.',
-    type: Product,
-  })
-  @ApiResponse({
-    status: HttpStatus.NOT_FOUND,
-    description: 'Product not found',
-  })
-  @ApiResponse({
-    status: HttpStatus.UNAUTHORIZED,
-    description: 'Unauthorized',
-  })
-  @ApiResponse({
-    status: HttpStatus.FORBIDDEN,
-    description: 'Forbidden - requires admin role',
-  })
-  async softDelete(@Param('id') id: string): Promise<Product> {
-    return this.productsService.softDelete(id);
-  }
-
-  /**
-   * Restores a soft-deleted product
-   *
-   * @param id - Product ID
-   * @returns The restored product
-   */
-  @Patch(':id/restore')
-  @UseGuards(JwtAuthGuard)
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Restore a soft-deleted product',
-    description:
-      'Restores a previously soft-deleted product. Requires admin role.',
-  })
-  @ApiParam({
-    name: 'id',
-    description: 'Product ID to restore',
-    type: String,
-  })
-  @ApiResponse({
-    status: HttpStatus.OK,
-    description: 'The product has been successfully restored.',
-    type: Product,
-  })
-  @ApiResponse({
-    status: HttpStatus.NOT_FOUND,
-    description: 'Product not found',
-  })
-  @ApiResponse({
-    status: HttpStatus.UNAUTHORIZED,
-    description: 'Unauthorized',
-  })
-  @ApiResponse({
-    status: HttpStatus.FORBIDDEN,
-    description: 'Forbidden - requires admin role',
-  })
-  async restore(@Param('id') id: string): Promise<Product> {
-    return this.productsService.restore(id);
-  }
+  
 
   /**
    * Retrieves products by author

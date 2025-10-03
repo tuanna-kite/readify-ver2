@@ -199,6 +199,40 @@ export class OrdersService {
     );
   }
 
+  // Admin: get order by id without user restriction
+  async getOrderByIdAdmin(id: string) {
+    const order = await this.ordersRepository
+      .createQueryBuilder('order')
+      .leftJoinAndSelect('order.items', 'items')
+      .leftJoinAndSelect('order.payment', 'payment')
+      .leftJoinAndMapOne(
+        'items.product',
+        Product,
+        'product',
+        'product.id = items.referenceId AND items.type = :type',
+        { type: EOrderItemType.PRODUCT },
+      )
+      .where('order.id = :id', { id })
+      .getOne();
+    if (!order) {
+      throw new Error('Order not found');
+    }
+    return order;
+  }
+
+  // Admin: update order without user restriction
+  async updateOrderAdmin(id: string, updateOrderDto: UpdateOrderDto) {
+    const order = await this.ordersRepository.findOne({ where: { id } });
+    if (!order) {
+      throw new Error('Order not found');
+    }
+    const updatedOrder = await this.ordersRepository.save({
+      ...order,
+      ...updateOrderDto,
+    });
+    return updatedOrder;
+  }
+
   async getOrder(id: string, user: User) {
     const order = await this.ordersRepository
       .createQueryBuilder('order')

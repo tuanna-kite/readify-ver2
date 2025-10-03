@@ -171,4 +171,14 @@ export class UsersService {
     Object.assign(user, userData);
     return this.usersRepository.save(user);
   }
+
+  // Add admin delete user
+  public async deleteUser(id: string): Promise<boolean> {
+    const user = await this.usersRepository.findOne({ where: { id } });
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+    await this.usersRepository.remove(user);
+    return true;
+  }
 }

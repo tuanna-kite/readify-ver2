@@ -6,6 +6,7 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Tag } from '../tag.entity';
 import { In, Repository } from 'typeorm';
+import { DeepPartial } from 'typeorm/common/DeepPartial';
 import { CreateTagDto } from '../dto/create-tag.dto';
 
 @Injectable()
@@ -39,5 +40,29 @@ export class TagsService {
 
     const tag = this.repository.create(createTagDto);
     return await this.repository.save(tag);
+  }
+
+  async updateOne(id: string, data: DeepPartial<Tag>): Promise<Tag> {
+    const tag = await this.repository.findOne({ where: { id } });
+    if (!tag) {
+      throw new NotFoundException('Tag not found');
+    }
+    if (data.slug && data.slug !== tag.slug) {
+      const existing = await this.repository.findOne({ where: { slug: data.slug } });
+      if (existing) {
+        throw new ConflictException('Tag already exists');
+      }
+    }
+    Object.assign(tag, data);
+    return this.repository.save(tag);
+  }
+
+  async deleteOne(id: string): Promise<boolean> {
+    const tag = await this.repository.findOne({ where: { id } });
+    if (!tag) {
+      throw new NotFoundException('Tag not found');
+    }
+    await this.repository.remove(tag);
+    return true;
   }
 }

@@ -15,6 +15,9 @@ export class Category extends BaseCatalogEntity {
   @Column({ nullable: true })
   parentId?: string;
 
+  @Column({ nullable: true })
+  description?: string;
+
   @ManyToOne(() => Category, (category) => category.children, {
     onDelete: 'CASCADE',
     nullable: true,

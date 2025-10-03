@@ -9,9 +9,10 @@ import { UsersModule } from '../../identity/users/users.module';
 import { CategoryRepository } from './repositories/category.repository';
 import { CatalogHelperService } from '../core/services/catalog-helper.service';
 import { PaginationService } from '../../common/services/pagination.service';
+import { AdminCategoriesController } from './controllers/admin-categories.controller';
 
 @Module({
-  controllers: [CategoriesController],
+  controllers: [CategoriesController, AdminCategoriesController],
   providers: [
     CategoriesService,
     CategoryRepository,

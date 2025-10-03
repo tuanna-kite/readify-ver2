@@ -51,6 +51,7 @@ export class CategoriesService extends BaseCatalogService<
       name,
       slug,
       parent,
+      description: createDto.description,
     });
   }
 
@@ -61,40 +62,45 @@ export class CategoriesService extends BaseCatalogService<
     id: string,
     updateDto: UpdateCategoryDto,
   ): Promise<Category> {
-    const category = await this.findById(id, {
-      relations: ['parent'],
-    });
-
+    const category = await this.findById(id, { relations: ['parent'] });
+  
     const name = updateDto.name ?? category.name;
-
+  
+    let slug: string;
     if (updateDto.slug) {
-      const existing = await this.repository.findBySlug(updateDto.slug);
-      if (existing) {
-        throw new ConflictException('Category already exists');
+      if (updateDto.slug !== category.slug) {
+        const existing = await this.repository.findBySlug(updateDto.slug);
+        if (existing) {
+          throw new ConflictException('Category already exists');
+        }
       }
-    }
-
-    let slug = updateDto.slug ?? category.slug;
-    if (updateDto.name && !updateDto.slug) {
+      slug = updateDto.slug;
+    } else if (updateDto.name && updateDto.name !== category.name) {
       slug = await this.createSlug(updateDto.name);
+    } else {
+      slug = category.slug;
     }
-
-    const parent = updateDto.parentId
-      ? await this.findById(updateDto.parentId)
-      : category.parent;
-
+  
+    let parent: Category | undefined = category.parent;
+    if (updateDto.parentId !== undefined) {
+      parent = updateDto.parentId
+        ? await this.findById(updateDto.parentId)
+        : undefined;
+    }
+  
     return this.repository.update(id, {
-      slug,
       name,
+      slug,
+      description: updateDto.description ?? category.description,
       parent,
     });
   }
+  
 
   protected customizeFilterOptions(
     options: FindManyOptions<Category>,
     filterDto: FilterCategoryDto,
   ): FindManyOptions<Category> {
-    console.log(filterDto);
     if (filterDto.isParent) {
       options.where = {
         ...options.where,
@@ -107,5 +113,9 @@ export class CategoriesService extends BaseCatalogService<
       };
     }
     return options;
+  }
+
+  async deleteOne(id: string): Promise<Category> {
+    return this.repository.softDelete(id);
   }
 }
