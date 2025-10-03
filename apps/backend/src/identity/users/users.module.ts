@@ -5,6 +5,7 @@ import User from './user.entity';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
 import { UsersController } from './users.controller';
+import { AdminUsersController } from './controllers/admin-users.controller';
 import JwtConfig from '../../configs/jwt.config';
 import { AuthModule } from '../auth/auth.module';
 import * as fs from 'fs';
@@ -42,6 +43,6 @@ import { generateUniqueFilename } from '../../common/utils/generate-unique-filen
       }),
     }),
   ],
-  controllers: [UsersController],
+  controllers: [UsersController, AdminUsersController],
 })
 export class UsersModule {}

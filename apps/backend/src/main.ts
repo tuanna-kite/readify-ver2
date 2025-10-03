@@ -56,6 +56,7 @@ async function bootstrap() {
     credentials: true, // Nếu dùng cookie, JWT trong header
   });
 
+
   useContainer(app.select(AppModule), { fallbackOnErrors: true });
   app.use(
     `/${configService.get<string>(`${EConfigKeys.Upload}.dir`)}`,

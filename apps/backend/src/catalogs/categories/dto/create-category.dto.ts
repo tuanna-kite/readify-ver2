@@ -9,7 +9,15 @@ export class CreateCategoryDto extends BaseCatalogCreateDto {
   })
   @IsNotEmpty()
   @IsString()
-  name: string;
+  name: string
+
+  @ApiProperty({
+    description: 'Description of the category',
+    example: 'Science Description',
+  })
+  @IsNotEmpty()
+  @IsString()
+  description: string;
 
   @ApiPropertyOptional({
     description: 'Slug of the parent category (for sub-categories)',

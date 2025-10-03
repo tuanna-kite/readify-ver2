@@ -4,7 +4,7 @@ import { Bundle } from '../../bundles/entities/bundle.entity';
 import { Author } from '../../authors/entities/author.entity';
 import { Category } from '../../categories/entities/category.entity';
 import { Tag } from '../../tags/tag.entity';
-import { EProductLabel } from '../enums/product-label.enum';
+import { EProductLabel, EProductStatus } from '../enums/product-label.enum';
 import { BaseCatalogEntity } from '../../core/entities/base-catalog.entity';
 
 @Entity('products')
@@ -23,6 +23,25 @@ export class Product extends BaseCatalogEntity {
 
   @Column({ nullable: true })
   originalPrice?: number;
+
+  @Column({ default: 0 })
+  stock: number;
+
+  @Column()
+  code: string;
+
+  @Column()
+  publisher: string;
+
+  @Column({ default: 0 })
+  numberOfPages: number;
+
+  @Column({
+    enum: EProductStatus,
+    nullable: false,
+    default: EProductStatus.PUBLISHED,
+  })
+  status: EProductStatus;
 
   @Column()
   year: number;

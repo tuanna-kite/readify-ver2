@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { OrdersService } from './services/orders.service';
 import { OrdersController } from './controllers/orders.controller';
+import { AdminOrdersController } from './controllers/admin-orders.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Order } from './entities/order.entity';
 import { OrderItem } from './entities/order-item.entity';
@@ -19,7 +20,7 @@ import { OrderItemService } from './services/order-item.service';
     UsersModule,
     PaymentsModule,
   ],
-  controllers: [OrdersController, OrderItemController],
+  controllers: [OrdersController, OrderItemController, AdminOrdersController],
   providers: [OrdersService, OrderItemService, PaginationService],
 })
 export class OrdersModule {}
