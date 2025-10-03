@@ -4,6 +4,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { EmailQueueService } from '../../../common/modules/email/queue/email-queue.service';
 import { UsersService } from '../../users/providers/users.service';
+import { PinoLoggerService } from '../../../common/modules/logger/pino-logger.service';
 
 /**
  * Service for handling email verification via OTP.
@@ -17,6 +18,7 @@ export class VerificationsService {
   constructor(
     @InjectRepository(VerificationCode)
     private readonly repository: Repository<VerificationCode>,
+    private readonly logger: PinoLoggerService,
     private readonly emailQueueService: EmailQueueService,
     private readonly usersService: UsersService,
   ) {}
@@ -44,6 +46,7 @@ export class VerificationsService {
 
     // Generate a new 6-digit OTP
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    this.logger.debug(`Generated OTP: ${otp} for user: ${user.email}`);
 
     // Save OTP to the database
     const verificationCode = this.repository.create({ otp, user });

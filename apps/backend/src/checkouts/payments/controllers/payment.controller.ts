@@ -11,6 +11,9 @@ import {
 import { PaymentService } from '../payment.service';
 import { EPaymentProvider } from '../constants/payment-method.enum';
 import { JwtAuthGuard } from '../../../identity/auth/guards/jwt-auth.guard';
+import { Roles } from '../../../identity/auth/decorators/roles.decorator';
+import { RolesGuard } from '../../../identity/auth/guards/roles.guard';
+import { ERole } from '../../../identity/auth/enums/role.enum';
 import { ApiBearerAuth, ApiBody, ApiParam } from '@nestjs/swagger';
 import { IRequestWithUser } from '../../../identity/auth/interfaces/request-with-user.interface';
 import { IPaginationResult } from '../../../common/interfaces/pagination-result.interface';
@@ -47,5 +50,14 @@ export class PaymentController {
   ): Promise<IPaginationResult<Payment>> {
     listPaymentDto.userId = req.user.id;
     return this.paymentService.listWithPage(listPaymentDto, req);
+  }
+
+  @Post(':id/approve')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(ERole.ADMIN)
+  @ApiBearerAuth()
+  @ApiParam({ name: 'id', description: 'Payment ID' })
+  async approve(@Param('id') id: string) {
+    return this.paymentService.approveManual(id);
   }
 }

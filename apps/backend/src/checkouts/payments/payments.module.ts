@@ -3,6 +3,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { HttpModule } from '@nestjs/axios';
 import { EConfigKeys } from '../../configs/config-keys';
 import { MomoStrategy } from './strategies/momo/momo.strategy';
+import { ManualStrategy } from './strategies/manual/manual.strategy';
 import { PaymentService } from './payment.service';
 import { PaymentStrategyFactory } from './payment-strategy.factory';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -33,6 +34,7 @@ import { UsersModule } from '../../identity/users/users.module';
     PaymentService,
     PaymentStrategyFactory,
     MomoStrategy,
+    ManualStrategy,
   ],
   exports: [PaymentService],
 })

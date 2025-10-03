@@ -126,7 +126,7 @@ export class OrdersService {
         totalAmount -= totalDiscount;
       }
       const payment = await this.paymentService.create(
-        EPaymentProvider.MOMO,
+        EPaymentProvider.MANUAL,
         {
           orderId: order.id,
           orderCode: order.code,
