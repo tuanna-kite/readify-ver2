@@ -1,60 +1,132 @@
 services:
+  # PostgreSQL Database
   db:
     image: postgres:16
-    container_name: ecommerce-db
-    ports:
-      - "5432:5432"
+    container_name: readify-db
     environment:
+      POSTGRES_DB: readify_ecommerce
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: ecommerce-db
+    ports:
+      - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - ./data/postgres:/var/lib/postgresql/data
     restart: unless-stopped
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
-      interval: 5s
-      timeout: 3s
-      retries: 20
     networks:
-      - appnet
+      - readify-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
+  # Redis Cache
   redis:
-    image: redis
-    container_name: ecommerce-redis
+    image: redis:7-alpine
+    container_name: readify-redis
     ports:
       - "6379:6379"
-    restart: unless-stopped
-    networks:
-      - appnet
-
-  pgadmin:
-    image: dpage/pgadmin4:8.12 # dùng tag ổn định, có thể nâng theo thời gian
-    container_name: pgadmin
-    environment:
-      PGADMIN_DEFAULT_EMAIL: admin@example.com
-      PGADMIN_DEFAULT_PASSWORD: admin123
-#      PGADMIN_CONFIG_ALLOW_SPECIAL_EMAIL_DOMAINS: "['local.test']"
-      PGADMIN_CONFIG_CHECK_EMAIL_DELIVERABILITY: "False"
-      PGADMIN_CONFIG_ENHANCED_COOKIE_PROTECTION: "True"
-      PGADMIN_CONFIG_CONSOLE_LOG_LEVEL: 10
-      PGADMIN_LISTEN_PORT: 5050
     volumes:
-      - pgadmin_data:/var/lib/pgadmin # lưu cấu hình người dùng pgAdmin
-      - ./docker/pgadmin/servers.json:/pgadmin4/servers.json:ro
+      - ./data/redis:/data
+    networks:
+      - readify-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # pgAdmin
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: readify-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@readify.com
+      PGADMIN_DEFAULT_PASSWORD: admin
     ports:
-      - "5050:5050" # http://localhost:5050
+      - "5050:80"
+    volumes:
+      - ./data/pgadmin:/var/lib/pgadmin
+      - ./docker/pgadmin/servers.json:/pgadmin4/servers.json
+    networks:
+      - readify-network
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  # Backend API (NestJS)
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    container_name: readify-backend
+    ports:
+      - "3001:3001"
+    env_file:
+      - apps/backend/.env
     depends_on:
       db:
         condition: service_healthy
-    restart: unless-stopped
+      redis:
+        condition: service_healthy
     networks:
-      - appnet
+      - readify-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
 
-volumes:
-  postgres_data:
-  pgadmin_data:
+  # Web Frontend (Next.js)
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - NEXT_PUBLIC_API_URL=http://backend:3001
+      - NEST_API_BASE_URL=http://backend:3001
+    depends_on:
+      - backend
+    networks:
+      - readify-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Admin Frontend (Next.js)
+  admin:
+    build:
+      context: .
+      dockerfile: apps/admins/Dockerfile
+    ports:
+      - "3333:3333"
+    environment:
+      - NODE_ENV=production
+      - PORT=3333
+      - NEXT_PUBLIC_API_URL=http://backend:3001
+    depends_on:
+      - backend
+    networks:
+      - readify-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3333"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
 
 networks:
-  appnet:
+  readify-network:
     driver: bridge
+
+volumes:
+  node_modules:
