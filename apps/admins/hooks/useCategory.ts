@@ -97,7 +97,7 @@ export function useCategories(params: PaginateCategoriesParams = {}) {
             sortOrder: params.sortOrder || 'DESC',
           }
         });
-        return response as PaginatedCategoriesResponse;
+        return response as any;
       } catch (error) {
         console.error("Error fetching categories:", error);
         throw error;

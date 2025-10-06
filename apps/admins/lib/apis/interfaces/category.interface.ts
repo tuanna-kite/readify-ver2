@@ -34,8 +34,7 @@ export interface Category {
 }
 
 export interface PaginatedCategoriesResponse {
-    data: {
-        items: Category[]
+    items: Category[]
         meta: {
             limit: number
             total: number
@@ -44,6 +43,5 @@ export interface PaginatedCategoriesResponse {
             hasNextPage: boolean
             hasPreviousPage: boolean
         }
-    }
 }
   

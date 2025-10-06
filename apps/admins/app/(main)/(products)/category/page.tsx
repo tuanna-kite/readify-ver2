@@ -123,7 +123,7 @@ export default function CategoryPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {categoriesData?.data?.items?.map((category) => (
+                {categoriesData?.data?.items?.map((category: any) => (
                   <TableRow key={category.id}>
                     <TableCell>
                       <span className="text-sm font-medium text-gray-900">{category.name}</span>

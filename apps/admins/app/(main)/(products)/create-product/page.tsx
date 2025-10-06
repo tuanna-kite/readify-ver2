@@ -24,6 +24,8 @@ import { GalleryExport, CloseCircle, Trash, InfoCircle } from "iconsax-react";
 import { useImageUpload, ImageFile } from "@/hooks/useImageUpload";
 import { usePaginatedCategories } from "@/hooks/useCategories";
 import API_CLIENT from "@/lib/apis/api-client";
+import { useRouter } from "next/navigation";
+import { log } from "console";
 
 type CreateProductFormValues = {
   name: string;
@@ -76,7 +78,13 @@ const ProductCreatePage = () => {
 
   const [dragActive, setDragActive] = React.useState(false);
   const { data: categoriesResponse } = usePaginatedCategories({ limit: 50, page: 1 });
-  const categories = categoriesResponse?.data?.items ?? [];
+  const categories = categoriesResponse?.items ?? [];
+  const [authors, setAuthors] = React.useState<{ id: string; name: string }[]>([]);
+  const [isPublished, setIsPublished] = React.useState(false);
+  const router = useRouter();
+
+  console.log(categoriesResponse, "---categoriesResponse?.data");
+  
 
   const onSubmit = async (values: CreateProductFormValues) => {
     try {
@@ -98,8 +106,10 @@ const ProductCreatePage = () => {
         code: values.sku || "",
         publisher: values.publisher || "",
         numberOfPages: Number(values.pages || 0),
-        status: "DRAFT" as const,
+        status: (isPublished ? "PUBLISHED" : "DRAFT") as "PUBLISHED" | "DRAFT",
         slug: values.permalink || "",
+        file: 'fake',
+        thumbnail: 'fake'
       };
 
       console.log("create product payload", payload);
@@ -150,6 +160,21 @@ const ProductCreatePage = () => {
       handleFiles(e.dataTransfer.files);
     }
   };
+
+  React.useEffect(() => {
+    // Fetch authors paginate
+    (async () => {
+      try {
+        const res: any = await API_CLIENT.get("/authors/paginate", { params: { page: 1, limit: 50 } });
+
+        console.log(res);
+        const items = res?.data?.items || [];
+        setAuthors(items.map((a: any) => ({ id: a.id, name: a.name })));
+      } catch (e) {
+        console.error("Failed to fetch authors", e);
+      }
+    })();
+  }, []);
 
   const handleRemoveImage = (imageId: string) => {
     removeImage(imageId);
@@ -222,9 +247,18 @@ const ProductCreatePage = () => {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Tác giả</FormLabel>
-                      <FormControl>
-                        <Input className="border-[#DFE4EA]" placeholder="Nhập tác giả" {...field} />
-                      </FormControl>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger className="border-[#DFE4EA] h-12">
+                            <SelectValue placeholder="Chọn tác giả" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent className="bg-white">
+                          {authors.map((a) => (
+                            <SelectItem key={a.id} value={a.id}>{a.name}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -473,6 +507,34 @@ const ProductCreatePage = () => {
           </Card>
         </form>
       </Form>
+
+      {/* Actions */}
+      <div className="flex items-center justify-between pt-4">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setIsPublished((v) => !v)}
+            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+              isPublished ? "bg-primary-600" : "bg-gray-300"
+            }`}
+          >
+            <span
+              className={`inline-block h-5 w-5 transform rounded-full bg-white transition-transform ${
+                isPublished ? "translate-x-5" : "translate-x-1"
+              }`}
+            />
+          </button>
+          <span className="text-gray-700 font-medium">Xuất bản</span>
+        </div>
+        <div className="flex items-center gap-3">
+          <Button type="submit" onClick={form.handleSubmit(onSubmit)} className="h-11 px-6 bg-primary-700 text-white rounded-xl">
+            Thêm sản phẩm
+          </Button>
+          <Button type="button" variant="outline" className="h-11 px-6" onClick={() => router.back()}>
+            Hủy
+          </Button>
+        </div>
+      </div>
     </div>
   );
 };
