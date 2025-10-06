@@ -26,6 +26,7 @@ import { usePaginatedCategories } from "@/hooks/useCategories";
 import API_CLIENT from "@/lib/apis/api-client";
 import { useRouter } from "next/navigation";
 import { log } from "console";
+import toast from "react-hot-toast";
 
 type CreateProductFormValues = {
   name: string;
@@ -116,8 +117,11 @@ const ProductCreatePage = () => {
       
       const res = await API_CLIENT.post("/admin/products", payload);
       console.log("Product created:", res);
+      toast.success("Tạo sản phẩm thành công");
+      router.push("/products");
     } catch (error) {
       console.error("Error creating product:", error);
+      alert("Tạo sản phẩm thất bại. Vui lòng thử lại.");
     }
   };
 

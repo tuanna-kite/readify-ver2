@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/table";
 import { Input } from "web/components/ui/input";
 import { useRouter } from "next/navigation";
+import API_CLIENT from "@/lib/apis/api-client";
 
 type Product = {
   id: string;
@@ -28,128 +29,45 @@ type Product = {
   imageUrl: string;
 };
 
-const products: Product[] = [
-  {
-    id: "1",
-    title: "Phi lý trí",
-    author: "Nguyên Lân",
-    category: "Văn học",
-    code: "#77123",
-    price: "300C",
-    quantity: 134,
-    status: "Còn hàng",
-    dateAdded: "25/12/2024",
-    imageUrl: "https://placehold.co/48x48/e2e8f0/64748b?text=PL",
-  },
-  {
-    id: "2",
-    title: "Điên loạn",
-    author: "Nguyên Lân",
-    category: "Văn học",
-    code: "#77123",
-    price: "300C",
-    quantity: 0,
-    status: "Hết hàng",
-    dateAdded: "25/12/2024",
-    imageUrl: "https://placehold.co/48x48/e2e8f0/64748b?text=DL",
-  },
-  {
-    id: "3",
-    title: "Lỗi tư duy",
-    author: "Nguyên Lân",
-    category: "Văn học",
-    code: "#77123",
-    price: "300C",
-    quantity: 0,
-    status: "Hết hàng",
-    dateAdded: "25/12/2024",
-    imageUrl: "https://placehold.co/48x48/e2e8f0/64748b?text=LT",
-  },
-  {
-    id: "4",
-    title: "Dò dọc",
-    author: "Nguyên Lân",
-    category: "Văn học",
-    code: "#77123",
-    price: "300C",
-    quantity: 120,
-    status: "Còn hàng",
-    dateAdded: "25/12/2024",
-    imageUrl: "https://placehold.co/48x48/e2e8f0/64748b?text=DD",
-  },
-  {
-    id: "5",
-    title: "Đôi mắt màu ngô non",
-    author: "Nguyên Lân",
-    category: "Văn học",
-    code: "#77123",
-    price: "300C",
-    quantity: 0,
-    status: "Hết hàng",
-    dateAdded: "25/12/2024",
-    imageUrl: "https://placehold.co/48x48/e2e8f0/64748b?text=DM",
-  },
-  {
-    id: "6",
-    title: "Người bán hàng vĩ đại nhất thế giới",
-    author: "Nguyên Lân",
-    category: "Văn học",
-    code: "#77123",
-    price: "300C",
-    quantity: 64,
-    status: "Còn hàng",
-    dateAdded: "25/12/2024",
-    imageUrl: "https://placehold.co/48x48/e2e8f0/64748b?text=NB",
-  },
-  {
-    id: "7",
-    title: "Bài học diệu kỳ từ chiếc xe rác",
-    author: "Nguyên Lân",
-    category: "Văn học",
-    code: "#77123",
-    price: "300C",
-    quantity: 0,
-    status: "Hết hàng",
-    dateAdded: "25/12/2024",
-    imageUrl: "https://placehold.co/48x48/e2e8f0/64748b?text=BH",
-  },
-  {
-    id: "8",
-    title: "Tình minh trong thế giới hậu tuổi thơ",
-    author: "Nguyên Lân",
-    category: "Văn học",
-    code: "#77123",
-    price: "300C",
-    quantity: 212,
-    status: "Còn hàng",
-    dateAdded: "25/12/2024",
-    imageUrl: "https://placehold.co/48x48/e2e8f0/64748b?text=TM",
-  },
-  {
-    id: "9",
-    title: "Điên loạn",
-    author: "Nguyên Lân",
-    category: "Văn học",
-    code: "#77123",
-    price: "300C",
-    quantity: 15,
-    status: "Còn hàng",
-    dateAdded: "25/12/2024",
-    imageUrl: "https://placehold.co/48x48/e2e8f0/64748b?text=DL",
-  },
-  {
-    id: "10",
-    title: "Lỗi tư duy",
-    author: "Nguyên Lân",
-    category: "Văn học",
-    code: "#77123",
-    price: "300C",
-    quantity: 1,
-    status: "Còn hàng",
-    dateAdded: "25/12/2024",
-    imageUrl: "https://placehold.co/48x48/e2e8f0/64748b?text=LT",
-  },
-];
+const useProducts = () => {
+  const [loading, setLoading] = React.useState(true);
+  const [items, setItems] = React.useState<Product[]>([]);
+  const [page, setPage] = React.useState(1);
+  const [limit] = React.useState(10);
+  const [total, setTotal] = React.useState(0);
+
+  const fetchData = React.useCallback(async () => {
+    try {
+      setLoading(true);
+      const res: any = await API_CLIENT.get("/admin/products/paginate", {
+        params: { page, limit },
+      });
+      const data = res?.data || res; // handle either shape
+      const list = (data?.items || []).map((p: any) => ({
+        id: p.id,
+        title: p.name,
+        author: p.author?.name || "-",
+        category: (p.categories && p.categories[0]?.name) || "-",
+        code: p.code || p.sku || "-",
+        price: `${p.price ?? 0}`,
+        quantity: p.stock ?? 0,
+        status: (p.stock ?? 0) > 0 ? "Còn hàng" : "Hết hàng",
+        dateAdded: p.createdAt ? new Date(p.createdAt).toLocaleDateString("vi-VN") : "",
+        imageUrl: p.thumbnail || "https://placehold.co/48x48/e2e8f0/64748b?text=BK",
+      }));
+      setItems(list);
+      setTotal(data?.total ?? list.length);
+    } finally {
+      setLoading(false);
+    }
+  }, [page, limit]);
+
+  React.useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+  return { items, loading, page, setPage, limit, total };
+};
 
 function ProductStatus({ status }: { status: Product["status"] }) {
   const isInStock = status === "Còn hàng";
@@ -167,6 +85,7 @@ function ProductStatus({ status }: { status: Product["status"] }) {
 
 const ProductsPage = () => {
   const router = useRouter();
+  const { items, loading, page, setPage, limit, total } = useProducts();
 
   return (
     <div className="space-y-6 p-6">
@@ -233,7 +152,7 @@ const ProductsPage = () => {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {products.map((product) => (
+              {items.map((product) => (
                 <TableRow
                   key={product.id}
                   onClick={() => router.push(`/products/${product.id}`)}
@@ -291,12 +210,13 @@ const ProductsPage = () => {
 
         {/* Pagination */}
         <div className="px-6 py-4 flex items-center justify-between">
-          <span className="text-sm text-gray-600">1-10 of 20</span>
+          <span className="text-sm text-gray-600">{(page-1)*limit+1}-{Math.min(page*limit, total)} of {total}</span>
           <div className="flex items-center gap-2">
             <Button
               variant="outline"
               size="sm"
               className="h-9 w-9 p-0 rounded-lg border-0"
+              onClick={() => setPage(Math.max(1, page-1))}
             >
               <ArrowLeft2 size="16" color="#1F2A37" />
             </Button>
@@ -304,6 +224,7 @@ const ProductsPage = () => {
               variant="outline"
               size="sm"
               className="h-9 w-9 p-0 rounded-lg border-0"
+              onClick={() => setPage(page+1)}
             >
               <ArrowRight2 size="16" color="#1F2A37" />
             </Button>
