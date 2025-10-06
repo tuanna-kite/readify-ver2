@@ -44,6 +44,17 @@ export class OrdersController {
     return this.ordersService.listWithPage(listOrderDto, req);
   }
 
+  @Get()
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  async getList(
+    @Query() listOrderDto: ListOrderDto,
+    @Req() req: IRequestWithUser,
+  ): Promise<IPaginationResult<Order>> {
+    listOrderDto.userId = req.user.id;
+    return this.ordersService.listWithPage(listOrderDto, req);
+  }
+
   @Get(':id')
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
@@ -54,14 +65,14 @@ export class OrdersController {
     return this.ordersService.getOrder(id, req.user);
   }
 
-  @Patch(':id')
-  @UseGuards(JwtAuthGuard)
-  @ApiBearerAuth()
-  async updateOrder(
-    @Param('id') id: string,
-    @Body() updateOrderDto: UpdateOrderDto,
-    @Req() req: IRequestWithUser,
-  ): Promise<Order> {
-    return this.ordersService.updateOrder(id, req.user, updateOrderDto);
-  }
+  // @Patch(':id')
+  // @UseGuards(JwtAuthGuard)
+  // @ApiBearerAuth()
+  // async updateOrder(
+  //   @Param('id') id: string,
+  //   @Body() updateOrderDto: UpdateOrderDto,
+  //   @Req() req: IRequestWithUser,
+  // ): Promise<Order> {
+  //   return this.ordersService.updateOrder(id, req.user, updateOrderDto);
+  // }
 }
