@@ -9,7 +9,7 @@ import {
   MinLength,
 } from 'class-validator';
 import { BaseCatalogCreateDto } from '../../core/dto/base-catalog.dto';
-import { EProductLabel } from '../enums/product-label.enum';
+import { EProductLabel, EProductStatus } from '../enums/product-label.enum';
 
 export class CreateProductDto extends BaseCatalogCreateDto {
   @IsString()
@@ -55,4 +55,24 @@ export class CreateProductDto extends BaseCatalogCreateDto {
   @IsOptional()
   @IsEnum(EProductLabel)
   label?: EProductLabel;
+
+  @IsOptional()
+  @IsInt()
+  stock: number = 0;
+
+  @IsNotEmpty()
+  @IsString()
+  code: string;
+
+  @IsOptional()
+  @IsString()
+  publisher?: string;
+
+  @IsOptional()
+  @IsInt()
+  numberOfPages:number = 0;
+
+  @IsOptional()
+  @IsEnum(EProductLabel)
+  status?: EProductStatus = EProductStatus.DRAFT;
 }
