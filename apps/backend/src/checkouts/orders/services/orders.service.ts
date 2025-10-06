@@ -154,6 +154,8 @@ export class OrdersService {
     const queryBuilder = this.ordersRepository.createQueryBuilder('order');
     queryBuilder
       .leftJoinAndSelect('order.items', 'items')
+      .leftJoinAndSelect('order.user', 'user')
+      .leftJoinAndSelect('order.payment', 'payment')
       .leftJoinAndMapOne(
         'items.product',
         Product,
@@ -204,6 +206,7 @@ export class OrdersService {
     const order = await this.ordersRepository
       .createQueryBuilder('order')
       .leftJoinAndSelect('order.items', 'items')
+      .leftJoinAndSelect('order.user', 'user')
       .leftJoinAndSelect('order.payment', 'payment')
       .leftJoinAndMapOne(
         'items.product',
@@ -222,7 +225,10 @@ export class OrdersService {
 
   // Admin: update order without user restriction
   async updateOrderAdmin(id: string, updateOrderDto: UpdateOrderDto) {
-    const order = await this.ordersRepository.findOne({ where: { id } });
+    const order = await this.ordersRepository.findOne({ 
+      where: { id },
+      relations: ['user', 'payment', 'items']
+    });
     if (!order) {
       throw new Error('Order not found');
     }
@@ -230,7 +236,9 @@ export class OrdersService {
       ...order,
       ...updateOrderDto,
     });
-    return updatedOrder;
+    
+    // Return updated order with relations
+    return this.getOrderByIdAdmin(id);
   }
 
   async getOrder(id: string, user: User) {

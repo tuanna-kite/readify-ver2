@@ -52,12 +52,12 @@ export class PaymentController {
     return this.paymentService.listWithPage(listPaymentDto, req);
   }
 
-  @Post(':id/approve')
-  @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles(ERole.ADMIN)
-  @ApiBearerAuth()
-  @ApiParam({ name: 'id', description: 'Payment ID' })
-  async approve(@Param('id') id: string) {
-    return this.paymentService.approveManual(id);
-  }
+  // @Post(':id/approve')
+  // @UseGuards(JwtAuthGuard, RolesGuard)
+  // @Roles(ERole.ADMIN)
+  // @ApiBearerAuth()
+  // @ApiParam({ name: 'id', description: 'Payment ID' })
+  // async approve(@Param('id') id: string) {
+  //   return this.paymentService.approveManual(id);
+  // }
 }

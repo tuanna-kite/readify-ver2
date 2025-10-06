@@ -10,6 +10,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { Payment } from './entities/payment.entity';
 import { PaginationService } from '../../common/services/pagination.service';
 import { PaymentController } from './controllers/payment.controller';
+import { AdminPaymentController } from './controllers/admin-payment.controller';
 import { JwtModule } from '@nestjs/jwt';
 import JwtConfig from '../../configs/jwt.config';
 import { UsersModule } from '../../identity/users/users.module';
@@ -28,7 +29,7 @@ import { UsersModule } from '../../identity/users/users.module';
     }),
     TypeOrmModule.forFeature([Payment]),
   ],
-  controllers: [PaymentController],
+  controllers: [PaymentController, AdminPaymentController],
   providers: [
     PaginationService,
     PaymentService,
