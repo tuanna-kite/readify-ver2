@@ -49,6 +49,8 @@ export class ApiRoutes {
   static admin = {
     categories: "/admin/categories",
     categoriesPaginate: "/admin/categories/paginate",
+    products: "/admin/products",
+    productsPaginate: "/admin/products/paginate",
   }
 
   static cart = {

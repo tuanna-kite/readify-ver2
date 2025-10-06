@@ -22,6 +22,8 @@ import {
 } from "@/components/ui/select";
 import { GalleryExport, CloseCircle, Trash, InfoCircle } from "iconsax-react";
 import { useImageUpload, ImageFile } from "@/hooks/useImageUpload";
+import { usePaginatedCategories } from "@/hooks/useCategories";
+import API_CLIENT from "@/lib/apis/api-client";
 
 type CreateProductFormValues = {
   name: string;
@@ -73,29 +75,37 @@ const ProductCreatePage = () => {
   });
 
   const [dragActive, setDragActive] = React.useState(false);
+  const { data: categoriesResponse } = usePaginatedCategories({ limit: 50, page: 1 });
+  const categories = categoriesResponse?.data?.items ?? [];
 
   const onSubmit = async (values: CreateProductFormValues) => {
     try {
-      // Lấy files từ image upload hook
-      const imageFiles = getFiles();
-      
+      // Tạm thời KHÔNG gửi ảnh xuống BE theo yêu cầu
+      // Map dữ liệu theo schema BE
       const payload = {
-        ...values,
-        pages: Number(values.pages || 0),
-        stock: Number(values.stock || 0),
+        name: values.name?.trim() || "",
+        summary: (values.description || "").slice(0, 180),
+        description: values.description || "",
         price: Number(values.price || 0),
-        discount: Number(values.discount || 0),
-        images: imageFiles, // Gửi File objects xuống BE
+        year: 0,
+        categories: values.category ? [values.category] : [],
+        author: values.author || undefined,
+        series: undefined,
+        bundles: [] as string[],
+        tags: [] as string[],
+        label: "hot",
+        stock: Number(values.stock || 0),
+        code: values.sku || "",
+        publisher: values.publisher || "",
+        numberOfPages: Number(values.pages || 0),
+        status: "DRAFT" as const,
+        slug: values.permalink || "",
       };
-      
+
       console.log("create product payload", payload);
-      console.log("FormData for images:", getFormData());
       
-      // TODO: Gửi payload xuống BE
-      // Có thể sử dụng FormData để gửi cả text data và files
-      // const formData = getFormData();
-      // formData.append('productData', JSON.stringify(productData));
-      
+      const res = await API_CLIENT.post("/admin/products", payload);
+      console.log("Product created:", res);
     } catch (error) {
       console.error("Error creating product:", error);
     }
@@ -242,16 +252,17 @@ const ProductCreatePage = () => {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Danh mục</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}
+                        >
                         <FormControl>
                           <SelectTrigger className="border-[#DFE4EA] h-12">
                             <SelectValue placeholder="Chọn danh mục" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent className="bg-white">
-                          <SelectItem value="sach-moi">Sách mới</SelectItem>
-                          <SelectItem value="tieu-thuyet">Tiểu thuyết</SelectItem>
-                          <SelectItem value="thieu-nhi">Thiếu nhi</SelectItem>
+                          {categories.map((c: any) => (
+                            <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -282,30 +293,6 @@ const ProductCreatePage = () => {
                     <FormLabel>Mô tả sản phẩm</FormLabel>
                     <FormControl>
                       <div className="border border-[#DFE4EA] rounded-lg">
-                        {/* Toolbar */}
-                        <div className="border-b border-[#DFE4EA] p-2 flex items-center gap-2 flex-wrap">
-                          <select className="px-2 py-1 text-sm border border-gray-300 rounded">
-                            <option>Font</option>
-                          </select>
-                          <button type="button" className="p-1 hover:bg-gray-100 rounded">B</button>
-                          <button type="button" className="p-1 hover:bg-gray-100 rounded italic">I</button>
-                          <button type="button" className="p-1 hover:bg-gray-100 rounded underline">U</button>
-                          <div className="w-px h-4 bg-gray-300"></div>
-                          <button type="button" className="p-1 hover:bg-gray-100 rounded">⊞</button>
-                          <button type="button" className="p-1 hover:bg-gray-100 rounded">⊠</button>
-                          <button type="button" className="p-1 hover:bg-gray-100 rounded">⊟</button>
-                          <button type="button" className="p-1 hover:bg-gray-100 rounded">⊡</button>
-                          <div className="w-px h-4 bg-gray-300"></div>
-                          <button type="button" className="p-1 hover:bg-gray-100 rounded">•</button>
-                          <button type="button" className="p-1 hover:bg-gray-100 rounded">1.</button>
-                          <button type="button" className="p-1 hover:bg-gray-100 rounded">⊞</button>
-                          <button type="button" className="p-1 hover:bg-gray-100 rounded">⊟</button>
-                          <div className="w-px h-4 bg-gray-300"></div>
-                          <button type="button" className="p-1 hover:bg-gray-100 rounded">🔗</button>
-                          <button type="button" className="p-1 hover:bg-gray-100 rounded">🖼️</button>
-                          <button type="button" className="p-1 hover:bg-gray-100 rounded">🎥</button>
-                          <button type="button" className="p-1 hover:bg-gray-100 rounded">❌</button>
-                        </div>
                         {/* Text Area */}
                         <textarea
                           className="w-full min-h-[200px] p-3 border-0 resize-none focus:outline-none"
