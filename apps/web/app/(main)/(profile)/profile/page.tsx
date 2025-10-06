@@ -84,11 +84,11 @@ export default function Profile() {
               <button
                 key={title}
                 className={`flex items-center space-x-2 w-full text-left px-4 py-2 rounded-lg mb-2 transition-all ${
-                  selectedTab === title ? 'bg-[#F6EAE1] text-[#D2A96E]' : 'text-gray-600 hover:bg-gray-100'
+                  selectedTab === title ? 'bg-[#F6EAE1] text-[#800020]' : 'text-gray-600 hover:bg-gray-100'
                 }`}
                 onClick={onClick ?? (() => setSelectedTab(title))}
               >
-                <Icon color={selectedTab === title ? '#D2A96E' : '#9F9FA9'} />
+                <Icon color={selectedTab === title ? '#800020' : '#9F9FA9'} />
                 <span>{title}</span>
               </button>
             ))}

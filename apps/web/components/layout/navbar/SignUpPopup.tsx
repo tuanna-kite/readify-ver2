@@ -11,9 +11,11 @@ import { Button } from "@/components/ui/button";
 import SignUpForm from "@/components/form/SignUpForm";
 import GoogleIcon from "@/components/icons/GoogleIcon";
 import OtpPopup from "@/components/layout/navbar/OtpPopup";
-import { useAuth } from '@/hooks/useAuth';
+import { usePathname } from "next/navigation";
+import { Routes } from "@/lib/routes/routes";
 
-function SignUpPopup() {
+function SignUpPopup({scrolled}: {scrolled?: boolean}) {
+  const pathname = usePathname();
   const [openOtp, setOpenOtp] = React.useState(false);
   const [open, setOpen] = useState(false);
   const [openSignIn, setOpenSignIn] = useState(false);
@@ -35,7 +37,7 @@ function SignUpPopup() {
     <>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
-          <Button variant="ghost">Đăng ký</Button>
+          <Button variant="ghost" className={scrolled && pathname === Routes.home ? "h-10 bg-white text-primary" : "h-10 text-white"}>Đăng ký</Button>
         </DialogTrigger>
         <DialogContent className="w-[440px] max-h-[90vh] overflow-y-auto">
           <DialogHeader>

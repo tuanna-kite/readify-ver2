@@ -18,17 +18,17 @@ function Hero() {
   const imagesBooksCarousel = booksData.map((book) => book.thumbnail || '');
 
   return (
-    <div className="relative md:pt-[120px] lg:pt-[200px] pt-20 bg-primary-100">
+    <div className="relative md:pt-[120px] lg:pt-[200px] pt-20 bg-primary">
       <div className="p-6 md:max-w-3xl max-w-sm lg:max-w-5xl xl:max-w-7xl mx-auto lg:gap-12 flex flex-col md:flex-row justify-between items-center">
         {/* Left Content */}
         <div className="w-full md:w-1/2 xl:w-2/5 px-4 xl:px-0 text-center lg:text-left space-y-4">
-          <h1 className="text-3xl md:text-[48px] lg:text-6xl font-semibold leading-tight">
+          <h1 className="text-3xl md:text-[48px] lg:text-6xl font-semibold leading-tight text-white">
             Thư Viện Sách Điện Tử
           </h1>
-          <p className="my-2 text-xl text-gray-700">
+          <p className="my-2 text-xl text-white">
             Top 1 thư viện Sách điện tử tại Việt Nam
           </p>
-          <p className="text-xl text-text-secondary">
+          <p className="text-xl text-white/60">
             Với 12,000+ nội dung Sách điện tử có bản quyền với đa dạng nội dung
             phong phú.
           </p>
@@ -42,8 +42,8 @@ function Hero() {
 
       {/* Gradient Background Layers */}
       <div className="absolute bottom-[-20px] w-full flex flex-col">
-        <div className="h-10 bg-gradient-to-b from-[#E0DBCD] to-[#ECE5DD]"></div>
-        <div className="h-4 bg-gradient-to-b from-[#FEFAF1] to-[#EFECE5]"></div>
+        <div className="h-10 bg-gradient-to-b from-primary-600 to-primary-700"></div>
+        <div className="h-4 bg-gradient-to-b from-primary-700 to-primary-600"></div>
         <div className="h-12" style={{
           background: 'linear-gradient(180deg, rgba(207,207,207,1) 0%, rgba(255,255,255,1) 100%)'
         }}></div>

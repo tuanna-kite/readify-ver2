@@ -166,10 +166,10 @@ function Navbar() {
               >
                 <path
                   d="M20.895 12.5067H17.29V4.10667C17.29 2.14667 16.2283 1.75 14.9333 3.22L14 4.28167L6.10166 13.265C5.01666 14.49 5.47166 15.4933 7.105 15.4933H10.71V23.8933C10.71 25.8533 11.7717 26.25 13.0667 24.78L14 23.7183L21.8983 14.735C22.9833 13.51 22.5283 12.5067 20.895 12.5067Z"
-                  fill="#D2A96E"
+                  fill="#800020"
                 />
               </svg>
-              <span className="text-primary lg:text-lg text-base font-semibold">
+              <span className="text-primary-500 lg:text-lg text-base font-semibold">
                 FLASH SALE!
               </span>
               <span className="lg:text-lg text-white text-xs">
@@ -180,13 +180,13 @@ function Navbar() {
               <span className="text-sm font-semibold text-white">
                 KẾT THÚC TRONG
               </span>
-              <div className="h-8 w-10 flex items-center justify-center bg-zinc-800 rounded-lg p-1.5 text-xl text-primary font-semibold">
+              <div className="h-8 w-10 flex items-center justify-center bg-zinc-800 rounded-lg p-1.5 text-xl text-primary-500 font-semibold">
                 {String(hours).padStart(2, "0")}
               </div>
-              <div className="h-8 w-10 flex items-center justify-center bg-zinc-800 rounded-lg p-1.5 text-xl text-primary font-semibold">
+              <div className="h-8 w-10 flex items-center justify-center bg-zinc-800 rounded-lg p-1.5 text-xl text-primary-500 font-semibold">
                 {String(minutes).padStart(2, "0")}
               </div>
-              <div className="h-8 w-10 flex items-center justify-center bg-zinc-800 rounded-lg p-1.5 text-xl text-primary font-semibold">
+              <div className="h-8 w-10 flex items-center justify-center bg-zinc-800 rounded-lg p-1.5 text-xl text-primary-500 font-semibold">
                 {String(seconds).padStart(2, "0")}
               </div>
             </div>
@@ -210,20 +210,33 @@ function Navbar() {
           <div className="flex justify-between items-center mx-auto md:max-w-3xl max-w-sm lg:max-w-5xl xl:max-w-7xl">
             {/* Nav Routes */}
             <div className="flex items-center space-x-8">
-              <Image
-                src="/images/logo.png"
-                alt="Logo"
-                width={182}
-                height={48}
-                onClick={handleNavigateToHome}
-                className="cursor-pointer"
-              />
+              {
+                !scrolled && pathname === Routes.home ? (
+                  <Image
+                    src="/images/logo.png"
+                    alt="Logo"
+                    width={182}
+                    height={48}
+                    onClick={handleNavigateToHome}
+                    className="cursor-pointer"
+                  />
+                ) : (
+                  <Image
+                    src="/images/logo-black.png"
+                    alt="Logo"
+                    width={182}
+                    height={48}
+                    onClick={handleNavigateToHome}
+                    className="cursor-pointer"
+                  />
+                )
+              }
 
               <DropdownMenu>
                 <DropdownMenuTrigger className="hidden lg:block focus-visible:outline-none">
-                  <div className="flex gap-2 items-center cursor-pointer">
+                  <div className={`flex gap-2 items-center cursor-pointer ${scrolled ? "text-text-primary" : "text-white"}`}>
                     <div>Sách điện tử</div>
-                    <ArrowDown2 size={16} color="#27272A" />
+                    <ArrowDown2 size={16} color="#FFFFFF" />
                   </div>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
@@ -287,14 +300,14 @@ function Navbar() {
                 </div>
               ) : (
                 <>
-                  <div onClick={() => setOpenSearch(true)} className="hidden lg:flex cursor-pointer  bg-zinc-600/4 items-center h-10 px-2 rounded-md space-x-2">
+                  <div onClick={() => setOpenSearch(true)} className="">
                     <div>
                       <SearchNormal size={16} color="#71717B" />
                     </div>
                     <span className="p-1 bg-white text-sm rounded shadow">⌘K</span>
                   </div>
-                  <SignUpPopup />
-                  <SignInPopup asChild />
+                  <SignUpPopup scrolled={scrolled}/>
+                  <SignInPopup asChild scrolled={scrolled}/>
                 </>
               )}
             </div>

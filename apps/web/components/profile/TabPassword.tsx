@@ -86,7 +86,7 @@ export default function TabPassword() {
           </Button>
           <Button
             type="submit"
-            className="bg-[#D2A96E] h-[40px] text-white rounded-lg"
+            className="bg-[#800020] h-[40px] text-white rounded-lg"
             disabled={isSubmitting}
           >
             {isSubmitting ? "Đang xử lý..." : "Cập nhật"}
