@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { ColumnDef } from "@tanstack/react-table";
 import { DataTable } from "@/components/ui/data-table";
 import { Button } from "@/components/ui/button";
@@ -18,8 +18,10 @@ import {
 } from "iconsax-react";
 import Image from "next/image";
 import BookItem from "@/components/common/book-item";
+import { usePaginatedOrders } from "@/hooks/useOrders";
+import { Order as ApiOrder, OrderStatus } from "@/lib/apis/interfaces/order.interface";
 
-// Định nghĩa kiểu dữ liệu cho đơn hàng
+// Định nghĩa kiểu dữ liệu cho đơn hàng (UI)
 interface Order {
   id: string;
   product: {
@@ -31,17 +33,11 @@ interface Order {
   transactionId: string;
   price: string;
   stock: number;
-  status:
-    | "new"
-    | "delivering"
-    | "processing"
-    | "success"
-    | "cancelled"
-    | "returned";
+  status: OrderStatus;
   dateAdded: string;
 }
 
-// Dữ liệu mẫu
+// Dữ liệu mẫu (fallback khi không có API data)
 const sampleData: Order[] = [
   {
     id: "1",
@@ -54,7 +50,7 @@ const sampleData: Order[] = [
     transactionId: "#77123",
     price: "300C",
     stock: 134,
-    status: "new",
+    status: "PENDING",
     dateAdded: "25/12/2024",
   },
   {
@@ -68,7 +64,7 @@ const sampleData: Order[] = [
     transactionId: "#77123",
     price: "300C",
     stock: 0,
-    status: "delivering",
+    status: "SHIPPED",
     dateAdded: "25/12/2024",
   },
   {
@@ -82,7 +78,7 @@ const sampleData: Order[] = [
     transactionId: "#77123",
     price: "300C",
     stock: 120,
-    status: "processing",
+    status: "PROCESSING",
     dateAdded: "25/12/2024",
   },
   {
@@ -96,7 +92,7 @@ const sampleData: Order[] = [
     transactionId: "#77123",
     price: "300C",
     stock: 62,
-    status: "success",
+    status: "DELIVERED",
     dateAdded: "25/12/2024",
   },
   {
@@ -110,7 +106,7 @@ const sampleData: Order[] = [
     transactionId: "#77123",
     price: "300C",
     stock: 23,
-    status: "cancelled",
+    status: "CANCELLED",
     dateAdded: "25/12/2024",
   },
   {
@@ -124,23 +120,24 @@ const sampleData: Order[] = [
     transactionId: "#77123",
     price: "300C",
     stock: 3,
-    status: "returned",
+    status: "REFUNDED",
     dateAdded: "25/12/2024",
   },
 ];
 
 // Component Status Badge
-const StatusBadge = ({ status }: { status: Order["status"] }) => {
+const StatusBadge = ({ status }: { status: OrderStatus }) => {
   const statusConfig = {
-    new: { label: "Mới", className: "bg-orange-100 text-orange-600" },
-    delivering: { label: "Đang giao", className: "bg-blue-100 text-blue-600" },
-    processing: {
+    PENDING: { label: "Chờ xử lý", className: "bg-orange-100 text-orange-600" },
+    CONFIRMED: { label: "Đã xác nhận", className: "bg-blue-100 text-blue-600" },
+    PROCESSING: {
       label: "Đang xử lý",
       className: "bg-yellow-100 text-yellow-600",
     },
-    success: { label: "Thành công", className: "bg-green-100 text-green-600" },
-    cancelled: { label: "Đã hủy", className: "bg-red-100 text-red-600" },
-    returned: { label: "Hoàn trả", className: "bg-pink-100 text-pink-600" },
+    SHIPPED: { label: "Đang giao", className: "bg-purple-100 text-purple-600" },
+    DELIVERED: { label: "Đã giao", className: "bg-green-100 text-green-600" },
+    CANCELLED: { label: "Đã hủy", className: "bg-red-100 text-red-600" },
+    REFUNDED: { label: "Hoàn tiền", className: "bg-pink-100 text-pink-600" },
   };
 
   const config = statusConfig[status];
@@ -156,7 +153,48 @@ const StatusBadge = ({ status }: { status: Order["status"] }) => {
 
 export default function OrdersPage() {
   const [searchValue, setSearchValue] = useState("");
-  const [data] = useState<Order[]>(sampleData);
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize] = useState(10);
+
+  // Debounce search
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchValue);
+      setCurrentPage(1); // Reset to first page when searching
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [searchValue]);
+
+  // API call với pagination và search
+  const { data: ordersResponse, isLoading, error } = usePaginatedOrders({
+    page: currentPage,
+    limit: pageSize,
+    search: debouncedSearch || undefined,
+    sortBy: "createdAt",
+    sortOrder: "DESC",
+  });
+
+  // Transform API data to UI format
+  const data = useMemo(() => {
+    if (!ordersResponse?.data) return sampleData; // Fallback to sample data
+    
+    return ordersResponse.data.map((order: ApiOrder) => ({
+      id: order.id,
+      product: {
+        image: "/images/book1.jpg", // Placeholder - cần lấy từ order.items[0]
+        title: order.items[0]?.productName || "Sản phẩm",
+        author: "Tác giả", // Placeholder - cần thêm vào API
+      },
+      customer: `User ${order.userId}`, // Placeholder - cần lấy thông tin user
+      transactionId: `#${order.id.slice(-6)}`,
+      price: `${order.totalAmount.toLocaleString()}đ`,
+      stock: order.items.reduce((sum, item) => sum + item.quantity, 0),
+      status: order.status,
+      dateAdded: new Date(order.createdAt).toLocaleDateString("vi-VN"),
+    }));
+  }, [ordersResponse]);
 
   // Định nghĩa columns cho bảng
   const columns: ColumnDef<Order>[] = [
@@ -294,23 +332,49 @@ export default function OrdersPage() {
 
         <CardContent className="px-6">
           {/* Data Table */}
-          <DataTable columns={columns} data={data} />
+          {isLoading ? (
+            <div className="flex items-center justify-center py-8">
+              <div className="text-gray-500">Đang tải dữ liệu...</div>
+            </div>
+          ) : error ? (
+            <div className="flex items-center justify-center py-8">
+              <div className="text-red-500">Có lỗi xảy ra khi tải dữ liệu</div>
+            </div>
+          ) : (
+            <DataTable columns={columns} data={data} />
+          )}
         </CardContent>
 
         {/* Pagination */}
-        <div className="flex items-center justify-end p-6 pt-4">
-          <div className="flex items-center gap-4">
-            <span className="text-sm text-gray-500">1-10 of 20</span>
-            <div className="flex items-center gap-2">
-              <Button variant="ghost" size="icon" className="h-8 w-8">
-                <ArrowLeft2 size={16} color="#6B7280" />
-              </Button>
-              <Button variant="ghost" size="icon" className="h-8 w-8">
-                <ArrowRight2 size={16} color="#6B7280" />
-              </Button>
+        {ordersResponse && (
+          <div className="flex items-center justify-end p-6 pt-4">
+            <div className="flex items-center gap-4">
+              <span className="text-sm text-gray-500">
+                {((currentPage - 1) * pageSize) + 1}-{Math.min(currentPage * pageSize, ordersResponse.total)} of {ordersResponse.total}
+              </span>
+              <div className="flex items-center gap-2">
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className="h-8 w-8"
+                  disabled={currentPage === 1}
+                  onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+                >
+                  <ArrowLeft2 size={16} color="#6B7280" />
+                </Button>
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className="h-8 w-8"
+                  disabled={currentPage >= ordersResponse.totalPages}
+                  onClick={() => setCurrentPage(prev => prev + 1)}
+                >
+                  <ArrowRight2 size={16} color="#6B7280" />
+                </Button>
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </Card>
     </div>
   );
