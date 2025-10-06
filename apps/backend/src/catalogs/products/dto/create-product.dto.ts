@@ -17,6 +17,18 @@ export class CreateProductDto extends BaseCatalogCreateDto {
   @MinLength(3)
   name: string;
 
+  @IsOptional()
+  @IsString()
+  slug?: string;
+
+  @IsString()
+  @IsNotEmpty()
+  thumbnail: string;
+
+  @IsString()
+  @IsNotEmpty()
+  file: string;
+
   @IsString()
   @IsNotEmpty()
   summary: string;
@@ -28,6 +40,10 @@ export class CreateProductDto extends BaseCatalogCreateDto {
   @IsInt()
   price: number;
 
+  @IsOptional()
+  @IsInt()
+  originalPrice?: number;
+
   @IsInt()
   year: number;
 
@@ -37,15 +53,6 @@ export class CreateProductDto extends BaseCatalogCreateDto {
 
   @IsUUID()
   author: string;
-
-  @IsOptional()
-  @IsUUID()
-  series?: string;
-
-  @IsOptional()
-  @IsArray()
-  @IsUUID('all', { each: true })
-  bundles?: string[];
 
   @IsOptional()
   @IsArray()
@@ -73,6 +80,6 @@ export class CreateProductDto extends BaseCatalogCreateDto {
   numberOfPages:number = 0;
 
   @IsOptional()
-  @IsEnum(EProductLabel)
+  @IsEnum(EProductStatus)
   status?: EProductStatus = EProductStatus.DRAFT;
 }

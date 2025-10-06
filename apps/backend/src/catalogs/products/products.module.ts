@@ -1,12 +1,10 @@
-import { forwardRef, Module } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { ProductsController } from './products.controller';
 import { AdminProductsController } from './controllers/admin-products.controller';
 import { ProductsService } from './providers/products.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Product } from './entities/product.entity';
 import { CategoriesModule } from '../categories/categories.module';
-import { SeriesModule } from '../series/series.module';
-import { BundlesModule } from '../bundles/bundles.module';
 import { AuthorsModule } from '../authors/authors.module';
 import { TagsModule } from '../tags/tags.module';
 import { JwtModule } from '@nestjs/jwt';
@@ -27,8 +25,6 @@ import { ProductRepository } from './repositories/product.repository';
   imports: [
     JwtModule.registerAsync(JwtConfig.asProvider()),
     TypeOrmModule.forFeature([Product]),
-    forwardRef(() => SeriesModule),
-    forwardRef(() => BundlesModule),
     CategoriesModule,
     AuthorsModule,
     TagsModule,

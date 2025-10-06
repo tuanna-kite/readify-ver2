@@ -1,4 +1,4 @@
-import { Entity, Column, ManyToOne, ManyToMany, JoinColumn } from 'typeorm';
+import { Entity, Column, ManyToOne, ManyToMany, OneToMany, JoinColumn } from 'typeorm';
 import { Series } from '../../series/entities/series.entity';
 import { Bundle } from '../../bundles/entities/bundle.entity';
 import { Author } from '../../authors/entities/author.entity';
@@ -11,6 +11,9 @@ import { BaseCatalogEntity } from '../../core/entities/base-catalog.entity';
 export class Product extends BaseCatalogEntity {
   @Column()
   thumbnail: string;
+
+  @Column({ unique: true })
+  slug: string;
 
   @Column()
   summary: string;

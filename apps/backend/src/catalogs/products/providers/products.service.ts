@@ -1,20 +1,16 @@
-import { forwardRef, Inject, Injectable } from '@nestjs/common';
+import { ConflictException, Injectable } from '@nestjs/common';
 import { Product } from '../entities/product.entity';
 import { FindManyOptions, FindOptionsWhere, In, Like } from 'typeorm';
 import { CategoriesService } from '../../categories/providers/categories.service';
 import { AuthorsService } from '../../authors/providers/authors.service';
-import { SeriesService } from '../../series/providers/series.service';
-import { BundlesService } from '../../bundles/providers/bundles.service';
 import { TagsService } from '../../tags/providers/tags.service';
 import { ProductRepository } from '../repositories/product.repository';
 import { FilterProductDto } from '../dto/filter-product.dto';
 import { CreateProductDto } from '../dto/create-product.dto';
 import { Tag } from '../../tags/tag.entity';
-import { Series } from '../../series/entities/series.entity';
 import { UpdateProductDto } from '../dto/update-product.dto';
 import { Author } from '../../authors/entities/author.entity';
 import { Category } from '../../categories/entities/category.entity';
-import { Bundle } from '../../bundles/entities/bundle.entity';
 import { CatalogHelperService } from '../../core/services/catalog-helper.service';
 import { BaseCatalogService } from '../../core/services/base-catalog.service';
 import { isNil } from '@nestjs/common/utils/shared.utils';
@@ -32,10 +28,6 @@ export class ProductsService extends BaseCatalogService<
     catalogHelper: CatalogHelperService,
     private readonly categoriesService: CategoriesService,
     private readonly authorsService: AuthorsService,
-    @Inject(forwardRef(() => SeriesService))
-    private readonly seriesService: SeriesService,
-    @Inject(forwardRef(() => BundlesService))
-    private readonly bundlesService: BundlesService,
     private readonly tagsService: TagsService,
   ) {
     super(repository, catalogHelper, 'Product');
@@ -81,19 +73,9 @@ export class ProductsService extends BaseCatalogService<
       createDto.categories,
     );
 
-    let series: Series | undefined = undefined;
-    if (createDto.series) {
-      series = await this.seriesService.findById(createDto.series);
-    }
-
     let tags: Tag[] = [];
     if (createDto.tags && createDto.tags.length > 0) {
       tags = await this.tagsService.findByIds(createDto.tags);
-    }
-
-    let bundles: Bundle[] = [];
-    if (createDto.bundles && createDto.bundles.length > 0) {
-      bundles = await this.bundlesService.findByIds(createDto.bundles);
     }
 
     const slug =
@@ -104,19 +86,25 @@ export class ProductsService extends BaseCatalogService<
         return !!existing; // Return true if found (exists), false if not
       }));
 
-    return this.repository.createOne({
+    return await this.repository.createOne({
       name: createDto.name,
       slug,
+      thumbnail: createDto.thumbnail,
+      file: createDto.file,
       summary: createDto.summary,
       description: createDto.description,
       price: createDto.price,
+      originalPrice: createDto.originalPrice,
       year: createDto.year,
       label: createDto.label,
+      stock: createDto.stock,
+      code: createDto.code,
+      publisher: createDto.publisher,
+      numberOfPages: createDto.numberOfPages,
+      status: createDto.status,
       author,
       categories,
-      series,
       tags,
-      bundles,
     });
   }
 
@@ -136,10 +124,6 @@ export class ProductsService extends BaseCatalogService<
     const categories: Category[] = updateDto.categories
       ? await this.categoriesService.findByIds(updateDto.categories)
       : product.categories;
-
-    const series = updateDto.series
-      ? await this.seriesService.findById(updateDto.series)
-      : product.series;
 
     const tags = updateDto.tags
       ? await this.tagsService.findByIds(updateDto.tags)
@@ -168,7 +152,6 @@ export class ProductsService extends BaseCatalogService<
       // Relations
       author,
       categories,
-      series,
       tags,
     });
   }
@@ -177,7 +160,7 @@ export class ProductsService extends BaseCatalogService<
    * Get entity relations to include in queries
    */
   protected override getRelations(): string[] {
-    return ['categories', 'author', 'tags', 'series'];
+    return ['categories', 'author', 'tags'];
   }
 
   /**

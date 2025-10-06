@@ -1,6 +1,7 @@
 import { forwardRef, Module } from '@nestjs/common';
 import { SeriesService } from './providers/series.service';
 import { SeriesController } from './series.controller';
+import { AdminSeriesController } from './controllers/admin-series.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Series } from './entities/series.entity';
 import { ProductsModule } from '../products/products.module';
@@ -12,7 +13,7 @@ import { CatalogHelperService } from '../core/services/catalog-helper.service';
 import { PaginationService } from '../../common/services/pagination.service';
 
 @Module({
-  controllers: [SeriesController],
+  controllers: [SeriesController, AdminSeriesController],
   providers: [
     SeriesService,
     SeriesRepository,
