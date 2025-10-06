@@ -3,13 +3,18 @@
 import React, { useState } from "react";
 import { usePathname } from "next/navigation";
 import { Input } from "@/components/ui/input";
-import { Notification, SearchNormal1 } from "iconsax-react";
+import { Notification, SearchNormal1, LogoutCurve } from "iconsax-react";
 import _ from "lodash";
 import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/useAuth";
+import { useAuthContext } from "@/context/AuthProvider";
 
 function Navbar() {
   const pathname = usePathname();
   const [valueSearch, setValueSearch] = useState("");
+  const { signOutMutation } = useAuth();
+  const { user } = useAuthContext();
 
   const debounceSearch = _.debounce((value: string) => {
     setValueSearch(value);
@@ -42,9 +47,22 @@ function Navbar() {
           className="cursor-pointer rounded-full h-[40px] w-[40px]"
         />
         <div>
-          <div className="text-[#1F2A37] font-semibold">Jaxson Bator</div>
-          <div className="text-[#9CA3AF] text-xs">Admin</div>
+          <div className="text-[#1F2A37] font-semibold">
+            {user ? `${user.firstName} ${user.lastName}` : "Admin User"}
+          </div>
+          <div className="text-[#9CA3AF] text-xs">
+            {user?.role || "Admin"}
+          </div>
         </div>
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => signOutMutation.mutate()}
+          className="ml-2 p-2 hover:bg-gray-100 rounded-lg"
+          disabled={signOutMutation.isPending}
+        >
+          <LogoutCurve size={20} color="#6B7280" />
+        </Button>
       </div>
     </div>
   );

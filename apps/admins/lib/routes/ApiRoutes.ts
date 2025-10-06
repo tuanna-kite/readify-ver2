@@ -2,6 +2,7 @@ export class ApiRoutes {
   static auth = {
     signIn: "/auth/sign-in",
     signUp: "/auth/sign-up",
+    signOut: "/auth/sign-out",
     forgotPassword: '/auth/forgot-password',
     sendEmailVerification: "/auth/send-email-verification",
     verification: "/auth/verification",
@@ -43,6 +44,11 @@ export class ApiRoutes {
   static categories = {
     categories: "/categories",
     categoriesPaginate: "/categories/paginate",
+  }
+
+  static admin = {
+    categories: "/admin/categories",
+    categoriesPaginate: "/admin/categories/paginate",
   }
 
   static cart = {

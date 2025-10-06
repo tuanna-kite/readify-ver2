@@ -4,7 +4,7 @@ import { useAuthStore } from "@/store/useAuthStore"
 
 // ✅ Create an Axios instance for client-side API calls
 const API_CLIENT = axios.create({
-  baseURL: "/api", // Calls Next.js API Routes
+  baseURL: "/api", // Calls Next.js API Routes (proxy)
   withCredentials: true, // ✅ Ensures cookies are sent automatically
   headers: {
     "Content-Type": "application/json",
@@ -14,13 +14,8 @@ const API_CLIENT = axios.create({
 
 API_CLIENT.interceptors.request.use(
   function (config) {
-    // Do something before the request is sent
-    // For example, add an authentication token to the headers
-    const token = useAuthStore.getState().token;
-
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
+    // No need to add token here as Next.js API routes will handle authentication
+    // The server-side API routes will add the token from cookies
     return config;
   },
   function (error) {

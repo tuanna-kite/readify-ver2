@@ -12,31 +12,45 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Input } from "web/components/ui/input";
+import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
-
-type Category = {
-  id: string;
-  name: string;
-  quantity: number;
-  dateAdded: string;
-};
-
-const categories: Category[] = [
-  { id: "1", name: "Truyện tranh", quantity: 1638, dateAdded: "25/12/2024" },
-  { id: "2", name: "Văn học", quantity: 1638, dateAdded: "25/12/2024" },
-  { id: "3", name: "Kinh tế", quantity: 1638, dateAdded: "25/12/2024" },
-  { id: "4", name: "Sách - Truyện thiếu nhi", quantity: 1638, dateAdded: "25/12/2024" },
-  { id: "5", name: "Sách Teen", quantity: 1638, dateAdded: "25/12/2024" },
-  { id: "6", name: "Sách cho cha mẹ", quantity: 1638, dateAdded: "25/12/2024" },
-  { id: "7", name: "Thường thức - Đời sống", quantity: 1638, dateAdded: "25/12/2024" },
-  { id: "8", name: "Y học - Sức khỏe", quantity: 1638, dateAdded: "25/12/2024" },
-  { id: "9", name: "Bách khoa tri thức", quantity: 1638, dateAdded: "25/12/2024" },
-  { id: "10", name: "Danh nhân - Văn hóa - Du lịch", quantity: 1638, dateAdded: "25/12/2024" },
-];
+import { useCategories, useCategory } from "@/hooks/useCategory";
+import { useState } from "react";
 
 export default function CategoryPage() {
   const router = useRouter();
+  const [searchTerm, setSearchTerm] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [limit] = useState(10);
+
+  const { data: categoriesData, isLoading, error } = useCategories({
+    page: currentPage,
+    limit,
+    search: searchTerm,
+    sortBy: 'createdAt',
+    sortOrder: 'DESC',
+  });
+
+  const { deleteCategoryMutation } = useCategory();
+
+  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchTerm(e.target.value);
+    setCurrentPage(1); // Reset to first page when searching
+  };
+
+  const handleDelete = async (id: string) => {
+    if (window.confirm("Bạn có chắc chắn muốn xóa danh mục này?")) {
+      try {
+        await deleteCategoryMutation.mutateAsync(id);
+      } catch (error) {
+        console.error("Delete error:", error);
+      }
+    }
+  };
+
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString('vi-VN');
+  };
   return (
     <div className="space-y-6 p-6">
       {/* Header with Breadcrumb */}
@@ -64,6 +78,8 @@ export default function CategoryPage() {
             <Input
               placeholder="Tìm kiếm..."
               className="pl-10 h-11 rounded-lg border-gray-200"
+              value={searchTerm}
+              onChange={handleSearch}
             />
           </div>
           <Button onClick={() => router.push('/create-category')} className="h-11 px-6 bg-primary-600 hover:bg-[#6A0D18] text-white rounded-xl">
@@ -74,69 +90,101 @@ export default function CategoryPage() {
 
         {/* Table */}
         <CardContent className="p-6">
-          <Table>
-            <TableHeader>
-              <TableRow className="hover:bg-transparent bg-gray-50/50">
-                <TableHead className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                  Danh mục
-                </TableHead>
-                <TableHead className="text-xs font-semibold text-gray-500 uppercase tracking-wider text-center">
-                  SL
-                </TableHead>
-                <TableHead className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                  Ngày thêm
-                </TableHead>
-                <TableHead className="text-xs font-semibold text-gray-500 uppercase tracking-wider w-24"></TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {categories.map((category) => (
-                <TableRow key={category.id}>
-                  <TableCell>
-                    <span className="text-sm font-medium text-gray-900">{category.name}</span>
-                  </TableCell>
-                  <TableCell className="text-center">
-                    <span className="text-sm font-medium text-gray-900">{category.quantity.toLocaleString()}</span>
-                  </TableCell>
-                  <TableCell>
-                    <span className="text-sm text-gray-600">{category.dateAdded}</span>
-                  </TableCell>
-                  <TableCell>
-                    <div className="flex items-center justify-end gap-1">
-                      <button className="p-1.5 hover:bg-gray-100 rounded-lg transition-colors">
-                        <Edit2 size={18} color="#22AD5C" />
-                      </button>
-                      <button className="p-1.5 hover:bg-red-50 rounded-lg transition-colors">
-                        <Trash size={18} color="#F23030" />
-                      </button>
-                    </div>
-                  </TableCell>
+          {isLoading ? (
+            <div className="flex items-center justify-center py-8">
+              <div className="flex flex-col items-center gap-4">
+                <div className="w-8 h-8 border-4 border-primary-600 border-t-transparent rounded-full animate-spin" />
+                <p className="text-gray-600">Đang tải danh mục...</p>
+              </div>
+            </div>
+          ) : error ? (
+            <div className="flex items-center justify-center py-8">
+              <div className="text-center">
+                <p className="text-red-600 mb-4">Có lỗi xảy ra khi tải danh mục</p>
+                <Button onClick={() => window.location.reload()} variant="outline">
+                  Thử lại
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow className="hover:bg-transparent bg-gray-50/50">
+                  <TableHead className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                    Danh mục
+                  </TableHead>
+                  <TableHead className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                    Mô tả
+                  </TableHead>
+                  <TableHead className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                    Ngày tạo
+                  </TableHead>
+                  <TableHead className="text-xs font-semibold text-gray-500 uppercase tracking-wider w-24"></TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </TableHeader>
+              <TableBody>
+                {categoriesData?.data?.items?.map((category) => (
+                  <TableRow key={category.id}>
+                    <TableCell>
+                      <span className="text-sm font-medium text-gray-900">{category.name}</span>
+                    </TableCell>
+                    <TableCell>
+                      <span className="text-sm text-gray-600 line-clamp-2">
+                        {category.description || "Không có mô tả"}
+                      </span>
+                    </TableCell>
+                    <TableCell>
+                      <span className="text-sm text-gray-600">{formatDate(category.createdAt)}</span>
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex items-center justify-end gap-1">
+                        <button className="p-1.5 hover:bg-gray-100 rounded-lg transition-colors">
+                          <Edit2 size={18} color="#22AD5C" />
+                        </button>
+                        <button 
+                          onClick={() => handleDelete(category.id)}
+                          disabled={deleteCategoryMutation.isPending}
+                          className="p-1.5 hover:bg-red-50 rounded-lg transition-colors disabled:opacity-50"
+                        >
+                          <Trash size={18} color="#F23030" />
+                        </button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
         </CardContent>
 
         {/* Pagination */}
-        <div className="px-6 py-4 flex items-center justify-between">
-          <span className="text-sm text-gray-600">1-10 of 20</span>
-          <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              className="h-9 w-9 p-0 rounded-lg border-0"
-            >
-              <ArrowLeft2 size="16" color="#1F2A37" />
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              className="h-9 w-9 p-0 rounded-lg border-0"
-            >
-              <ArrowRight2 size="16" color="#1F2A37" />
-            </Button>
+        {categoriesData?.data?.meta && (
+          <div className="px-6 py-4 flex items-center justify-between">
+            <span className="text-sm text-gray-600">
+              {((currentPage - 1) * limit) + 1}-{Math.min(currentPage * limit, categoriesData.data.meta.total)} of {categoriesData.data.meta.total}
+            </span>
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-9 w-9 p-0 rounded-lg border-0"
+                disabled={currentPage === 1}
+                onClick={() => setCurrentPage(currentPage - 1)}
+              >
+                <ArrowLeft2 size="16" color="#1F2A37" />
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-9 w-9 p-0 rounded-lg border-0"
+                disabled={currentPage >= (categoriesData.data.meta.totalPages || 1)}
+                onClick={() => setCurrentPage(currentPage + 1)}
+              >
+                <ArrowRight2 size="16" color="#1F2A37" />
+              </Button>
+            </div>
           </div>
-        </div>
+        )}
       </Card>
     </div>
   );

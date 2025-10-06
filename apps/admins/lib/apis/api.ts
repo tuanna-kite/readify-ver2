@@ -2,11 +2,11 @@
 
 import axios from "axios";
 import { cookies } from "next/headers";
-import { Env, EnvironmentType } from "@/config/environment";
+import { BACKEND_CONFIG } from "@/lib/config/backend";
 
 const COOKIE_OPTIONS = {
   httpOnly: true,
-  secure: Env.NODE_ENV === EnvironmentType.production,
+  secure: process.env.NODE_ENV === "production",
   sameSite: "strict" as const,
 };
 
@@ -26,10 +26,10 @@ export async function getServerAxios() {
   const token = (await cookies()).get("accessToken")?.value;
 
   const API = axios.create({
-    baseURL: Env.NEST_API_BASE_URL,
+    baseURL: BACKEND_CONFIG.BASE_URL,
     headers: token ? { Authorization: `Bearer ${token}` } : {},
     withCredentials: true,
-    timeout: 30000,
+    timeout: BACKEND_CONFIG.TIMEOUT,
   });
 
   API.interceptors.response.use(

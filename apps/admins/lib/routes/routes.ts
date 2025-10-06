@@ -1,5 +1,6 @@
 export class Routes {
   static home = "/";
+  static login = "/auth/login";
   static about = "/about";
   static store = "/store";
   static flashSale = "/flash-sale";

@@ -4,7 +4,6 @@ import React from "react";
 import { SearchNormal1, Add, Edit2, Trash, ArrowRight2, ArrowLeft2 } from "iconsax-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import {
   Table,
   TableBody,
@@ -165,103 +164,8 @@ function ProductStatus({ status }: { status: Product["status"] }) {
   );
 }
 
-function ProductDetailDialog({
-  product,
-  open,
-  onOpenChange,
-}: {
-  product: Product | null;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-}) {
-  const [qty, setQty] = React.useState<number>(1);
-
-  React.useEffect(() => {
-    setQty(1);
-  }, [product]);
-
-  if (!product) return null;
-
-  const canIncrease = qty < Math.max(1, product.quantity);
-  const canDecrease = qty > 1;
-
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-3xl rounded-2xl p-8">
-        <DialogHeader>
-          <DialogTitle className="text-left text-2xl font-bold text-gray-900">
-            {product.title}
-          </DialogTitle>
-        </DialogHeader>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="flex items-start justify-center">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={product.imageUrl}
-              alt={product.title}
-              className="w-[220px] h-[320px] md:w-[260px] md:h-[380px] rounded-xl object-cover shadow"
-            />
-          </div>
-
-          <div className="space-y-5">
-            <div className="text-sm text-gray-500">{product.author}</div>
-            <div className="text-3xl font-semibold text-gray-900">{product.price}</div>
-            <div className="flex flex-wrap items-center gap-4">
-              <div className="text-sm text-gray-600">Mã SP: <span className="font-medium text-gray-900">{product.code}</span></div>
-              <div className="text-sm text-gray-600">Danh mục: <span className="font-medium text-gray-900">{product.category}</span></div>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-sm text-gray-600">Trạng thái:</span>
-              <ProductStatus status={product.status} />
-            </div>
-            <div className="flex items-center gap-4">
-              <span className="text-sm text-gray-600">Số lượng:</span>
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="h-8 w-8 rounded-lg"
-                  disabled={!canDecrease}
-                  onClick={() => setQty((v) => Math.max(1, v - 1))}
-                >
-                  −
-                </Button>
-                <span className="w-6 text-center font-medium">{qty}</span>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="h-8 w-8 rounded-lg"
-                  disabled={!canIncrease}
-                  onClick={() => setQty((v) => (canIncrease ? v + 1 : v))}
-                >
-                  +
-                </Button>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Button className="h-11 px-6 bg-primary-600 hover:bg-[#6A0D18] text-white rounded-xl">
-                Thêm vào giỏ hàng
-              </Button>
-              <Button variant="outline" className="h-11 px-6 rounded-xl">
-                Mua ngay
-              </Button>
-            </div>
-            <div className="pt-4">
-              <div className="text-sm font-semibold text-gray-900 mb-2">Mô tả sản phẩm</div>
-              <p className="text-sm leading-6 text-gray-600">
-                Sách {product.title} của {product.author}. Ngày thêm: {product.dateAdded}. Số lượng còn: {product.quantity}.
-              </p>
-            </div>
-          </div>
-        </div>
-      </DialogContent>
-    </Dialog>
-  );
-}
 
 const ProductsPage = () => {
-  const [open, setOpen] = React.useState(false);
-  const [selected, setSelected] = React.useState<Product | null>(null);
   const router = useRouter();
 
   return (
@@ -332,10 +236,7 @@ const ProductsPage = () => {
               {products.map((product) => (
                 <TableRow
                   key={product.id}
-                  onClick={() => {
-                    setSelected(product);
-                    setOpen(true);
-                  }}
+                  onClick={() => router.push(`/products/${product.id}`)}
                   className="cursor-pointer"
                 >
                   <TableCell>
@@ -409,7 +310,6 @@ const ProductsPage = () => {
           </div>
         </div>
       </Card>
-      <ProductDetailDialog product={selected} open={open} onOpenChange={setOpen} />
     </div>
   );
 };

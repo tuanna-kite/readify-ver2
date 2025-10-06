@@ -30,17 +30,29 @@ export function useAuth() {
         password,
       });
 
-      // Get User and forward to onSuccess
-      const getUserRes = await API_CLIENT.get(ApiRoutes.auth.me);
-      return getUserRes.data;
+      // Get user data after successful login
+      const userResponse = await API_CLIENT.get(ApiRoutes.auth.me);
+      return userResponse;
     },
-    onSuccess: async () => {
+    onSuccess: async (data) => {
       await queryClient.invalidateQueries({ queryKey: [USER_QUERY_KEY.user] });
+      
+      // Handle different response structures
+      let userData = null;
+      if (data.data) {
+        userData = data.data;
+      } else {
+        userData = data;
+      }
+      
+      setUser(userData);
       // ✅ Store user in Zustand
-      // router.push(Routes.home); // ✅ Redirect after login
+      router.push(Routes.dashboard); // ✅ Redirect after login
     },
-    onError: () => {
-      toast.error("Thông tin đăng nhập không hợp lệ");
+    onError: (error: any) => {
+      console.error("Login error:", error);
+      const errorMessage = error.response?.data?.message || "Thông tin đăng nhập không hợp lệ";
+      toast.error(errorMessage);
     },
   });
 
@@ -50,10 +62,12 @@ export function useAuth() {
     queryFn: async () => {
       try {
         const res = await API_CLIENT.get(ApiRoutes.auth.me);
-        setUser(res.data);
-        return res.data || null;
+        const userData = res.data || res;
+        setUser(userData);
+        return userData || null;
       } catch (error) {
         console.error("Error fetching user:", error);
+        setUser(null);
         return null;
       }
     },
@@ -64,13 +78,13 @@ export function useAuth() {
   // ✅ Mutation for logout
   const signOutMutation = useMutation({
     mutationFn: async () => {
-      await API_CLIENT.post("/auth/sign-out"); // ✅ Call logout API
+      await API_CLIENT.post(ApiRoutes.auth.signOut); // ✅ Call logout API
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: [USER_QUERY_KEY.user] }); // ✅ Clear React Query cache
       signOut(); // ✅ Clear Zustand store
       clearCart()
-      router.push(Routes.home); // ✅ Redirect to login page
+      router.push(Routes.login); // ✅ Redirect to login page
       toast.success("Đăng xuất thành công");
     },
   });
