@@ -1,21 +1,21 @@
 services:
-  # PostgreSQL Database
+  # PostgreSQL Database (đã bake dump trong image)
   db:
-    image: postgres:16
+    image: tuanna164367/readify-postgres:1.0.0
     container_name: readify-db
     environment:
       POSTGRES_DB: readify_ecommerce
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: readify1@ecommerce
+      POSTGRES_PASSWORD: "readify1@ecommerce"
     ports:
-      - "5433:5432"
+      - "5432:5432"   # mở cổng cho dev/pgadmin; prod nên bỏ
     volumes:
       - ./data/postgres:/var/lib/postgresql/data
     restart: unless-stopped
     networks:
       - readify-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d readify_ecommerce"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -24,8 +24,9 @@ services:
   redis:
     image: redis:7-alpine
     container_name: readify-redis
+    command: ["redis-server", "--appendonly", "yes"]   # enable persistence
     ports:
-      - "6379:6379"
+      - "6379:6379"   # prod có thể bỏ expose
     volumes:
       - ./data/redis:/data
     networks:
@@ -37,92 +38,62 @@ services:
       timeout: 5s
       retries: 5
 
-  # pgAdmin
-#  pgadmin:
-#    image: dpage/pgadmin4:latest
-#    container_name: readify-pgadmin
-#    environment:
-#      PGADMIN_DEFAULT_EMAIL: admin@readify.com
-#      PGADMIN_DEFAULT_PASSWORD: admin
-#    ports:
-#      - "5050:80"
-#    volumes:
-#      - ./data/pgadmin:/var/lib/pgadmin
-#      - ./docker/pgadmin/servers.json:/pgadmin4/servers.json
-#    networks:
-#      - readify-network
-#    depends_on:
-#      - db
-#    restart: unless-stopped
-#
-#  # Backend API (NestJS)
-#  backend:
+  # Backend API (NestJS)
+  backend:
+    image: tuanna164367/readify-backend:1.0.1
 #    build:
 #      context: .
 #      dockerfile: apps/backend/Dockerfile
-#    container_name: readify-backend
-#    ports:
-#      - "3001:3001"
-#    env_file:
-#      - apps/backend/.env
-#    depends_on:
-#      db:
-#        condition: service_healthy
-#      redis:
-#        condition: service_healthy
-#    networks:
-#      - readify-network
-#    restart: unless-stopped
-#    healthcheck:
-#      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
-#      interval: 30s
-#      timeout: 10s
-#      retries: 3
-#
-#  # Web Frontend (Next.js)
-#  web:
+    container_name: readify-backend
+    ports:
+      - "3001:3001"
+    env_file:
+      - apps/backend/.env
+    environment:
+      NODE_ENV: production
+      # ⚠️ Password có '@' => phải encode thành %40
+#      DATABASE_URL: "postgres://postgres:readify1%40ecommerce@db:5432/readify_ecommerce"
+      REDIS_URL: "redis://redis:6379"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - readify-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z localhost 3001 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Web Frontend (Next.js)
+  web:
+    image: tuanna164367/readify-web:1.0.1
 #    build:
 #      context: .
 #      dockerfile: apps/web/Dockerfile
-#    ports:
-#      - "3000:3000"
-#    environment:
-#      - NODE_ENV=production
-#      - PORT=3000
-#      - NEXT_PUBLIC_API_URL=http://backend:3001
-#      - NEST_API_BASE_URL=http://backend:3001
-#    depends_on:
-#      - backend
-#    networks:
-#      - readify-network
-#    restart: unless-stopped
-#    healthcheck:
-#      test: ["CMD", "curl", "-f", "http://localhost:3000"]
-#      interval: 30s
-#      timeout: 10s
-#      retries: 3
-
-  # Admin Frontend (Next.js)
-#  admin:
-#    build:
-#      context: .
-#      dockerfile: apps/admins/Dockerfile
-#    ports:
-#      - "3333:3333"
-#    environment:
-#      - NODE_ENV=production
-#      - PORT=3333
-#      - NEXT_PUBLIC_API_URL=http://backend:3001
-#    depends_on:
-#      - backend
-#    networks:
-#      - readify-network
-#    restart: unless-stopped
-#    healthcheck:
-#      test: ["CMD", "curl", "-f", "http://localhost:3333"]
-#      interval: 30s
-#      timeout: 10s
-#      retries: 3
+    container_name: readify-web
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      # Dùng service name trong mạng Docker, không dùng container_name
+      NEXT_PUBLIC_API_URL: "http://localhost:3000/api"
+      NEST_API_BASE_URL: "http://backend:3001"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - readify-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
 
 networks:
   readify-network:

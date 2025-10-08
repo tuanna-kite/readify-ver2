@@ -35,10 +35,13 @@ export class ReadProgressService extends BaseEntityService<
     productId: string,
     userId: string,
   ): Promise<ReadProgress | null> {
-    return this.repository.findOneBy({
+    const res = await this.repository.findOneBy({
       productId,
       userId,
     });
+
+    console.log(res);
+    return res;
   }
 
   protected getRelations(): string[] {

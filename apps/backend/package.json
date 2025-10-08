@@ -20,7 +20,11 @@
     "test:e2e": "jest --config ./test/jest-e2e.json",
     "docs": "npx @compodoc/compodoc -p tsconfig.json -s",
     "seed:catalogs": "npx ts-node -r tsconfig-paths/register -P tsconfig.json src/database/seeding/catalogs.seed.ts",
-    "seed:admin": "npx ts-node -r tsconfig-paths/register -P tsconfig.json src/database/seeding/admin.seed.ts"
+    "seed:admin": "npx ts-node -r tsconfig-paths/register -P tsconfig.json src/database/seeding/admin.seed.ts",
+
+    "migration:run": "typeorm-ts-node-commonjs migration:run -d dist/database/data-source.js",
+    "migration:gen": "typeorm-ts-node-commonjs migration:generate src/migrations/Auto -d src/database/data-source.ts",
+    "migration:create": "typeorm-ts-node-commonjs migration:create src/migrations/NewMigration"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.772.0",
@@ -54,6 +58,7 @@
     "pino": "^9.6.0",
     "pino-http": "^10.4.0",
     "pino-pretty": "^13.0.0",
+    "react-loader-spinner": "^7.0.3",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
     "typeorm": "^0.3.21"
@@ -77,7 +82,7 @@
     "eslint-plugin-prettier": "^5.2.2",
     "globals": "^15.14.0",
     "jest": "^29.7.0",
-    "prettier": "^3.4.2",
+    "prettier": "^3.6.2",
     "source-map-support": "^0.5.21",
     "supertest": "^7.0.0",
     "ts-jest": "^29.2.5",

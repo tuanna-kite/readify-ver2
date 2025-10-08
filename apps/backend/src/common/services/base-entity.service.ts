@@ -84,8 +84,8 @@ export abstract class BaseEntityService<
     options?: FindOneOptions<TEntity>,
   ): Promise<TEntity> {
     try {
-      const findOptions = this.createFindOneOptions(options);
-      return await this.repository.findByIdOrFail(id, findOptions);
+      // const findOptions = this.createFindOneOptions(options);
+      return await this.repository.findByIdOrFail(id);
     } catch (error) {
       console.log(error);
       throw new NotFoundException(
@@ -224,6 +224,16 @@ export abstract class BaseEntityService<
         ...searchOptions.where,
       };
     }
+
+    const defaultKeys = ['sortBy', 'order', 'search'];
+    Object.keys(filterDto).forEach((key) => {
+      if (!defaultKeys.includes(key)) {
+        options.where = {
+          ...options.where,
+          [key]: filterDto[key],
+        };
+      }
+    });
 
     // Add custom relations
     options.relations = this.getRelations();

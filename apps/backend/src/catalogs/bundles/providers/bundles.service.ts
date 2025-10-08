@@ -117,7 +117,6 @@ export class BundlesService extends BaseCatalogService<
         year: true,
         price: true,
         slug: true,
-        categories: { name: true, slug: true, id: true },
       },
       name: true,
     };

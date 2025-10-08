@@ -39,4 +39,11 @@ export class FavoriteService extends BaseEntityService<
       } as FindOptionsWhere<Favorite>,
     };
   }
+
+  async getStatus(userId: string, referenceId: string) {
+    return this.repository.findOneBy({
+      userId,
+      referenceId,
+    });
+  }
 }

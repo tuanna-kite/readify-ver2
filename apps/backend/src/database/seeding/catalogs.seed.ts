@@ -30,6 +30,7 @@ export const seedCatalogs = async (clearDatabase: boolean = true) => {
     // If clearDatabase is true, drop all tables in the correct order
     if (clearDatabase) {
       await clearCatalogTables(dataSource);
+      return;
     }
 
     // Start a transaction to ensure all seeding operations are atomic

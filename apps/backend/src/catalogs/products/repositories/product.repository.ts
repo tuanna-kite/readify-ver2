@@ -40,6 +40,7 @@ export class ProductRepository extends CatalogRepository<Product> {
   ): Promise<Product[]> {
     return this.repository.find({
       where: { categories: { id: categoryId } },
+      order: {createdAt: 'ASC'},
       ...options,
     });
   }

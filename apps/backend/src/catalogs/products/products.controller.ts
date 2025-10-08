@@ -132,6 +132,7 @@ export class ProductsController {
     type: [Product],
   })
   async findAll(@Query() filterDto: FilterProductDto): Promise<Product[]> {
+    console.log(filterDto);
     return this.productsService.findAll(filterDto);
   }
 

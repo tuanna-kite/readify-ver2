@@ -120,6 +120,7 @@ export class ReadProgressController {
     @Param('productId') productId: string,
     @Req() req: IRequestWithUser,
   ): Promise<ReadProgress | null> {
+    console.log(productId, req.user.id);
     return await this.readProgressService.getReadProgressByProductId(
       productId,
       req.user.id,

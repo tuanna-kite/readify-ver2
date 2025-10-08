@@ -8,8 +8,10 @@ import {
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpStatus,
+  Param,
   Post,
   Query,
   Req,
@@ -69,6 +71,27 @@ export class FavoriteController {
   ) {
     createFavoriteDto.userId = req.user.id;
     return await this.favoriteService.upsertOne(createFavoriteDto);
+  }
+
+  @Get(':productId/status')
+  @UseGuards(JwtAuthGuard)
+  async getFavoriteStatus(
+    @Param('productId') productId: string,
+    @Req() req: IRequestWithUser,
+  ) {
+    return this.favoriteService.getStatus(req.user.id, productId);
+  }
+
+  @Delete(':id')
+  @UseGuards(JwtAuthGuard)
+  async removeFavorite(@Param('id') id: string, @Req() req: IRequestWithUser) {
+    const exist = await this.favoriteService.findById(id);
+    console.log('removeFavorite: ', exist);
+    if (exist && exist.userId == req.user.id) {
+      return this.favoriteService.remove(id);
+    }
+
+    return null;
   }
 
   /**
