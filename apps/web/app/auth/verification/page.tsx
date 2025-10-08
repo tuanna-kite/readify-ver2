@@ -7,8 +7,8 @@ import { useEffect } from 'react';
 
 const AuthVerification = () => {
   
-  const searchParams = useSearchParams();
-  const token = searchParams.get('token');
+  // const searchParams = useSearchParams();
+  // const token = searchParams.get('token');
   // const { signUp } = useAuthStore();
   // const { signUpMutation } = useAuth();
   

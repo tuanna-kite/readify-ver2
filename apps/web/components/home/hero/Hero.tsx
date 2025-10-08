@@ -2,11 +2,10 @@
 
 import React from "react";
 import BookCarousel from "@/components/home/hero/BookCarousel";
-import { IRequestProduct, useProducts } from '@/hooks/useProduct';
-import { ELabel } from '@/lib/apis/interfaces';
+import { IRequestProduct, useProducts } from "@/hooks/useProduct";
+import { ELabel } from "@/lib/apis/interfaces";
 
 function Hero() {
-
   const params: IRequestProduct = {
     page: 1,
     limit: 6,
@@ -15,10 +14,10 @@ function Hero() {
 
   const { data, isLoading } = useProducts().getProducts(params);
   const booksData = data?.items || [];
-  const imagesBooksCarousel = booksData.map((book) => book.thumbnail || '');
+  const imagesBooksCarousel = booksData.map((book) => book.thumbnail || "");
 
   return (
-    <div className="relative md:pt-[120px] lg:pt-[200px] pt-20 bg-primary">
+    <div className="relative md:pt-[120px] lg:pt-[200px] pt-20 bg-primary-700">
       <div className="p-6 md:max-w-3xl max-w-sm lg:max-w-5xl xl:max-w-7xl mx-auto lg:gap-12 flex flex-col md:flex-row justify-between items-center">
         {/* Left Content */}
         <div className="w-full md:w-1/2 xl:w-2/5 px-4 xl:px-0 text-center lg:text-left space-y-4">
@@ -35,18 +34,26 @@ function Hero() {
         </div>
 
         {/* Book Carousel */}
-        <BookCarousel
-          content={[...booksData,...booksData]}
-        />
+        <BookCarousel content={[...booksData, ...booksData]} />
       </div>
 
       {/* Gradient Background Layers */}
       <div className="absolute bottom-[-20px] w-full flex flex-col">
-        <div className="h-10 bg-gradient-to-b from-primary-600 to-primary-700"></div>
-        <div className="h-4 bg-gradient-to-b from-primary-700 to-primary-600"></div>
-        <div className="h-12" style={{
-          background: 'linear-gradient(180deg, rgba(207,207,207,1) 0%, rgba(255,255,255,1) 100%)'
-        }}></div>
+        {/*<div className="h-10 bg-gradient-to-b from-primary-600 to-primary-700"></div>*/}
+        <div
+          className="h-12"
+          style={{
+            background:
+              "linear-gradient(180deg, var(--primary-700, #500) 0%, var(--primary-600, #800020) 100%)",
+          }}
+        ></div>
+        <div
+          className="h-4"
+          style={{
+            background:
+              "linear-gradient(180deg, var(--primary-600, #800020) 0%, var(--primary-700, #500) 100%)",
+          }}
+        ></div>
       </div>
     </div>
   );

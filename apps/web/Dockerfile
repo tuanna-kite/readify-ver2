@@ -1,61 +1,47 @@
-# Web Frontend Dockerfile (Next.js) - Monorepo with Turbo
+# ---------- base ----------
 FROM node:20-alpine AS base
+ENV NEXT_TELEMETRY_DISABLED=1
+WORKDIR /app
 
-# Install dependencies only when needed
+# ---------- deps ----------
 FROM base AS deps
-RUN apk add --no-cache libc6-compat
-WORKDIR /app
-
-# Copy package files for dependency installation
+RUN apk add --no-cache libc6-compat git python3 make g++
+ENV NPM_CONFIG_AUDIT=false NPM_CONFIG_FUND=false
 COPY package.json package-lock.json ./
-COPY apps/web/package.json ./apps/web/
-COPY apps/admins/package.json ./apps/admins/
-COPY apps/backend/package.json ./apps/backend/
-COPY packages/*/package.json ./packages/*/
+COPY apps/web/package.json apps/web/package.json
+# nếu có shared libs:
+#COPY packages/*/package.json packages/*/package.json
 
-# Install all dependencies
-RUN npm install
+# nếu dùng private registry:
+# COPY .npmrc .npmrc
+RUN npm ci
 
-# Rebuild the source code only when needed
+# ---------- builder ----------
 FROM base AS builder
+ENV NEXT_DISABLE_ESLINT=1
 WORKDIR /app
-
-# Copy dependencies
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=deps /app/package.json ./package.json
-
-# Copy source code
 COPY . .
+# ❗ chỉ build web, KHÔNG chạy script build ở root
+RUN npm --prefix apps/web run build
 
-# Build the web application using Turbo
-RUN npx turbo build --filter=web
-
-# Production image, copy all the files and run next
-FROM base AS runner
+# ---------- runner (standalone) ----------
+FROM node:20-alpine AS runner
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 WORKDIR /app
+RUN addgroup -S app && adduser -S app -G app
 
-ENV NODE_ENV=production
+COPY --from=builder --chown=app:app /app/apps/web/.next/standalone ./
+COPY --from=builder --chown=app:app /app/apps/web/.next/static ./apps/web/.next/static
+COPY --from=builder --chown=app:app /app/apps/web/public ./apps/web/public
 
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
+# ✅ Chuẩn bị cache dir khi còn root, rồi chown về app
+ENV NEXT_CACHE_DIR=/tmp/next
+RUN mkdir -p /tmp/next/cache && chown -R app:app /tmp/next \
+ && mkdir -p apps/web/.next/cache && chown -R app:app apps/web/.next
 
-# Copy the built application
-COPY --from=builder /app/apps/web/public ./public
-
-# Set the correct permission for prerender cache
-RUN mkdir .next
-RUN chown nextjs:nodejs .next
-
-# Copy the built application and dependencies
-COPY --from=builder --chown=nextjs:nodejs /app/apps/web/.next ./.next
-COPY --from=builder --chown=nextjs:nodejs /app/apps/web/package.json ./package.json
-COPY --from=builder --chown=nextjs:nodejs /app/node_modules ./node_modules
-
-USER nextjs
+USER app
 
 EXPOSE 3000
-
-ENV PORT=3000
-ENV HOSTNAME="0.0.0.0"
-
-CMD ["npm", "start"]
+CMD ["node", "apps/web/server.js"]

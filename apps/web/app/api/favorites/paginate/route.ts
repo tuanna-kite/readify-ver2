@@ -7,9 +7,6 @@ import { ApiRoutes } from "@/lib/routes/ApiRoutes";
 
 export async function GET(request: Request) {
   try {
-    const { searchParams } = new URL(request.url);
-    const params = Object.fromEntries(searchParams.entries());
-
     const API = await getServerAxios();
     const res = await API.get(ApiRoutes.products.favoritePaginate);
 

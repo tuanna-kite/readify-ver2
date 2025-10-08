@@ -12,7 +12,7 @@ function NewReleases() {
   const router = useRouter();
   const params: IRequestProduct = {
     page: 1,
-    limit: 10,
+    limit: 4,
     label: ELabel.new,
   };
 

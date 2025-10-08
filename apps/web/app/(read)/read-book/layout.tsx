@@ -3,8 +3,8 @@ import React from "react";
 import Footer from "@/components/layout/Footer";
 
 export default function ReadLayout({
-                                     children,
-                                   }: Readonly<{
+  children,
+}: Readonly<{
   children: React.ReactNode;
 }>) {
   return (

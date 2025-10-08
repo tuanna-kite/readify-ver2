@@ -15,7 +15,7 @@ import { Routes } from "@/lib/routes/routes";
 import { isMobile } from "@/ultils";
 import { Toggle } from "@/components/ui/toggle";
 import { Book, Bookmark, Notepad2, SearchNormal } from "iconsax-react";
-import { IProduct, IRequestProduct, useProducts } from '@/hooks/useProduct';
+import { IProduct, IRequestProduct, useProducts } from "@/hooks/useProduct";
 
 interface Book {
   id: number;
@@ -55,7 +55,7 @@ const BestSellers = () => {
   }, [api]);
 
   return (
-    <div className="mt-4 md:mt-12 lg:mt-20">
+    <div className="mt-4 md:mt-16 lg:mt-24">
       <div className="w-full flex lg:hidden bg-white border-b-zinc-200 border-t-zinc-200 md:bg-transparent py-4 justify-between md:justify-center md:gap-14 items-center">
         <Toggle
           variant="outline"
@@ -96,10 +96,8 @@ const BestSellers = () => {
       </div>
       <div className="flex items-start md:flex-row flex-col">
         <div className="mr-4 mt-4 shrink-0 flex md:flex-col flex-row gap-2 mb-6 md:mb-0">
-          <div className="font-bold text-primary md:text-4xl text-2xl">
-            Best
-          </div>
-          <div className="md:text-4xl text-2xl text-primary">Seller</div>
+          <div className="font-bold text-primary md:text-4xl text-2xl">Top</div>
+          <div className="md:text-4xl text-2xl text-primary">Search</div>
         </div>
         <div className="w-full">
           <Carousel
@@ -111,21 +109,21 @@ const BestSellers = () => {
           >
             {!isMobile() && (
               <CarouselContent className="hidden md:flex">
-                {books.map((_, index) => (
+                {books.map((item, index) => (
                   <CarouselItem
                     key={index}
-                    className="sm:basis-1/2 lg:basis-1/3 xl:basis-1/4"
+                    className="sm:basis-1/2 lg:basis-2/5 xl:basis-1/3"
                   >
                     <div
-                      onClick={() => handleNavigateToProductDetail(_)}
+                      onClick={() => handleNavigateToProductDetail(item)}
                       className="flex items-center h-full cursor-pointer"
                     >
                       <div className="h-full relative">
                         <Image
-                          src={_.thumbnail}
+                          src={item.thumbnail}
                           height={180}
                           width={120}
-                          alt={_.name}
+                          alt={item.name}
                           className="rounded-2xl aspect-[3/4]"
                         />
                         <div
@@ -138,10 +136,10 @@ const BestSellers = () => {
                       </div>
                       <div className="px-4 max-w-1/2">
                         <div className="text-lg font-semibold line-clamp-2">
-                          {_.name}
+                          {item.name}
                         </div>
                         <div className="text-sm font-normal text-text-secondary">
-                          {_.author.name}
+                          {item.author.name}
                         </div>
                       </div>
                     </div>
@@ -152,7 +150,7 @@ const BestSellers = () => {
             {isMobile() && (
               <CarouselContent className="flex md:hidden">
                 {Array.from({ length: Math.ceil(books.length / 2) }).map(
-                  (_, rowIndex) => {
+                  (item, rowIndex) => {
                     const currentBooks = books.slice(
                       rowIndex * 2,
                       Math.min((rowIndex + 1) * 2, books.length),
@@ -163,7 +161,9 @@ const BestSellers = () => {
                           {currentBooks.map((book, index) => (
                             <div
                               key={index}
-                              onClick={() => handleNavigateToProductDetail(book)}
+                              onClick={() =>
+                                handleNavigateToProductDetail(book)
+                              }
                               className="flex items-center cursor-pointer"
                             >
                               <div className="relative">

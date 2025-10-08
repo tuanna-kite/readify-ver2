@@ -56,7 +56,7 @@ function SignInPopup({
     >
       <DialogTrigger asChild>
         <Button
-          className={`h-10 bg-white text-text-primary ${scrolled ? "text-white bg-primary" : "text-text-primary bg-white hover:bg-white"} hover:bg-white`}
+          className={`h-10 bg-white text-text-primary ${scrolled ? "text-white bg-primary" : "text-text-primary bg-white hover:bg-white"}`}
         >
           Đăng nhập
         </Button>
@@ -69,16 +69,16 @@ function SignInPopup({
 
         <SignInForm />
 
-        <div className="text-disabled text-sm text-center">Hoặc</div>
+        {/*<div className="text-disabled text-sm text-center">Hoặc</div>*/}
 
-        <Button
-          onClick={handleSignInGoogle}
-          className={`w-full font-light relative ${scrolled ? "text-white bg-primary" : "text-text-primary bg-white hover:bg-white"}`}
-          variant="outline"
-        >
-          <GoogleIcon className="absolute left-6" />
-          Đăng nhập với Google
-        </Button>
+        {/*<Button*/}
+        {/*  onClick={handleSignInGoogle}*/}
+        {/*  className={`w-full font-light relative ${scrolled ? "text-white bg-primary" : "text-text-primary bg-white hover:bg-white"}`}*/}
+        {/*  variant="outline"*/}
+        {/*>*/}
+        {/*  <GoogleIcon className="absolute left-6" />*/}
+        {/*  Đăng nhập với Google*/}
+        {/*</Button>*/}
       </DialogContent>
     </Dialog>
   );

@@ -48,10 +48,8 @@ function ExclusiveContent() {
     router.push(`/list?label=${ELabel.exclusive}`);
   };
 
-  console.log(categoryId);
-
   return (
-    <div className="md:py-16 my-6">
+    <div className="md:py-16">
       <div className="flex flex-col md:flex-row md:items-center md:gap-12 gap-2">
         <div className="flex-shrink-0 flex md:flex-row flex-col md:gap-12">
           <span className="md:text-4xl text-2xl text-primary">12,000+</span>
@@ -62,7 +60,7 @@ function ExclusiveContent() {
         </div>
         <div className="flex-1 min-w-0">
           <div className="w-full overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-            <div className="flex gap-4">
+            <div className="flex gap-4 overflow-x-auto scrollbar-hide">
               <ToggleGroup
                 type="single"
                 value={categoryId}

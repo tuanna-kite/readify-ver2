@@ -7,20 +7,17 @@ import { ApiRoutes } from "@/lib/routes/ApiRoutes";
 
 export async function GET(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = params;
-    
-    if (!id) {
-      throw new Error('Id is required');
-    }
+    const paths = request.url.split("/");
+    const id = paths[paths.length - 2];
 
-    const { searchParams } = new URL(request.url);
-    const queryParams = Object.fromEntries(searchParams.entries());
+    // const { searchParams } = new URL(request.url);
+    // const queryParams = Object.fromEntries(searchParams.entries());
     
     const API = await getServerAxios();
-    const res = await API.get(ApiRoutes.products.checkBuyId(id));
+    const res = await API.get(ApiRoutes.products.checkBuyId(id!));
     
     return handleSuccessResponse(res.data);
   } catch (error: unknown) {

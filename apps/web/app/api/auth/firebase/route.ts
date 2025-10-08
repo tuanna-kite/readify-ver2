@@ -23,14 +23,14 @@ export async function POST(
     // ✅ Store tokens securely in HttpOnly cookies
     (await cookies()).set("accessToken", res.data.accessToken, {
       httpOnly: true,
-      secure: Env.NODE_ENV === EnvironmentType.production,
+      secure: Env?.NODE_ENV === EnvironmentType.production,
       sameSite: "strict",
       maxAge: 1 * 60, // 15 minutes
     });
 
     (await cookies()).set("refreshToken", res.data.refreshToken, {
       httpOnly: true,
-      secure: Env.NODE_ENV === EnvironmentType.production,
+      secure: Env?.NODE_ENV === EnvironmentType.production,
       sameSite: "strict",
       maxAge: 7 * 24 * 60 * 60, // 7 days
     });

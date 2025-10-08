@@ -1,3 +1,4 @@
+"use client"
 import React from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -50,8 +51,8 @@ export default function TabOverview() {
           <Label className="mb-[8px]">Email</Label>
           <Input
             type="text"
-            value={user?.email}
-            disabled
+            // value={user?.email}
+            // disabled
             className="w-full rounded-lg mt-1 bg-[#E4E4E7] border-[#E4E4E7] h-[48px]"
           />
         </div>

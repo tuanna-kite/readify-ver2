@@ -13,7 +13,7 @@ function Recommendation() {
 
   const params: IRequestProduct = {
     page: 1,
-    limit: 10,
+    limit: 8,
   };
 
   const { data, isLoading } = useProducts().getRecommended(params);

@@ -25,7 +25,7 @@
   --text-primary: #27272a;
   --text-secondary: #71717b;
   --text-disabled: #9f9fa9;
-  --text-brand: var(--primary-600);
+  --text-brand: var(--primary-700);
   --text-white: #ffffff;
 
   /*Custom*/
@@ -71,3 +71,6 @@
     color: var(--text-primary);
   }
 }
+
+ .scrollbar-hide::-webkit-scrollbar { display: none; }
+ .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }

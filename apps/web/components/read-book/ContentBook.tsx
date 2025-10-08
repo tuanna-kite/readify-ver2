@@ -1,21 +1,21 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from "react";
 import { Progress } from "@/components/ui/progress";
 import type { Contents, Rendition } from "epubjs";
-import { ReactReader } from '@/ultils/lib';
-import { useReadProgress } from '@/hooks/useReadProgress';
-import { IProduct } from '@/hooks/useProduct';
-import { useAuthStore } from '@/store/useAuthStore';
+import { ReactReader } from "@/ultils/lib";
+import { useReadProgress } from "@/hooks/useReadProgress";
+import { IProduct } from "@/hooks/useProduct";
+import { useAuthStore } from "@/store/useAuthStore";
 
 interface ContentBookProps {
   location: string | number;
   book?: any;
   setLocation: React.Dispatch<React.SetStateAction<string | number>>;
   toc: React.MutableRefObject<any>;
-  setOpenWakaModal: (value: boolean) => void
-  detailBook?: IProduct
-  readBook?: any
+  setOpenWakaModal: (value: boolean) => void;
+  detailBook?: IProduct;
+  readBook?: any;
 }
 
 const ContentBook = ({
@@ -23,22 +23,22 @@ const ContentBook = ({
   setLocation,
   toc,
   book,
-                       readBook,
-                       detailBook,
-                       setOpenWakaModal
+  readBook,
+  detailBook,
+  setOpenWakaModal,
 }: ContentBookProps) => {
   const renditionRef = useRef<Rendition | undefined>(undefined);
   const bookRef = useRef<any>(null);
   const [progress, setProgress] = useState(0);
   const [currentChapter, setCurrentChapter] = useState(0); // Giả sử bắt đầu từ chương 1
-  const {isAuthenticated} = useAuthStore();
+  const { isAuthenticated } = useAuthStore();
 
-  const {readProgressMutation} = useReadProgress();
+  const { readProgressMutation } = useReadProgress();
 
   useEffect(() => {
     if (readBook) {
-      renditionRef.current?.display(readBook.metadata.note)
-      locationChanged(readBook.metadata.note)
+      renditionRef.current?.display(readBook.metadata.note);
+      locationChanged(readBook.metadata.note);
     }
   }, [readBook]);
 
@@ -49,10 +49,10 @@ const ContentBook = ({
         status: "IN_PROGRESS",
         metadata: {
           note: location,
-        }
+        },
       });
     }
-  }
+  };
 
   // Callback khi vị trí đọc thay đổi
   const locationChanged = (epubcifi: any) => {
@@ -72,14 +72,17 @@ const ContentBook = ({
     renditionRef.current = rendition;
     bookRef.current = rendition.book;
     // Chặn sự kiện click để next/prev
-    rendition.on('click', (event: any) => {
+    rendition.on("click", (event: any) => {
       if (currentChapter >= 2) {
         // Lấy vị trí click
         const clientX = event.clientX;
         const viewportWidth = window.innerWidth;
 
         // Chặn click cả bên trái và bên phải (điều hướng)
-        if (clientX > (viewportWidth * 2/3) || clientX < (viewportWidth * 1/3)) {
+        if (
+          clientX > (viewportWidth * 2) / 3 ||
+          clientX < (viewportWidth * 1) / 3
+        ) {
           event.preventDefault();
           return false;
         }
@@ -87,9 +90,7 @@ const ContentBook = ({
     });
 
     // Theo dõi thay đổi chương
-    rendition.on('relocated', (location: any) => {
-
-
+    rendition.on("relocated", (location: any) => {
       // Lấy thông tin về spine item hiện tại (thường là chương)
       const currentSpineItem = location.start.index;
       setCurrentChapter(currentSpineItem); // Cập nhật số chương hiện tại
@@ -107,11 +108,12 @@ const ContentBook = ({
   return (
     <div className="lg:mx-auto lg:w-[calc(100vw-300px)] w-full flex flex-col justify-between">
       <ReactReader
-        url={book}
+        // url={book}
+        url={`/books/${book}`}
         location={location}
         showToc={false}
         nextPage={() => {
-          if (renditionRef.current && canNavigate) {
+          if (renditionRef.current) {
             renditionRef.current.next();
           } else {
             setOpenWakaModal(true);

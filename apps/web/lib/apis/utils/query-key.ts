@@ -15,6 +15,7 @@ export const PRODUCT_QUERY_KEY = {
   popular: "popular",
   exclusive: "exclusive",
   flashSale: "flash-sale",
+  favorite: "favorite-status"
 };
 
 export const REVIEW_QUERY_KEY = {

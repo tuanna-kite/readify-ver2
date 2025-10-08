@@ -8,32 +8,32 @@ interface IInformationProps {
 
 export const InformationBook = ({content}: IInformationProps) => {
   const information = useMemo<{label: string; value?: string}[]>(() => [
-    { 
-      label: "Tác giả", 
-      value: _.get(content, 'author.name') 
+    {
+      label: "Tác giả",
+      value: _.get(content, 'author.name')
     },
-    { 
-      label: "Thể loại", 
-      value: _.get(content, 'categories.name') 
+    {
+      label: "Thể loại",
+      value: _.get(content, 'categories.name')
     },
-    { 
-      label: "Nhà xuất bản", 
-      value: _.get(content, 'publisher') 
+    {
+      label: "Nhà xuất bản",
+      value: _.get(content, 'publisher')
     },
-    { 
-      label: "Số tập", 
-      value: _.get(content, 'volumes') 
+    {
+      label: "Số trang",
+      value: _.get(content, 'numberOfPages')
     },
   ], [content]);
 
   return (
-    <div className="pb-4 border-b border-zinc-200 grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div className="pb-4 border-b border-zinc-200 grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
       {information.map((item, index) => (
         <div key={index}>
           <div className="text-base text-text-secondary">
             {item.label}
           </div>
-          <div className="text-base">{item.value || 'Đang cập nhật'}</div>
+          <div className="text-base font-medium">{item.value || 'Đang cập nhật'}</div>
         </div>
       ))}
     </div>

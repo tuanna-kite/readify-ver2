@@ -71,7 +71,7 @@ export function useAuth() {
         setUser(res.data);
         return res.data || null;
       } catch (error) {
-        console.error("Error fetching user:", error);
+        // console.error("Error fetching user:", error);
         return null;
       }
     },

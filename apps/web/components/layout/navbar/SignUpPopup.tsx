@@ -14,13 +14,12 @@ import OtpPopup from "@/components/layout/navbar/OtpPopup";
 import { usePathname } from "next/navigation";
 import { Routes } from "@/lib/routes/routes";
 
-function SignUpPopup({scrolled}: {scrolled?: boolean}) {
+function SignUpPopup({ scrolled }: { scrolled?: boolean }) {
   const pathname = usePathname();
   const [openOtp, setOpenOtp] = React.useState(false);
   const [open, setOpen] = useState(false);
   const [openSignIn, setOpenSignIn] = useState(false);
   const [email, setEmail] = useState("");
-
 
   const handleOpenOtp = (mail: string) => {
     setOpenOtp(true);
@@ -31,13 +30,18 @@ function SignUpPopup({scrolled}: {scrolled?: boolean}) {
   const handleOpenSignIn = () => {
     setOpenSignIn(true);
     setOpen(false);
-  }
+  };
 
   return (
     <>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
-          <Button variant="ghost" className={scrolled && pathname === Routes.home ? "h-10 bg-white text-primary" : "h-10 text-white"}>Đăng ký</Button>
+          <Button
+            variant="link"
+            className={scrolled ? "h-10  text-primary" : "h-10 text-white"}
+          >
+            Đăng ký
+          </Button>
         </DialogTrigger>
         <DialogContent className="w-[440px] max-h-[90vh] overflow-y-auto">
           <DialogHeader>
@@ -49,11 +53,11 @@ function SignUpPopup({scrolled}: {scrolled?: boolean}) {
 
           <SignUpForm submit={(email) => handleOpenOtp(email)} />
 
-          <div className="text-disabled text-sm text-center">Hoặc</div>
+          {/*<div className="text-disabled text-sm text-center">Hoặc</div>*/}
 
-          <Button className="w-full font-light relative" variant="outline">
-            <GoogleIcon className="absolute left-6" /> Đăng ký với Google
-          </Button>
+          {/*<Button className="w-full font-light relative" variant="outline">*/}
+          {/*  <GoogleIcon className="absolute left-6" /> Đăng ký với Google*/}
+          {/*</Button>*/}
 
           <p className="text-sm text-text-secondary text-center font-light">
             Bằng việc nhấn "Đăng ký", bạn đã đọc và đồng ý với{" "}
@@ -63,12 +67,17 @@ function SignUpPopup({scrolled}: {scrolled?: boolean}) {
 
           <div className="flex justify-center">
             <div>Bạn đã có tài khoản?</div>
-            <a className="text-primary cursor-pointer" onClick={handleOpenSignIn}>Đăng nhập</a>
+            <a
+              className="text-primary cursor-pointer"
+              onClick={handleOpenSignIn}
+            >
+              Đăng nhập
+            </a>
           </div>
         </DialogContent>
       </Dialog>
 
-      <OtpPopup open={openOtp} onOpenChange={setOpenOtp} email={email}/>
+      <OtpPopup open={openOtp} onOpenChange={setOpenOtp} email={email} />
       {/*<SignInPopup open={openSignIn} onOpenChange={setOpenSignIn} asChild={false}/>*/}
     </>
   );

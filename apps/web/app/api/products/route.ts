@@ -13,11 +13,11 @@ export async function GET(request: Request) {
     const API = await getServerAxios();
     const res = await API.get(ApiRoutes.products.products, {
       params: {
-        search: params.search || '',
+        search: params?.search,
         ...params
       }
     });
-    
+
     return handleSuccessResponse(res.data);
   } catch (error: unknown) {
     return handleApiError(error);

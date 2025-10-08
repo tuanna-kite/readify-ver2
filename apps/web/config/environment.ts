@@ -24,9 +24,9 @@ const envSchema = z.object({
 // ✅ Parse & validate environment variables
 const parsed = envSchema.safeParse(process.env);
 
-if (!parsed.success) {
-  console.error("❌ Invalid environment variables:", parsed.error.format());
-  throw new Error("Missing or invalid environment variables.");
-}
+// if (!parsed.success) {
+//   console.error("❌ Invalid environment variables:", parsed.error.format());
+//   throw new Error("Missing or invalid environment variables.");
+// }
 
-export const Env = parsed.data;
+export const Env = parsed.data ?? process.env;
